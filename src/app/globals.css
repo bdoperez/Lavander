@@ -8,6 +8,7 @@
   --rojo: #d7191f;
   --rojo-oscuro: #a3121a;
   --fucsia: #cc1d6c;
+  --amarillo: #ffd23f;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -20,6 +21,7 @@
   --color-rojo: var(--rojo);
   --color-rojo-oscuro: var(--rojo-oscuro);
   --color-fucsia: var(--fucsia);
+  --color-amarillo: var(--amarillo);
   --font-display: var(--font-anton), sans-serif;
   --font-retro: var(--font-shrikhand), serif;
   --font-sans: var(--font-archivo), system-ui, sans-serif;
@@ -154,4 +156,22 @@ html {
     4px 4px 0 var(--negro),
     5px 5px 0 var(--negro),
     6px 6px 0 var(--negro);
+}
+
+/* Franjas de cassette noventero (amarillo, rojo, fucsia, aguamarina) */
+.franjas-cassette {
+  height: 1.25rem;
+  background: linear-gradient(
+    to bottom,
+    var(--amarillo) 0 25%,
+    var(--rojo) 25% 50%,
+    var(--fucsia) 50% 75%,
+    var(--aguamarina) 75% 100%
+  );
+}
+
+/* Subrayado de destacador amarillo */
+.destacador {
+  background: linear-gradient(to top, var(--amarillo) 0 38%, transparent 38%);
+  padding-inline: 0.15em;
 }

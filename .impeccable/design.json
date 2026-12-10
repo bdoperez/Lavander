@@ -108,6 +108,21 @@
           "#d2d1cd",
           "#f0eee9"
         ]
+      },
+      "amarillo": {
+        "role": "accent",
+        "displayName": "Amarillo Noventa",
+        "canonical": "#ffd23f",
+        "tonalRamp": [
+          "#2b2000",
+          "#574200",
+          "#866700",
+          "#b88e00",
+          "#e6b400",
+          "#ffd23f",
+          "#ffe48a",
+          "#fff6d6"
+        ]
       }
     },
     "typographyMeta": {
@@ -457,7 +472,7 @@
   ],
   "narrative": {
     "northStar": "La Portada Aguamarina",
-    "overview": "**Creative North Star: \"La Portada Aguamarina\"**\n\nLavander se ve como la portada de una revista retro-pop, y la portada es la app. La paleta sale de una foto de un pasillo de lavadoras con azulejos aguamarina: la tapa abre con ese pasillo en perspectiva de un punto, dibujado en código y a sangre completa, con paredes de azulejo aguamarina, filas de lavadoras de acero, lámparas colgantes y piso de damero negro y blanco que se oscurece hacia abajo para sostener el titular. Encima va el logotipo \"Lavander\" como letrero: Shrikhand rojo, sesgado, con borde blanco de 6px y extrusión negra escalonada; bajo él, la banda negra \"Lavado, secado y doblado\". Completan la tapa destellos blancos de cuatro puntas, el sticker fucsia \"Lavanderos verificados\", la línea lateral \"Cédula / Antecedentes / Reseñas\" y el estallido blanco \"Por kilo\". Los dos caminos (pedir lavado, ganar lavando) son titulares de portada que se tocan.\n\nEl pasillo es una imagen, no el negocio: Lavander es un marketplace de personas, y el lenguaje nunca lo presenta como un local. El sistema rechaza la app de lavado celeste con burbujas y el aspecto de tarjeta SaaS: no hay tarjetas flotantes, degradados decorativos ni íconos de glifo. La jerarquía sale de la tipografía y del contraste de tinta, no de contenedores. El cuerpo en Archivo es sobrio a propósito, para que el titular y la promesa se lean en segundos en un celular de 390 px.\n\nBajo la tapa, la revista cambia de soporte y cada cambio se marca con una franja de damero: una página negra de confianza con título aguamarina y una ficha de lavandero blanca pegada (documento de ejemplo con sello fucsia \"Verificado\"), y luego la página blanca \"En este número\", con reglas horizontales en lugar de cajas.\n\n**The Persona, No Local Rule.** Lavander no es una lavandería: ni el texto ni la imagen lo describen como local, y quienes lavan son \"lavanderos\", nunca \"vecinos\".",
+    "overview": "**Creative North Star: \"La Portada Aguamarina\"**\n\nLavander se ve como la portada de una revista retro-pop, y la portada es la app. La paleta sale de una foto de un pasillo de lavadoras con azulejos aguamarina: la tapa abre con ese pasillo en perspectiva de un punto, dibujado en código y a sangre completa, con paredes de azulejo aguamarina, filas de lavadoras de acero, lámparas colgantes y piso de damero negro y blanco que se oscurece hacia abajo para sostener el titular. Encima va el logotipo \"Lavander\" como letrero: Shrikhand rojo, sesgado, con borde blanco de 6px y extrusión negra escalonada; bajo él, la banda negra \"Lavado, secado y doblado\". Completan la tapa destellos amarillos y blancos de cuatro puntas, el sticker fucsia \"Lavanderos verificados\", la línea lateral \"Cédula / Antecedentes / Reseñas\" y el estallido amarillo \"Por kilo\"; una franja de cassette noventero (amarillo, rojo, fucsia, aguamarina) cierra el pasillo. Los dos caminos (pedir lavado, ganar lavando) son titulares de portada que se tocan.\n\nEl pasillo es una imagen, no el negocio: Lavander es un marketplace de personas, y el lenguaje nunca lo presenta como un local. El sistema rechaza la app de lavado celeste con burbujas y el aspecto de tarjeta SaaS: no hay tarjetas flotantes, degradados decorativos ni íconos de glifo. La jerarquía sale de la tipografía y del contraste de tinta, no de contenedores. El cuerpo en Archivo es sobrio a propósito, para que el titular y la promesa se lean en segundos en un celular de 390 px.\n\nBajo la tapa, la revista cambia de soporte y cada cambio se marca con una franja de damero: una página negra de confianza con título aguamarina y una ficha de lavandero blanca pegada (documento de ejemplo con sello fucsia \"Verificado\"), y luego la página blanca \"En este número\", con reglas horizontales en lugar de cajas.\n\n**The Persona, No Local Rule.** Lavander no es una lavandería: ni el texto ni la imagen lo describen como local, y quienes lavan son \"lavanderos\", nunca \"vecinos\".",
     "keyCharacteristics": [
       "Pasillo de lavadoras con azulejos aguamarina y piso de damero, a sangre completa, dibujado en SVG propio.",
       "Logotipo-letrero Shrikhand rojo con borde blanco y extrusión negra escalonada, sobre una banda negra de lema.",
@@ -493,7 +508,7 @@
       },
       {
         "name": "The Sin Antetítulo Rule",
-        "body": "Ningún texto pequeño en mayúsculas con tracking sobre un titular o sección. Las mayúsculas pequeñas existen solo dentro de una marca rellena (\"Ejemplo\").",
+        "body": "Ningún texto pequeño en mayúsculas con tracking sobre un titular o sección. Las mayúsculas pequeñas existen solo dentro de una marca rellena (\"Ejemplo\", amarilla).",
         "section": "typography"
       },
       {

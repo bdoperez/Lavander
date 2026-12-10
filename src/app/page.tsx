@@ -28,9 +28,9 @@ export default function Bienvenida() {
                 Lavado, secado y doblado
               </p>
             </div>
-            <Destello className="absolute top-6 right-10 z-10 h-7 w-7 text-blanco" />
+            <Destello className="absolute top-6 right-10 z-10 h-7 w-7 text-amarillo" />
             <Destello className="absolute top-16 right-4 z-10 h-4 w-4 text-blanco" />
-            <Destello className="absolute top-60 right-6 z-10 h-8 w-8 text-blanco" />
+            <Destello className="absolute top-60 right-6 z-10 h-8 w-8 text-amarillo" />
             <Destello className="absolute top-72 right-14 z-10 h-4 w-4 text-blanco" />
 
             <p className="etiqueta absolute top-3 left-3 z-20 -rotate-[7deg] rounded-[10px] bg-fucsia p-1.5">
@@ -42,7 +42,7 @@ export default function Bienvenida() {
             </p>
 
             <Estallido className="sticker absolute top-[12.5rem] right-2 z-20 h-24 w-24">
-              <span className="block font-retro text-[1.25rem] leading-[0.95] text-rojo">
+              <span className="block font-retro text-[1.25rem] leading-[0.95] text-negro">
                 Por
                 <br />
                 kilo
@@ -67,6 +67,7 @@ export default function Bienvenida() {
               <span className="block text-[3.5rem]">para guardar</span>
             </h1>
           </section>
+          <div aria-hidden="true" className="franjas-cassette" />
 
           <div className="px-5">
             <p className="mt-4 max-w-[36ch] text-[1.0625rem] leading-snug">
@@ -110,10 +111,11 @@ export default function Bienvenida() {
             Antes de recibir su primer pedido, cada lavandero pasa por estos controles.
           </p>
 
-          <figure className="etiqueta relative mt-8 -rotate-2 rounded-[8px] border-[3px] border-blanco bg-blanco p-5 text-negro">
+          <figure className="etiqueta relative mt-8 -rotate-2 rounded-[8px] border-[3px] border-blanco bg-blanco px-5 pt-5 text-negro">
+            <span aria-hidden="true" className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-3 bg-amarillo/85" />
             <figcaption className="flex items-end justify-between gap-3 border-b-[3px] border-negro pb-2">
               <span className="font-display text-[1.75rem] uppercase leading-none">Ficha de lavandero</span>
-              <span className="mb-0.5 rounded-[4px] bg-rojo px-1.5 py-0.5 text-[0.8125rem] font-semibold uppercase text-blanco">
+              <span className="mb-0.5 rounded-[4px] bg-amarillo px-1.5 py-0.5 text-[0.8125rem] font-semibold uppercase text-negro">
                 Ejemplo
               </span>
             </figcaption>
@@ -144,10 +146,11 @@ export default function Bienvenida() {
                 </li>
               ))}
             </ul>
+            <div aria-hidden="true" className="franjas-cassette -mx-5 mt-2 rounded-b-[5px]" />
           </figure>
 
           <p className="mt-8 flex items-start gap-3 text-[1.0625rem] leading-snug">
-            <Check className="mt-0.5 h-6 w-6 shrink-0 text-aguamarina" />
+            <Check className="mt-0.5 h-6 w-6 shrink-0 text-amarillo" />
             <span>
               <strong className="font-semibold">El lavandero responde por tu ropa.</strong> La pesa y fotografía al
               recibirla, y se hace cargo si algo se daña o se pierde.
@@ -160,7 +163,7 @@ export default function Bienvenida() {
       <section aria-labelledby="como-funciona" className="grano grano-suave bg-blanco text-negro">
         <div className="mx-auto max-w-md px-5 pt-10 pb-14">
           <h2 id="como-funciona" className="font-display text-[2.75rem] uppercase leading-none text-rojo">
-            En este número
+            <span className="destacador">En este número</span>
           </h2>
           <ol className="mt-6 flex flex-col">
             <li className="flex gap-4 border-t-2 border-negro py-4">
