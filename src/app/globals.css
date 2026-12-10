@@ -100,7 +100,13 @@ html {
 
 /* Titular impreso: relleno amarillo con contorno rojo, legible sobre la ilustración */
 .titular {
-  -webkit-text-stroke: 7px var(--rojo-oscuro);
+  -webkit-text-stroke: 2px var(--rojo-oscuro);
+  paint-order: stroke fill;
+}
+
+/* Línea lateral de portada, como "KUDLA STYLE" */
+.linea-lateral {
+  -webkit-text-stroke: 4px var(--rojo-oscuro);
   paint-order: stroke fill;
 }
 
@@ -124,4 +130,14 @@ html {
   .linea-secundaria:hover {
     color: var(--amarillo);
   }
+}
+
+/* Logotipo retro: extrusión sólida impresa, como los letreros de lavandería */
+.logo-retro {
+  text-shadow:
+    1px 1px 0 #8f1711,
+    2px 2px 0 #8f1711,
+    3px 3px 0 #8f1711,
+    4px 4px 0 #8f1711,
+    5px 5px 0 #8f1711;
 }

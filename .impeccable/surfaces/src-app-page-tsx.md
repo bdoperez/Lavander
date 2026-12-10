@@ -13,11 +13,11 @@ Scope: pantalla de entrada de la PWA. Mode: Persuade. Audience: vecinos de Vitac
 
 THESIS: Lavander se presenta como la portada de una revista de lavandería retro: la portada misma es la app, y sus titulares de portada son los dos caminos (pedir lavado, ganar lavando). Rechaza la app de lavandería blanca y celeste con burbujas.
 
-OWN-WORLD: Fondo rojo tomate con grano de papel impreso; masthead "Lavander" en letra retro gruesa (Shrikhand) color crema; titulares condensados enormes (Anton) en amarillo sol y crema; lavadoras naranjas sobre pared menta y piso de damero verde, dibujadas como afiche serigrafiado y recortadas con borde crema tipo sticker; stickers en estallido amarillo; cuerpo en Archivo.
+OWN-WORLD: Retro-pop de lavandería, según las dos referencias que Bernardo eligió (afiche "Soap'n Suds" y portada "BASICS"): pasillo de lavandería en perspectiva a sangre completa, con paredes y techo menta, filas de lavadoras naranjas, lámparas colgantes y piso de damero verde; logotipo "Lavander" en Shrikhand rojo inclinado con extrusión sólida y destellos morados; línea "Lavandería de barrio" en naranja; sticker cuadrado rojo con texto amarillo condensado; titulares Anton en amarillo; grano de película; cuerpo en Archivo sobre rojo tomate.
 
 STORY: El visitante entiende "tu ropa lavada, seca y doblada por un vecino, por kilo", cree que es simple y confiable (precio antes de confirmar, garantía), y toca "Pedir lavado" o "Ganar lavando".
 
-FIRST VIEWPORT: Masthead arriba a todo el ancho; ilustración recortada al centro, levemente girada, con el titular "Ropa lista para guardar" sobreimpreso y un sticker "Por kilo"; abajo, dos titulares de portada que son botones de ancho completo: amarillo "Pedir lavado" (principal) y contorno crema "Ganar lavando"; enlace "Ya tengo cuenta" debajo.
+FIRST VIEWPORT: Pasillo a todo el ancho en los primeros 29rem; logotipo inclinado arriba, sticker "Lavanderos verificados" arriba a la izquierda, línea lateral "Cédula / Antecedentes / Reseñas", estallido "Por kilo" a la derecha y titular "Ropa lista para guardar" sobre una franja oscura del piso; debajo, la bajada, el titular-botón amarillo "Pedir lavado", la línea "Ganar lavando" y "Ingresa", todo dentro de 390x844. Cambio pedido por Bernardo: "el diseño no se acerca lo suficiente a la estética de las imágenes".
 
 FORM: Portada de revista sobre lavandería retro: mundo fijado por Bernardo ("Me gusta un estilo similar al de una revista. Y me imagino una estética de lavandería retro."); la experiencia de portada con titulares-botón es candidata 5 de la lista propia, seed:ddbdc21d8376c4fb
 
