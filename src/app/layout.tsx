@@ -8,13 +8,13 @@ const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo" });
 
 export const metadata: Metadata = {
   title: "Lavander",
-  description: "Tu ropa lavada, seca y doblada por lavanderos de tu barrio.",
+  description: "Tu ropa lavada, seca y doblada por lavanderos verificados.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#c8201a",
+  themeColor: "#4fb8ad",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

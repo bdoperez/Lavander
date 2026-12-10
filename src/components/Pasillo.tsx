@@ -1,5 +1,5 @@
-// Pasillo de lavandería retro en perspectiva de un punto: paredes y techo menta,
-// filas de lavadoras naranjas a ambos lados, lámparas colgantes y piso de damero.
+// Pasillo retro en perspectiva de un punto: paredes de azulejo aguamarina,
+// filas de lavadoras de acero a ambos lados, lámparas colgantes y piso de damero negro y blanco.
 // Ilustración propia dibujada en código.
 
 const ANCHO = 390;
@@ -35,8 +35,8 @@ function Piso() {
   }
   return (
     <g>
-      <polygon points={pts([proy(-PARED, 0, 0.9), proy(PARED, 0, 0.9), proy(PARED, 0, 40), proy(-PARED, 0, 40)])} fill="#e9e1cf" />
-      <g fill="#1f5a4c">{casillas}</g>
+      <polygon points={pts([proy(-PARED, 0, 0.9), proy(PARED, 0, 0.9), proy(PARED, 0, 40), proy(-PARED, 0, 40)])} fill="#f3f1ea" />
+      <g fill="#141414">{casillas}</g>
     </g>
   );
 }
@@ -55,10 +55,10 @@ function Fila({ lado }: { lado: -1 | 1 }) {
     const r = (0.3 * ESCALA) / ((z0 + z1) / 2);
     maquinas.push(
       <g key={i}>
-        <polygon points={pts(frente)} fill="#d8672b" stroke="#7a3412" strokeWidth={Math.max(0.4, 2 / (i + 1))} />
-        <polygon points={pts(tablero)} fill="#b8521f" />
-        <ellipse cx={cx} cy={cy} rx={ancho * 0.36} ry={r} fill="#d9d4c7" />
-        <ellipse cx={cx} cy={cy} rx={ancho * 0.27} ry={r * 0.76} fill="#20302e" />
+        <polygon points={pts(frente)} fill="#cfd2ce" stroke="#6f7472" strokeWidth={Math.max(0.4, 2 / (i + 1))} />
+        <polygon points={pts(tablero)} fill="#a9adaa" />
+        <ellipse cx={cx} cy={cy} rx={ancho * 0.36} ry={r} fill="#eef0ee" />
+        <ellipse cx={cx} cy={cy} rx={ancho * 0.27} ry={r * 0.76} fill="#2b3634" />
         <ellipse cx={cx - lado * ancho * 0.06} cy={cy - r * 0.3} rx={ancho * 0.07} ry={r * 0.22} fill="#e9f2ee" opacity="0.55" />
       </g>,
     );
@@ -67,8 +67,30 @@ function Fila({ lado }: { lado: -1 | 1 }) {
   const pared = [proy(x, 1.02, 0.8), proy(x, 2.2, 0.8), proy(x, 2.2, 40), proy(x, 1.02, 40)];
   return (
     <g>
-      <polygon points={pts(pared)} fill={lado < 0 ? "#8fcfc0" : "#83c6b6"} />
+      <polygon points={pts(pared)} fill={lado < 0 ? "#55bdb2" : "#4cb2a7"} />
+      <Azulejos x={x} />
       {maquinas.reverse()}
+    </g>
+  );
+}
+
+// Juntas de los azulejos sobre la pared, como en la foto de referencia
+function Azulejos({ x }: { x: number }) {
+  const lineas = [];
+  for (let k = 0; k <= 10; k++) {
+    const y = 1.02 + k * 0.118;
+    const [x1, y1] = proy(x, y, 0.8);
+    const [x2, y2] = proy(x, y, 40);
+    lineas.push(<line key={`h${k}`} x1={x1} y1={y1} x2={x2} y2={y2} />);
+  }
+  for (let z = 0.8; z < 14; z += 0.118) {
+    const [x1, y1] = proy(x, 1.02, z);
+    const [x2, y2] = proy(x, 2.2, z);
+    lineas.push(<line key={`v${z.toFixed(3)}`} x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth={Math.max(0.3, 1.6 / z)} />);
+  }
+  return (
+    <g stroke="#dff2ee" strokeWidth="1" opacity="0.75">
+      {lineas}
     </g>
   );
 }
@@ -82,7 +104,7 @@ function Lamparas() {
         const r = (0.34 * ESCALA) / z;
         return (
           <g key={z}>
-            <line x1={cx} y1={techo} x2={cx} y2={cy} stroke="#5c7d74" strokeWidth={Math.max(0.6, 3 / z)} />
+            <line x1={cx} y1={techo} x2={cx} y2={cy} stroke="#2b3634" strokeWidth={Math.max(0.6, 3 / z)} />
             <ellipse cx={cx} cy={cy + r * 0.25} rx={r * 1.25} ry={r * 0.6} fill="#fff6d8" opacity="0.35" />
             <path d={`M${cx - r} ${cy} q ${r} ${-r * 0.7} ${2 * r} 0 z`} fill="#f4ead2" />
             <ellipse cx={cx} cy={cy} rx={r} ry={r * 0.22} fill="#fffaf0" />
@@ -107,16 +129,16 @@ export function Pasillo({ className }: { className?: string }) {
         </filter>
         <radialGradient id="vineta" cx="50%" cy="45%" r="75%">
           <stop offset="55%" stopColor="#000" stopOpacity="0" />
-          <stop offset="100%" stopColor="#0b1a17" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#000" stopOpacity="0.45" />
         </radialGradient>
       </defs>
       <g filter="url(#foto)">
         {/* techo */}
-        <rect width={ANCHO} height={ALTO} fill="#9ad6c7" />
-        <polygon points={pts([proy(-PARED, 2.2, 0.8), proy(PARED, 2.2, 0.8), proy(PARED, 2.2, 40), proy(-PARED, 2.2, 40)])} fill="#a6dccf" />
+        <rect width={ANCHO} height={ALTO} fill="#e6efec" />
+        <polygon points={pts([proy(-PARED, 2.2, 0.8), proy(PARED, 2.2, 0.8), proy(PARED, 2.2, 40), proy(-PARED, 2.2, 40)])} fill="#eef4f1" />
         {/* fondo del pasillo */}
-        <rect x={FX - 18} y={FY - 40} width="36" height="46" fill="#7fbfb0" />
-        <rect x={FX - 6} y={FY - 26} width="12" height="32" fill="#3f6f66" />
+        <rect x={FX - 18} y={FY - 40} width="36" height="46" fill="#4fb8ad" />
+        <rect x={FX - 6} y={FY - 26} width="12" height="32" fill="#1d6b63" />
         <Piso />
         <Fila lado={-1} />
         <Fila lado={1} />

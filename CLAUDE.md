@@ -29,4 +29,5 @@ Plan completo: https://claude.ai/artifact/7SmuEY7ccDDFRpi5EJ5tze
 - Al cerrar cada fase: `/impeccable polish`, `harden`, `clarify` y `adapt`.
 - Accesibilidad WCAG AA como mínimo.
 - Movimiento e interacción: sigue las skills de Emil Kowalski en `.claude/skills/` (`emil-design-eng`, `animate`). Todo PR que agregue o cambie animaciones corre `/review-animations`.
-- Confianza ante todo: el precio total se muestra antes de confirmar; reseñas, seguimiento y garantía visibles.
+- Confianza ante todo: el precio total se muestra antes de confirmar; reseñas, seguimiento y verificación del lavandero visibles. No hay garantía de la plataforma: el lavandero responde por daño o pérdida.
+- Lavander no es una lavandería: no usar "lavandería" ni "vecinos" para describir la oferta; quienes lavan son "lavanderos".
