@@ -22,7 +22,7 @@ Lavander conecta a quienes no quieren lavar su ropa con lavanderos particulares 
 
 ## Positioning
 
-Un marketplace de personas, no una lavandería: cada lavandero es un vecino con perfil, tarifa por kg y reseñas propias. El cliente ve el precio total antes de confirmar, y el lavandero obtiene un ingreso flexible desde su casa.
+Un marketplace de personas, no una lavandería: cada lavandero es una persona verificada con perfil, tarifa por kg y reseñas propias. El cliente ve el precio total antes de confirmar, y el lavandero obtiene un ingreso flexible desde su casa.
 
 ## Operating Context
 
@@ -34,9 +34,9 @@ Un marketplace de personas, no una lavandería: cada lavandero es un vecino con 
 
 ## Capabilities and Constraints
 
-- MVP: registro de clientes y lavanderos, verificación de lavanderos (RUT y foto), tarifa por kg, zona y horarios, pedido con precio estimado, estados, pago en la app con Mercado Pago desde el día uno, reseñas, reclamos y garantía.
+- MVP: registro de clientes y lavanderos, verificación de lavanderos (RUT, foto y foto de la cédula, confirmados por Bernardo; selfie comparada con la cédula y certificado de antecedentes, propuestos y pendientes de su confirmación), tarifa por kg, zona y horarios, pedido con precio estimado, estados, pago en la app con Mercado Pago desde el día uno, reseñas y reclamos. Sin garantía de la plataforma: el lavandero responde por daño o pérdida (decisión de Bernardo, para evitar estafas a la app).
 - Piloto en Vitacura con 5 a 10 lavanderos.
-- Sin decidir: tope de la garantía, comisión de la plataforma, si Mercado Pago permite dividir el pago entre lavandero y plataforma.
+- Sin decidir: cómo se hace efectiva la responsabilidad del lavandero, comisión de la plataforma, si Mercado Pago permite dividir el pago entre lavandero y plataforma.
 
 ## Brand Commitments
 
@@ -50,7 +50,7 @@ Un marketplace de personas, no una lavandería: cada lavandero es un vecino con 
 
 ## Product Principles
 
-1. Confianza primero: precio total antes de confirmar, garantía, reseñas y seguimiento siempre a la vista.
+1. Confianza primero: precio total antes de confirmar, lavandero verificado que responde por la ropa, reseñas y seguimiento siempre a la vista. Bernardo pidió recalcar la confianza en el lavandero por todos los antecedentes que se le exigen.
 2. El lavandero es tan cliente como quien pide: registrarse, fijar tarifa y cobrar debe ser simple.
 3. Vender el resultado ("ropa lista para guardar"), no el proceso.
 4. Hecho para el celular y para momentos cortos.

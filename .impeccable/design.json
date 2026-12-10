@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T21:22:05.103099+00:00",
+  "title": "Design System: Lavander",
+  "extensions": {
+    "colorMeta": {
+      "aguamarina": {
+        "role": "primary",
+        "displayName": "Aguamarina Azulejo",
+        "canonical": "#4fb8ad",
+        "tonalRamp": [
+          "#000f0d",
+          "#082d29",
+          "#1a4f49",
+          "#2c736c",
+          "#409a91",
+          "#5fc1b7",
+          "#92e3d9",
+          "#bafef5"
+        ]
+      },
+      "aguamarina-oscura": {
+        "role": "primary",
+        "displayName": "Aguamarina Oscura",
+        "canonical": "#1d6b63",
+        "tonalRamp": [
+          "#00100e",
+          "#002f2a",
+          "#08504a",
+          "#2c736b",
+          "#5e958e",
+          "#8cb8b2",
+          "#b7dad4",
+          "#daf5f1"
+        ]
+      },
+      "rojo": {
+        "role": "secondary",
+        "displayName": "Rojo Letrero",
+        "canonical": "#d7191f",
+        "tonalRamp": [
+          "#290000",
+          "#570000",
+          "#8a0001",
+          "#bf0b16",
+          "#e94841",
+          "#ff8578",
+          "#febfb7",
+          "#fee9e6"
+        ]
+      },
+      "rojo-oscuro": {
+        "role": "secondary",
+        "displayName": "Rojo Oscuro",
+        "canonical": "#a3121a",
+        "tonalRamp": [
+          "#2a0000",
+          "#560000",
+          "#87000c",
+          "#b1322f",
+          "#cf645c",
+          "#eb9289",
+          "#fcc0b9",
+          "#fee9e6"
+        ]
+      },
+      "fucsia": {
+        "role": "tertiary",
+        "displayName": "Fucsia Sello",
+        "canonical": "#cc1d6c",
+        "tonalRamp": [
+          "#260009",
+          "#530023",
+          "#830040",
+          "#b7125f",
+          "#df4a82",
+          "#fd7fa8",
+          "#fdbcce",
+          "#fee8ed"
+        ]
+      },
+      "negro": {
+        "role": "neutral",
+        "displayName": "Negro",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "blanco": {
+        "role": "neutral",
+        "displayName": "Blanco Papel",
+        "canonical": "#faf8f3",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#272625",
+          "#454544",
+          "#676664",
+          "#8a8987",
+          "#afaeaa",
+          "#d2d1cd",
+          "#f0eee9"
+        ]
+      },
+      "amarillo": {
+        "role": "accent",
+        "displayName": "Amarillo Noventa",
+        "canonical": "#ffd23f",
+        "tonalRamp": [
+          "#2b2000",
+          "#574200",
+          "#866700",
+          "#b88e00",
+          "#e6b400",
+          "#ffd23f",
+          "#ffe48a",
+          "#fff6d6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "logotipo": {
+        "displayName": "Logotipo",
+        "purpose": "El nombre Lavander en la tapa: letrero rojo sesgado -8°, borde blanco de 6px y extrusión negra."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titular de portada; líneas de 4.6rem y 3.5rem, blanco con contorno negro de 2px."
+      },
+      "titulo-seccion": {
+        "displayName": "Título de sección",
+        "purpose": "Título aguamarina de la página negra de confianza."
+      },
+      "display-interior": {
+        "displayName": "Display interior",
+        "purpose": "Titular negro de páginas provisorias."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titulares-botón y título En este número."
+      },
+      "masthead": {
+        "displayName": "Masthead",
+        "purpose": "El nombre en páginas interiores, girado -3°, con el mismo letrero."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Pasos numerados y nombre en la ficha."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Título de la ficha de lavandero."
+      },
+      "lema": {
+        "displayName": "Lema",
+        "purpose": "Banda negra Lavado, secado y doblado bajo el logotipo."
+      },
+      "lateral": {
+        "displayName": "Lateral",
+        "purpose": "Línea lateral de portada, blanca con contorno negro de 4px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sticker Lavanderos verificados y sello Verificado."
+      },
+      "sticker": {
+        "displayName": "Sticker",
+        "purpose": "Texto rojo dentro del estallido."
+      },
+      "body-lg": {
+        "displayName": "Body grande",
+        "purpose": "Texto corrido de la tapa y de las páginas, medida 36ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Títulos de controles y texto base."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Bajadas de titulares-botón, detalle de controles y enlace de ingreso."
+      },
+      "nota": {
+        "displayName": "Nota",
+        "purpose": "Marca Ejemplo y aclaraciones."
+      }
+    },
+    "shadows": [
+      {
+        "name": "etiqueta",
+        "value": "0 5px 8px -3px rgb(20 20 20 / 0.5)",
+        "purpose": "Algo pegado: banda de lema, sticker verificados, botón principal y ficha."
+      },
+      {
+        "name": "extrusion-letrero",
+        "value": "1px 1px 0 var(--negro), 2px 2px 0 var(--negro), 3px 3px 0 var(--negro), 4px 4px 0 var(--negro), 5px 5px 0 var(--negro), 6px 6px 0 var(--negro)",
+        "purpose": "text-shadow solo del logotipo (tapa y masthead), con -webkit-text-stroke 6px var(--blanco)."
+      },
+      {
+        "name": "mal-registro",
+        "value": "duplicado del estallido en var(--negro), translate(2.5px 3px)",
+        "purpose": "Solo el estallido."
+      }
+    ],
+    "textures": [
+      {
+        "name": "grano",
+        "value": "ruido fractal SVG, mix-blend-mode multiply, opacidad 0.16",
+        "purpose": "Grano de papel sobre la tapa aguamarina."
+      },
+      {
+        "name": "grano-suave",
+        "value": "opacidad 0.08",
+        "purpose": "Grano sobre las páginas negra y blanca."
+      },
+      {
+        "name": "piso-oscuro",
+        "value": "linear-gradient(to bottom, transparent, rgb(20 20 20 / 0.9)), 12rem de alto",
+        "purpose": "Único degradado: oscurece el piso bajo el titular."
+      },
+      {
+        "name": "damero",
+        "value": "repeating-conic-gradient(var(--negro) 0 25%, var(--blanco) 0 50%) 0 0 / 1.5rem 1.5rem; height 1.5rem",
+        "purpose": "Franja entre soportes; mismo damero que el piso del pasillo."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Curva de todo movimiento de interfaz."
+      },
+      {
+        "name": "presion",
+        "value": "transform: scale(0.97) 160ms var(--ease-out)",
+        "purpose": "Respuesta al toque en todo lo que se toca."
+      },
+      {
+        "name": "hover",
+        "value": "background-color/color 160ms ease, solo en (hover: hover) and (pointer: fine)",
+        "purpose": "Respuesta al puntero fino."
+      },
+      {
+        "name": "sticker-entrada",
+        "value": "@starting-style rotate(-24deg) scale(0.9) a rotate(-12deg); transform 260ms, opacity 220ms, retraso 120ms",
+        "purpose": "El estallido se pega una sola vez al cargar."
+      },
+      {
+        "name": "limite",
+        "value": "< 300ms",
+        "purpose": "Duración máxima de movimiento de interfaz."
+      },
+      {
+        "name": "movimiento-reducido",
+        "value": "solo opacidad (200ms ease)",
+        "purpose": "prefers-reduced-motion: sin escala ni giro."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "columna",
+        "value": "28rem (448px) máximo; diseño base 390px; tapa de 29rem de alto"
+      }
+    ],
+    "focus": {
+      "value": "outline 3px solid var(--negro); outline-offset 2px; box-shadow 0 0 0 7px var(--blanco)",
+      "purpose": "Anillo de foco doble global, visible sobre aguamarina, negro y blanco."
+    },
+    "selection": {
+      "value": "background var(--rojo); color var(--blanco)",
+      "purpose": "Selección de texto."
+    },
+    "contrast": [
+      {
+        "pair": "negro/aguamarina",
+        "ratio": 7.71,
+        "aa": "pasa"
+      },
+      {
+        "pair": "aguamarina/negro",
+        "ratio": 7.71,
+        "aa": "pasa"
+      },
+      {
+        "pair": "blanco/negro",
+        "ratio": 17.36,
+        "aa": "pasa"
+      },
+      {
+        "pair": "blanco/rojo",
+        "ratio": 4.89,
+        "aa": "pasa (texto normal, poco margen)"
+      },
+      {
+        "pair": "blanco/rojo-oscuro",
+        "ratio": 7.44,
+        "aa": "pasa"
+      },
+      {
+        "pair": "blanco/fucsia",
+        "ratio": 5.0,
+        "aa": "pasa"
+      },
+      {
+        "pair": "aguamarina-oscura/blanco",
+        "ratio": 5.93,
+        "aa": "pasa"
+      },
+      {
+        "pair": "negro 70%/blanco",
+        "ratio": 6.69,
+        "aa": "pasa"
+      },
+      {
+        "pair": "blanco/aguamarina",
+        "ratio": 2.25,
+        "aa": "falla: solo con contorno negro o como pieza no textual"
+      },
+      {
+        "pair": "rojo/aguamarina",
+        "ratio": 2.17,
+        "aa": "falla: solo el logotipo, con borde blanco"
+      },
+      {
+        "pair": "negro/rojo",
+        "ratio": 3.55,
+        "aa": "falla para texto normal"
+      },
+      {
+        "pair": "negro/fucsia",
+        "ratio": 3.47,
+        "aa": "falla para texto normal"
+      },
+      {
+        "pair": "rojo/negro",
+        "ratio": 3.55,
+        "aa": "falla para texto normal"
+      },
+      {
+        "pair": "fucsia/negro",
+        "ratio": 3.47,
+        "aa": "falla para texto normal"
+      },
+      {
+        "pair": "aguamarina-oscura/aguamarina",
+        "ratio": 2.64,
+        "aa": "falla 3:1 no textual; solo la silueta decorativa del retrato"
+      }
+    ],
+    "pigments": [
+      {
+        "name": "acero-lavadora",
+        "value": "#cfd2ce",
+        "purpose": "Frente de las lavadoras (contorno #6f7472, tablero #a9adaa)."
+      },
+      {
+        "name": "puerta-lavadora",
+        "value": "#eef0ee",
+        "purpose": "Aro de la puerta; vidrio #2b3634 con brillo #e9f2ee al 55%."
+      },
+      {
+        "name": "azulejo-pared",
+        "value": "#55bdb2 / #4cb2a7",
+        "purpose": "Paredes izquierda y derecha del pasillo."
+      },
+      {
+        "name": "junta-azulejo",
+        "value": "#dff2ee al 75%",
+        "purpose": "Juntas de los azulejos."
+      },
+      {
+        "name": "techo",
+        "value": "#e6efec / #eef4f1",
+        "purpose": "Techo del pasillo."
+      },
+      {
+        "name": "piso-claro",
+        "value": "#f3f1ea",
+        "purpose": "Casillas claras del piso de damero."
+      },
+      {
+        "name": "lampara-calida",
+        "value": "#fff6d8 al 35% / #f4ead2 / #fffaf0",
+        "purpose": "Halo, pantalla y borde de las lámparas; cable #2b3634."
+      },
+      {
+        "name": "vineta",
+        "value": "radial negro 0 a 45%",
+        "purpose": "Viñeta del pasillo."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón de portada principal",
+      "kind": "button",
+      "refersTo": "boton-portada-principal",
+      "description": "Titular-botón rojo a todo el ancho para la acción principal de la tapa.",
+      "html": "<div class=\"ds-tapa\"><a href=\"#\" class=\"ds-btn-principal\"><span class=\"ds-btn-titular\">Pedir lavado</span><span class=\"ds-btn-bajada\">Quiero que laven mi ropa</span></a></div>",
+      "css": ":host{--aguamarina:#4fb8ad;--aguamarina-oscura:#1d6b63;--negro:#141414;--blanco:#faf8f3;--rojo:#d7191f;--rojo-oscuro:#a3121a;--fucsia:#cc1d6c;--ease-out:cubic-bezier(0.23,1,0.32,1)} :focus-visible{outline:3px solid var(--negro);outline-offset:2px;box-shadow:0 0 0 7px var(--blanco)} .ds-tapa{background:var(--aguamarina);padding:20px} .ds-btn-principal{display:block;text-decoration:none;background:var(--rojo);color:var(--blanco);border:3px solid var(--negro);padding:8px 16px 10px;transform:rotate(-1deg);box-shadow:0 5px 8px -3px rgb(20 20 20 / 0.5);transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease} .ds-btn-titular{display:block;font-family:Anton,sans-serif;font-size:2.75rem;line-height:1;text-transform:uppercase} .ds-btn-bajada{display:block;font-family:Archivo,system-ui,sans-serif;font-size:0.9375rem;font-weight:600} .ds-btn-principal:active{transform:rotate(-1deg) scale(0.97)} @media (hover:hover) and (pointer:fine){.ds-btn-principal:hover{background:var(--rojo-oscuro)}}"
+    },
+    {
+      "name": "Botón de portada secundario",
+      "kind": "button",
+      "refersTo": "boton-portada-secundario",
+      "description": "Titular-botón sin relleno con regla negra para el camino del lavandero.",
+      "html": "<div class=\"ds-tapa\"><a href=\"#\" class=\"ds-btn-secundario\"><span class=\"ds-btn-titular\">Ganar lavando</span><span class=\"ds-btn-bajada\">Lava desde tu casa y fija tu tarifa por kilo</span></a></div>",
+      "css": ":host{--aguamarina:#4fb8ad;--aguamarina-oscura:#1d6b63;--negro:#141414;--blanco:#faf8f3;--rojo:#d7191f;--rojo-oscuro:#a3121a;--fucsia:#cc1d6c;--ease-out:cubic-bezier(0.23,1,0.32,1)} :focus-visible{outline:3px solid var(--negro);outline-offset:2px;box-shadow:0 0 0 7px var(--blanco)} .ds-tapa{background:var(--aguamarina);padding:20px} .ds-btn-secundario{display:block;text-decoration:none;color:var(--negro);border-top:3px solid var(--negro);padding:8px 4px 4px;transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease} .ds-btn-titular{display:block;font-family:Anton,sans-serif;font-size:2.75rem;line-height:1;text-transform:uppercase} .ds-btn-bajada{display:block;font-family:Archivo,system-ui,sans-serif;font-size:0.9375rem;font-weight:500} .ds-btn-secundario:active{transform:scale(0.97)} @media (hover:hover) and (pointer:fine){.ds-btn-secundario:hover{background:var(--blanco)}}"
+    },
+    {
+      "name": "Logotipo-letrero y banda de lema",
+      "kind": "custom",
+      "refersTo": "logotipo-letrero",
+      "description": "Letrero rojo Shrikhand con borde blanco y extrusión negra, sobre la banda negra del lema.",
+      "html": "<div class=\"ds-tapa\"><div class=\"ds-sesgo\"><p class=\"ds-logo\">Lavander</p><p class=\"ds-lema\">Lavado, secado y doblado</p></div></div>",
+      "css": ":host{--aguamarina:#4fb8ad;--aguamarina-oscura:#1d6b63;--negro:#141414;--blanco:#faf8f3;--rojo:#d7191f;--rojo-oscuro:#a3121a;--fucsia:#cc1d6c;--ease-out:cubic-bezier(0.23,1,0.32,1)} .ds-tapa{background:var(--aguamarina);padding:32px 12px;overflow:hidden} .ds-sesgo{display:flex;flex-direction:column;align-items:center;transform:skewY(-8deg)} .ds-logo{font-family:Shrikhand,serif;font-size:4.6rem;line-height:0.9;color:var(--rojo);margin:0;-webkit-text-stroke:6px var(--blanco);paint-order:stroke fill;text-shadow:1px 1px 0 var(--negro),2px 2px 0 var(--negro),3px 3px 0 var(--negro),4px 4px 0 var(--negro),5px 5px 0 var(--negro),6px 6px 0 var(--negro)} .ds-lema{margin:4px 0 0 56px;background:var(--negro);color:var(--blanco);padding:4px 8px 2px;font-family:Anton,sans-serif;font-size:1.5rem;line-height:1;letter-spacing:0.025em;text-transform:uppercase;box-shadow:0 5px 8px -3px rgb(20 20 20 / 0.5);}"
+    },
+    {
+      "name": "Sticker Lavanderos verificados",
+      "kind": "chip",
+      "refersTo": "sticker-verificados",
+      "description": "Sticker fucsia con marco interior blanco, girado -7°.",
+      "html": "<div class=\"ds-tapa\"><p class=\"ds-sticker\"><span>Lavanderos<br>verificados</span></p></div>",
+      "css": ":host{--aguamarina:#4fb8ad;--aguamarina-oscura:#1d6b63;--negro:#141414;--blanco:#faf8f3;--rojo:#d7191f;--rojo-oscuro:#a3121a;--fucsia:#cc1d6c;--ease-out:cubic-bezier(0.23,1,0.32,1)} .ds-tapa{background:var(--aguamarina);padding:24px} .ds-sticker{display:inline-block;margin:0;background:var(--fucsia);border-radius:10px;padding:6px;transform:rotate(-7deg);box-shadow:0 5px 8px -3px rgb(20 20 20 / 0.5);} .ds-sticker span{display:block;border:2px solid var(--blanco);border-radius:6px;padding:6px 10px;text-align:center;font-family:Anton,sans-serif;font-size:1.25rem;line-height:0.95;text-transform:uppercase;color:var(--blanco)}"
+    },
+    {
+      "name": "Sticker estallido",
+      "kind": "custom",
+      "refersTo": "sticker-estallido",
+      "description": "Estallido blanco de 18 puntas con contorno y mal registro negro y texto rojo Por kilo.",
+      "html": "<div class=\"ds-tapa\"><div class=\"ds-estallido\"><svg viewBox=\"0 0 120 120\" aria-hidden=\"true\"><polygon points=\"60.00,2.00 68.16,13.71 79.84,5.50 83.50,19.30 97.28,15.57 96.00,29.79 110.23,31.00 104.17,43.93 117.12,49.93 107.00,60.00 117.12,70.07 104.17,76.07 110.23,89.00 96.00,90.21 97.28,104.43 83.50,100.70 79.84,114.50 68.16,106.29 60.00,118.00 51.84,106.29 40.16,114.50 36.50,100.70 22.72,104.43 24.00,90.21 9.77,89.00 15.83,76.07 2.88,70.07 13.00,60.00 2.88,49.93 15.83,43.93 9.77,31.00 24.00,29.79 22.72,15.57 36.50,19.30 40.16,5.50 51.84,13.71\" fill=\"#141414\" transform=\"translate(2.5 3)\"/><polygon points=\"60.00,2.00 68.16,13.71 79.84,5.50 83.50,19.30 97.28,15.57 96.00,29.79 110.23,31.00 104.17,43.93 117.12,49.93 107.00,60.00 117.12,70.07 104.17,76.07 110.23,89.00 96.00,90.21 97.28,104.43 83.50,100.70 79.84,114.50 68.16,106.29 60.00,118.00 51.84,106.29 40.16,114.50 36.50,100.70 22.72,104.43 24.00,90.21 9.77,89.00 15.83,76.07 2.88,70.07 13.00,60.00 2.88,49.93 15.83,43.93 9.77,31.00 24.00,29.79 22.72,15.57 36.50,19.30 40.16,5.50 51.84,13.71\" fill=\"#faf8f3\" stroke=\"#141414\" stroke-width=\"2.5\"/></svg><span>Por<br>kilo</span></div></div>",
+      "css": ":host{--aguamarina:#4fb8ad;--aguamarina-oscura:#1d6b63;--negro:#141414;--blanco:#faf8f3;--rojo:#d7191f;--rojo-oscuro:#a3121a;--fucsia:#cc1d6c;--ease-out:cubic-bezier(0.23,1,0.32,1)} .ds-tapa{background:var(--aguamarina);padding:24px} .ds-estallido{position:relative;display:grid;place-items:center;width:96px;height:96px;transform:rotate(-12deg)} .ds-estallido svg{position:absolute;inset:0;width:100%;height:100%} .ds-estallido span{position:relative;text-align:center;font-family:Shrikhand,serif;font-size:1.25rem;line-height:0.95;color:var(--rojo)}"
+    },
+    {
+      "name": "Franja de damero",
+      "kind": "custom",
+      "refersTo": "damero",
+      "description": "Banda de damero negro y blanco de 24px entre soportes.",
+      "html": "<div class=\"ds-tapa\"></div><div class=\"ds-damero\" aria-hidden=\"true\"></div><div class=\"ds-negra\"></div>",
+      "css": ":host{--aguamarina:#4fb8ad;--aguamarina-oscura:#1d6b63;--negro:#141414;--blanco:#faf8f3;--rojo:#d7191f;--rojo-oscuro:#a3121a;--fucsia:#cc1d6c;--ease-out:cubic-bezier(0.23,1,0.32,1)} .ds-tapa{background:var(--aguamarina);height:40px} .ds-negra{background:var(--negro);height:40px} .ds-damero{height:1.5rem;background:repeating-conic-gradient(var(--negro) 0 25%,var(--blanco) 0 50%) 0 0/1.5rem 1.5rem}"
+    },
+    {
+      "name": "Ficha de lavandero",
+      "kind": "card",
+      "refersTo": "ficha-lavandero",
+      "description": "Documento blanco pegado sobre la página negra, con marca Ejemplo, sello fucsia y controles.",
+      "html": "<div class=\"ds-negra\"><h2 class=\"ds-h2\">Le dejas tu ropa a alguien verificado</h2><figure class=\"ds-ficha\"><figcaption><span class=\"ds-ficha-titulo\">Ficha de lavandero</span><span class=\"ds-ejemplo\">Ejemplo</span></figcaption><div class=\"ds-persona\"><span class=\"ds-retrato\"><svg viewBox=\"0 0 80 80\" aria-hidden=\"true\"><circle cx=\"40\" cy=\"30\" r=\"15\" fill=\"#1d6b63\"/><path d=\"M10 80 C12 58 26 50 40 50 C54 50 68 58 70 80 Z\" fill=\"#1d6b63\"/></svg></span><span><span class=\"ds-nombre\">Carmen R.</span><span>Lava en Vitacura</span></span><span class=\"ds-sello\" aria-hidden=\"true\">Verificado</span></div><ul><li><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12.5l5 5L20 6.5\" fill=\"none\" stroke=\"#1d6b63\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span><b>Cédula y selfie</b><br>Comparamos su cara con la foto de su cédula.</span></li></ul></figure></div>",
+      "css": ":host{--aguamarina:#4fb8ad;--aguamarina-oscura:#1d6b63;--negro:#141414;--blanco:#faf8f3;--rojo:#d7191f;--rojo-oscuro:#a3121a;--fucsia:#cc1d6c;--ease-out:cubic-bezier(0.23,1,0.32,1)} .ds-negra{background:var(--negro);color:var(--blanco);padding:32px 20px;font-family:Archivo,system-ui,sans-serif} .ds-h2{margin:0 0 24px;font-family:Anton,sans-serif;font-weight:400;font-size:4rem;line-height:0.86;text-transform:uppercase;color:var(--aguamarina)} .ds-ficha{position:relative;margin:0;background:var(--blanco);color:var(--negro);border:3px solid var(--blanco);border-radius:8px;padding:20px;transform:rotate(-2deg);box-shadow:0 5px 8px -3px rgb(20 20 20 / 0.5);} .ds-ficha figcaption{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:3px solid var(--negro);padding-bottom:8px} .ds-ficha-titulo{font-family:Anton,sans-serif;font-size:1.75rem;line-height:1;text-transform:uppercase} .ds-ejemplo{background:var(--rojo);color:var(--blanco);border-radius:4px;padding:2px 6px;font-size:0.8125rem;font-weight:600;text-transform:uppercase} .ds-persona{position:relative;display:flex;align-items:center;gap:16px;margin-top:16px} .ds-retrato{display:grid;place-items:end;width:80px;height:96px;overflow:hidden;border:2px solid var(--negro);border-radius:4px;background:var(--aguamarina)} .ds-retrato svg{width:80px;height:80px} .ds-nombre{display:block;font-family:Anton,sans-serif;font-size:2rem;line-height:1;text-transform:uppercase} .ds-sello{position:absolute;top:56px;left:-8px;transform:rotate(-12deg);border:3px solid var(--fucsia);border-radius:6px;padding:2px 6px;font-family:Anton,sans-serif;font-size:1.25rem;line-height:1;text-transform:uppercase;color:var(--fucsia);mix-blend-mode:multiply} .ds-ficha ul{list-style:none;margin:16px 0 0;padding:0} .ds-ficha li{display:flex;gap:12px;border-top:2px solid rgb(20 20 20 / 0.15);padding:12px 0} .ds-ficha li svg{flex:none;width:24px;height:24px;margin-top:2px}"
+    },
+    {
+      "name": "Lista En este número",
+      "kind": "custom",
+      "refersTo": "lista-pasos",
+      "description": "Pasos numerados en papel blanco con numerales rojos y reglas negras.",
+      "html": "<div class=\"ds-papel\"><h2>En este número</h2><ol><li><span class=\"ds-num\">1</span><p><b>Pides y ves el precio.</b> Eliges un lavandero cerca de ti y sabes cuánto pagas antes de confirmar.</p></li><li><span class=\"ds-num\">2</span><p><b>Un lavandero lava tu ropa.</b> La pesa al recibirla, con foto de la balanza.</p></li></ol></div>",
+      "css": ":host{--aguamarina:#4fb8ad;--aguamarina-oscura:#1d6b63;--negro:#141414;--blanco:#faf8f3;--rojo:#d7191f;--rojo-oscuro:#a3121a;--fucsia:#cc1d6c;--ease-out:cubic-bezier(0.23,1,0.32,1)} .ds-papel{background:var(--blanco);color:var(--negro);padding:40px 20px;font-family:Archivo,system-ui,sans-serif} .ds-papel h2{margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:2.75rem;line-height:1;text-transform:uppercase;color:var(--rojo)} .ds-papel ol{list-style:none;margin:24px 0 0;padding:0} .ds-papel li{display:flex;gap:16px;border-top:2px solid var(--negro);padding:16px 0} .ds-papel li:last-child{border-bottom:2px solid var(--negro)} .ds-num{width:24px;flex:none;font-family:Anton,sans-serif;font-size:2rem;line-height:1;color:var(--rojo);font-variant-numeric:tabular-nums} .ds-papel p{margin:0;font-size:1.0625rem;line-height:1.375} .ds-papel b{font-weight:600}"
+    },
+    {
+      "name": "Botón de contorno",
+      "kind": "button",
+      "refersTo": "boton-contorno",
+      "description": "Botón negro de contorno de las páginas provisorias.",
+      "html": "<div class=\"ds-tapa\"><a href=\"#\" class=\"ds-btn-contorno\">Volver a la portada</a></div>",
+      "css": ":host{--aguamarina:#4fb8ad;--aguamarina-oscura:#1d6b63;--negro:#141414;--blanco:#faf8f3;--rojo:#d7191f;--rojo-oscuro:#a3121a;--fucsia:#cc1d6c;--ease-out:cubic-bezier(0.23,1,0.32,1)} :focus-visible{outline:3px solid var(--negro);outline-offset:2px;box-shadow:0 0 0 7px var(--blanco)} .ds-tapa{background:var(--aguamarina);padding:20px} .ds-btn-contorno{display:inline-block;text-decoration:none;color:var(--negro);border:3px solid var(--negro);border-radius:6px;padding:12px 20px;font-family:Archivo,system-ui,sans-serif;font-weight:600;transition:transform 160ms var(--ease-out)} .ds-btn-contorno:active{transform:scale(0.97)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Portada Aguamarina",
+    "overview": "**Creative North Star: \"La Portada Aguamarina\"**\n\nLavander se ve como la portada de una revista retro-pop, y la portada es la app. La paleta sale de una foto de un pasillo de lavadoras con azulejos aguamarina: la tapa abre con ese pasillo en perspectiva de un punto, dibujado en código y a sangre completa, con paredes de azulejo aguamarina, filas de lavadoras de acero, lámparas colgantes y piso de damero negro y blanco que se oscurece hacia abajo para sostener el titular. Encima va el logotipo \"Lavander\" como letrero: Shrikhand rojo, sesgado, con borde blanco de 6px y extrusión negra escalonada; bajo él, la banda negra \"Lavado, secado y doblado\". Completan la tapa destellos amarillos y blancos de cuatro puntas, el sticker fucsia \"Lavanderos verificados\", la línea lateral \"Cédula / Antecedentes / Reseñas\" y el estallido amarillo \"Por kilo\"; una franja de cassette noventero (amarillo, rojo, fucsia, aguamarina) cierra el pasillo. Los dos caminos (pedir lavado, ganar lavando) son titulares de portada que se tocan.\n\nEl pasillo es una imagen, no el negocio: Lavander es un marketplace de personas, y el lenguaje nunca lo presenta como un local. El sistema rechaza la app de lavado celeste con burbujas y el aspecto de tarjeta SaaS: no hay tarjetas flotantes, degradados decorativos ni íconos de glifo. La jerarquía sale de la tipografía y del contraste de tinta, no de contenedores. El cuerpo en Archivo es sobrio a propósito, para que el titular y la promesa se lean en segundos en un celular de 390 px.\n\nBajo la tapa, la revista cambia de soporte y cada cambio se marca con una franja de damero: una página negra de confianza con título aguamarina y una ficha de lavandero blanca pegada (documento de ejemplo con sello fucsia \"Verificado\"), y luego la página blanca \"En este número\", con reglas horizontales en lugar de cajas.\n\n**The Persona, No Local Rule.** Lavander no es una lavandería: ni el texto ni la imagen lo describen como local, y quienes lavan son \"lavanderos\", nunca \"vecinos\".",
+    "keyCharacteristics": [
+      "Pasillo de lavadoras con azulejos aguamarina y piso de damero, a sangre completa, dibujado en SVG propio.",
+      "Logotipo-letrero Shrikhand rojo con borde blanco y extrusión negra escalonada, sobre una banda negra de lema.",
+      "Titulares Anton en mayúsculas; llamados a la acción como titulares de portada a todo el ancho.",
+      "Tres soportes impresos con grano, unidos por franjas de damero: tapa aguamarina, página negra, papel blanco.",
+      "Stickers, sellos y fichas pegados con giros leves entre -12° y -1°."
+    ],
+    "rules": [
+      {
+        "name": "The Persona, No Local Rule",
+        "body": "Lavander no es una lavandería: ni el texto ni la imagen lo describen como local, y quienes lavan son \"lavanderos\", nunca \"vecinos\".",
+        "section": "overview"
+      },
+      {
+        "name": "The Tres Soportes Rule",
+        "body": "Solo hay tres soportes: tapa aguamarina con texto negro, página negra con texto blanco y aguamarina, o papel blanco con texto negro y rojo. El rojo y el fucsia son piezas pegadas encima, nunca soportes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinta Según Soporte Rule",
+        "body": "Sobre aguamarina el texto es negro; sobre rojo y fucsia es blanco. El blanco y el rojo solo aparecen sobre aguamarina con contorno (titular, línea lateral, logotipo) o como pieza no textual (destellos).",
+        "section": "colors"
+      },
+      {
+        "name": "The Damero Rule",
+        "body": "El damero negro y blanco es el piso del pasillo y la franja de 1.5rem entre soportes; nunca fondo de contenido ni relleno de botones.",
+        "section": "colors"
+      },
+      {
+        "name": "The Titular Impreso Rule",
+        "body": "El texto blanco sobre el pasillo lleva contorno negro pintado detrás (`paint-order: stroke fill`): 2px en el titular, que además se apoya sobre el piso oscurecido, y 4px en la línea lateral.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sin Antetítulo Rule",
+        "body": "Ningún texto pequeño en mayúsculas con tracking sobre un titular o sección. Las mayúsculas pequeñas existen solo dentro de una marca rellena (\"Ejemplo\", amarilla).",
+        "section": "typography"
+      },
+      {
+        "name": "The Pegado, No Flotando Rule",
+        "body": "Una sola sombra difusa, corta y pegada al borde. Si algo parece flotar sobre la página, sobra la sombra.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Extrusión de Letrero Rule",
+        "body": "La extrusión sólida es del letrero, no de la interfaz: vive solo en el logotipo (y el mal registro solo en el estallido), nunca en botones, tarjetas ni titulares.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Foco Doble Rule",
+        "body": "Todo lo que se enfoca muestra el anillo negro y blanco; ninguna pieza lo reemplaza por su propia sombra.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** usar Aguamarina Azulejo (#4fb8ad), Negro (#141414) y Blanco Papel (#faf8f3) como los tres soportes, unidos por franjas de damero.",
+      "**Do** poner texto negro sobre aguamarina (7,7:1) y texto blanco sobre rojo (4,9:1) y fucsia (5,0:1).",
+      "**Do** escribir titulares en Anton en mayúsculas y el nombre en Shrikhand como letrero rojo con borde blanco.",
+      "**Do** hacer que las acciones principales sean titulares de portada a todo el ancho, con bajada en Archivo.",
+      "**Do** reservar el fucsia para lo verificado (sticker y sello).",
+      "**Do** dibujar la ilustración en código, propia, y marcar como \"Ejemplo\" toda persona o foto que no sea real.",
+      "**Do** separar contenido con reglas de 2px, no con cajas; la ficha es la única pieza con borde completo.",
+      "**Do** decir que el lavandero responde por la ropa si algo se daña o se pierde.",
+      "**Do** usar `--ease-out`, menos de 300ms, presión `scale(0.97)` y hover solo con puntero fino."
+    ],
+    "donts": [
+      "**Don't** llamar \"lavandería\" a Lavander ni describir a los lavanderos como \"vecinos\".",
+      "**Don't** escribir \"garantía\" ni prometer reembolsos de la plataforma: no hay garantía de Lavander, el lavandero responde por daño o pérdida.",
+      "**Don't** poner texto blanco o rojo sobre aguamarina sin contorno negro, ni texto negro sobre rojo o fucsia.",
+      "**Don't** usar los pigmentos del pasillo (acero, juntas, lámparas) como colores de interfaz.",
+      "**Don't** usar celeste, burbujas ni el lenguaje visual de lavado genérico.",
+      "**Don't** usar texto pequeño en mayúsculas como antetítulo.",
+      "**Don't** usar degradados fuera del oscurecimiento del piso bajo el titular, ni tarjetas flotantes o sombras difusas grandes.",
+      "**Don't** usar extrusión ni sombras sólidas desplazadas fuera del logotipo y el estallido.",
+      "**Don't** usar íconos de glifo ni de paquete; los checks, destellos y siluetas se dibujan en SVG.",
+      "**Don't** inventar fotos, testimonios ni cifras presentados como reales.",
+      "**Don't** animar en bucle ni pasar de 300ms en movimiento de interfaz."
+    ]
+  }
+}
