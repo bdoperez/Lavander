@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T20:53:52.777332+00:00",
+  "title": "Design System: Lavander",
+  "extensions": {
+    "colorMeta": {
+      "rojo": {
+        "role": "primary",
+        "displayName": "Rojo Tomate",
+        "canonical": "#c8201a",
+        "tonalRamp": [
+          "#3d0907",
+          "#5e0e0b",
+          "#82150f",
+          "#a81b15",
+          "#c8201a",
+          "#e2574f",
+          "#f09a94",
+          "#fadedc"
+        ]
+      },
+      "rojo-oscuro": {
+        "role": "primary",
+        "displayName": "Rojo Tinta",
+        "canonical": "#a81b15",
+        "tonalRamp": [
+          "#320806",
+          "#4f0d0a",
+          "#6f120e",
+          "#a81b15",
+          "#c4352d",
+          "#dd6c65",
+          "#eea6a1",
+          "#f9e0de"
+        ]
+      },
+      "amarillo": {
+        "role": "secondary",
+        "displayName": "Amarillo Sol",
+        "canonical": "#ffe14d",
+        "tonalRamp": [
+          "#3d3203",
+          "#6b5806",
+          "#9e830c",
+          "#d1ad14",
+          "#ffe14d",
+          "#ffe97f",
+          "#fff0a0",
+          "#fff9dc"
+        ]
+      },
+      "naranja": {
+        "role": "tertiary",
+        "displayName": "Naranja Lavadora",
+        "canonical": "#f26b1d",
+        "tonalRamp": [
+          "#3f1805",
+          "#68270a",
+          "#94390f",
+          "#d95413",
+          "#f26b1d",
+          "#f6955b",
+          "#fac09a",
+          "#fdeadc"
+        ]
+      },
+      "menta": {
+        "role": "tertiary",
+        "displayName": "Menta Pared",
+        "canonical": "#8ccfc0",
+        "tonalRamp": [
+          "#0f2f29",
+          "#1a4c42",
+          "#2a6d60",
+          "#4a9585",
+          "#8ccfc0",
+          "#addcd2",
+          "#cde9e3",
+          "#ecf7f4"
+        ]
+      },
+      "verde": {
+        "role": "tertiary",
+        "displayName": "Verde Damero",
+        "canonical": "#17473d",
+        "tonalRamp": [
+          "#0e2e28",
+          "#17473d",
+          "#22665a",
+          "#348a7a",
+          "#5aab9b",
+          "#8ccabd",
+          "#bde2da",
+          "#e8f5f2"
+        ]
+      },
+      "crema": {
+        "role": "neutral",
+        "displayName": "Crema Papel",
+        "canonical": "#f6ebd3",
+        "tonalRamp": [
+          "#3a3222",
+          "#5c5039",
+          "#827257",
+          "#a8977a",
+          "#cdbd9e",
+          "#e7dcc4",
+          "#f6ebd3",
+          "#fcf7ec"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#1e1a17",
+        "tonalRamp": [
+          "#1e1a17",
+          "#36302b",
+          "#504843",
+          "#6c635c",
+          "#8c847c",
+          "#b0a99f",
+          "#d4cec4",
+          "#f1ede6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "masthead": {
+        "displayName": "Masthead",
+        "purpose": "El nombre Lavander en la tapa, girado -3°."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titular de portada; líneas de 5.15rem y 3.9rem ajustadas al ancho."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titulares-botón y títulos de sección."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Pasos numerados en páginas interiores."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas pegadas."
+      },
+      "sticker": {
+        "displayName": "Sticker",
+        "purpose": "Texto dentro del estallido."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido, medida 34 a 36ch."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Bajadas de titulares-botón y enlace de ingreso."
+      },
+      "folio": {
+        "displayName": "Folio",
+        "purpose": "Solo la línea de folio bajo el masthead."
+      }
+    },
+    "shadows": [
+      {
+        "name": "etiqueta",
+        "value": "0 5px 8px -3px rgb(30 26 23 / 0.5)",
+        "purpose": "Algo pegado sobre el papel: etiquetas y botón principal."
+      }
+    ],
+    "textures": [
+      {
+        "name": "grano",
+        "value": "ruido fractal SVG, mix-blend-mode multiply, opacidad 0.16",
+        "purpose": "Grano de papel impreso sobre la tapa."
+      },
+      {
+        "name": "grano-suave",
+        "value": "opacidad 0.08",
+        "purpose": "Grano sobre papel crema."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Curva de todo movimiento de interfaz."
+      },
+      {
+        "name": "presion",
+        "value": "transform: scale(0.97) 160ms var(--ease-out)",
+        "purpose": "Respuesta al toque en todo lo que se toca."
+      },
+      {
+        "name": "hover",
+        "value": "background-color/color 160ms ease, solo en (hover: hover) and (pointer: fine)",
+        "purpose": "Respuesta al puntero fino."
+      },
+      {
+        "name": "sticker-entrada",
+        "value": "@starting-style rotate(-24deg) scale(0.9) a rotate(-12deg); transform 260ms, opacity 220ms, retraso 120ms",
+        "purpose": "El sticker se pega una sola vez al cargar."
+      },
+      {
+        "name": "limite",
+        "value": "< 300ms",
+        "purpose": "Duración máxima de movimiento de interfaz."
+      },
+      {
+        "name": "movimiento-reducido",
+        "value": "solo opacidad (200ms ease)",
+        "purpose": "prefers-reduced-motion: sin escala ni giro."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "columna",
+        "value": "28rem (448px) máximo; diseño base 390px"
+      }
+    ],
+    "focus": {
+      "value": "outline 3px solid var(--amarillo); outline-offset 3px",
+      "purpose": "Anillo de foco global."
+    }
+  },
+  "components": [
+    {
+      "name": "Botón de portada principal",
+      "kind": "button",
+      "refersTo": "boton-portada-principal",
+      "description": "Titular-botón amarillo a todo el ancho para la acción principal de la tapa.",
+      "html": "<div class=\"ds-tapa\"><a href=\"#\" class=\"ds-btn-principal\"><span class=\"ds-btn-titular\">Pedir lavado</span><span class=\"ds-btn-bajada\">Quiero que laven mi ropa</span></a></div>",
+      "css": ":host{--rojo:#c8201a;--rojo-oscuro:#a81b15;--crema:#f6ebd3;--amarillo:#ffe14d;--tinta:#1e1a17;--ease-out:cubic-bezier(0.23,1,0.32,1)} .ds-tapa{background:var(--rojo);padding:20px} .ds-btn-principal{display:block;text-decoration:none;background:var(--amarillo);color:var(--rojo-oscuro);border:3px solid var(--crema);padding:8px 16px 10px;transform:rotate(-1deg);box-shadow:0 5px 8px -3px rgb(30 26 23 / 0.5); transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease; cursor:pointer;} .ds-btn-titular{display:block;font-family:Anton,sans-serif;font-size:2.75rem;line-height:1;text-transform:uppercase} .ds-btn-bajada{display:block;font-family:Archivo,system-ui,sans-serif;font-size:0.9375rem;font-weight:600;color:var(--tinta)} @media (hover:hover) and (pointer:fine){.ds-btn-principal:hover{background:#fff0a0}} .ds-btn-principal:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px} .ds-btn-principal:active{transform:rotate(-1deg) scale(0.97)} @media (prefers-reduced-motion:reduce){.ds-btn-principal:active{transform:rotate(-1deg)}}"
+    },
+    {
+      "name": "Botón de portada secundario",
+      "kind": "button",
+      "refersTo": "boton-portada-secundario",
+      "description": "Titular-botón crema con regla superior para el segundo camino.",
+      "html": "<div class=\"ds-tapa\"><a href=\"#\" class=\"ds-btn-secundario\"><span class=\"ds-btn-titular\">Ganar lavando</span><span class=\"ds-btn-bajada\">Lava desde tu casa y fija tu tarifa por kilo</span></a></div>",
+      "css": ":host{--rojo:#c8201a;--rojo-oscuro:#a81b15;--crema:#f6ebd3;--amarillo:#ffe14d;--tinta:#1e1a17;--ease-out:cubic-bezier(0.23,1,0.32,1)} .ds-tapa{background:var(--rojo);padding:20px} .ds-btn-secundario{display:block;text-decoration:none;color:var(--crema);border-top:3px solid var(--crema);padding:8px 4px 4px; transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease; cursor:pointer;} .ds-btn-titular{display:block;font-family:Anton,sans-serif;font-size:2.75rem;line-height:1;text-transform:uppercase} .ds-btn-bajada{display:block;font-family:Archivo,system-ui,sans-serif;font-size:0.9375rem;font-weight:500} @media (hover:hover) and (pointer:fine){.ds-btn-secundario:hover{color:var(--amarillo)}} .ds-btn-secundario:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px} .ds-btn-secundario:active{transform:scale(0.97)} @media (prefers-reduced-motion:reduce){.ds-btn-secundario:active{transform:none}}"
+    },
+    {
+      "name": "Etiqueta",
+      "kind": "chip",
+      "refersTo": "etiqueta",
+      "description": "Promesa corta pegada sobre la ilustración.",
+      "html": "<div class=\"ds-tapa\"><p class=\"ds-etiqueta\">Con garantía</p></div>",
+      "css": ":host{--rojo:#c8201a;--rojo-oscuro:#a81b15;--crema:#f6ebd3;--amarillo:#ffe14d;--tinta:#1e1a17;--ease-out:cubic-bezier(0.23,1,0.32,1)} .ds-tapa{background:var(--rojo);padding:24px} .ds-etiqueta{display:inline-block;margin:0;background:var(--amarillo);color:var(--rojo-oscuro);border:3px solid var(--crema);border-radius:4px;padding:4px 10px;font-family:Anton,sans-serif;font-size:1.125rem;line-height:1;text-transform:uppercase;transform:rotate(6deg);box-shadow:0 5px 8px -3px rgb(30 26 23 / 0.5)}"
+    },
+    {
+      "name": "Sticker estallido",
+      "kind": "custom",
+      "refersTo": "sticker-estallido",
+      "description": "Estallido amarillo de 18 puntas que se pega una vez al cargar.",
+      "html": "<div class=\"ds-tapa\"><div class=\"ds-sticker\"><svg viewBox=\"0 0 120 120\" aria-hidden=\"true\"><polygon points=\"60.0,2.0 68.2,13.7 79.8,5.5 83.5,19.3 97.3,15.6 96.0,29.8 110.2,31.0 104.2,43.9 117.1,49.9 107.0,60.0 117.1,70.1 104.2,76.1 110.2,89.0 96.0,90.2 97.3,104.4 83.5,100.7 79.8,114.5 68.2,106.3 60.0,118.0 51.8,106.3 40.2,114.5 36.5,100.7 22.7,104.4 24.0,90.2 9.8,89.0 15.8,76.1 2.9,70.1 13.0,60.0 2.9,49.9 15.8,43.9 9.8,31.0 24.0,29.8 22.7,15.6 36.5,19.3 40.2,5.5 51.8,13.7\" fill=\"#ffe14d\" stroke=\"#a81b15\" stroke-width=\"2.5\"/></svg><span>Por<br>kilo</span></div></div>",
+      "css": ":host{--rojo:#c8201a;--rojo-oscuro:#a81b15;--crema:#f6ebd3;--amarillo:#ffe14d;--tinta:#1e1a17;--ease-out:cubic-bezier(0.23,1,0.32,1)} .ds-tapa{background:var(--rojo);padding:24px} .ds-sticker{position:relative;display:grid;place-items:center;width:96px;height:96px;transform:rotate(-12deg);transition:transform 260ms var(--ease-out) 120ms,opacity 220ms var(--ease-out) 120ms} @starting-style{.ds-sticker{transform:rotate(-24deg) scale(0.9);opacity:0}} .ds-sticker svg{position:absolute;inset:0;width:100%;height:100%} .ds-sticker span{position:relative;text-align:center;font-family:Shrikhand,serif;font-size:1.25rem;line-height:0.95;color:var(--rojo-oscuro)}"
+    },
+    {
+      "name": "Masthead y folio",
+      "kind": "nav",
+      "refersTo": "folio",
+      "description": "Nombre de la revista y línea de folio bajo él.",
+      "html": "<header class=\"ds-tapa\"><p class=\"ds-masthead\">Lavander</p><p class=\"ds-folio\"><span>Vitacura</span><span>Edición N°1</span><span>Lavado por kilo</span></p></header>",
+      "css": ":host{--rojo:#c8201a;--rojo-oscuro:#a81b15;--crema:#f6ebd3;--amarillo:#ffe14d;--tinta:#1e1a17;--ease-out:cubic-bezier(0.23,1,0.32,1)} .ds-tapa{background:var(--rojo);padding:20px} .ds-masthead{margin:0;font-family:Shrikhand,serif;font-size:3.75rem;line-height:1;color:var(--crema);transform:rotate(-3deg)} .ds-folio{margin:12px 0 0;display:flex;justify-content:space-between;border-top:2px solid rgb(246 235 211 / 0.8);border-bottom:2px solid rgb(246 235 211 / 0.8);padding:4px 0;font-family:Archivo,system-ui,sans-serif;font-size:0.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:0.025em;color:var(--crema)}"
+    },
+    {
+      "name": "Titular de portada",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Titular impreso amarillo con contorno rojo tinta.",
+      "html": "<div class=\"ds-tapa\"><h1 class=\"ds-titular\"><span>Ropa lista</span><span class=\"ds-l2\">para guardar</span></h1></div>",
+      "css": ":host{--rojo:#c8201a;--rojo-oscuro:#a81b15;--crema:#f6ebd3;--amarillo:#ffe14d;--tinta:#1e1a17;--ease-out:cubic-bezier(0.23,1,0.32,1)} .ds-tapa{background:var(--rojo);padding:20px} .ds-titular{margin:0;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:0.84;color:var(--amarillo);-webkit-text-stroke:7px var(--rojo-oscuro);paint-order:stroke fill} .ds-titular span{display:block;font-size:5.15rem} .ds-titular .ds-l2{font-size:3.9rem}"
+    },
+    {
+      "name": "Lista En este número",
+      "kind": "card",
+      "refersTo": "numeral",
+      "description": "Pasos numerados en papel crema separados por reglas.",
+      "html": "<section class=\"ds-papel\"><h2 class=\"ds-h2\">En este número</h2><ol class=\"ds-lista\"><li><span class=\"ds-num\">1</span><p><strong>Pides y ves el precio.</strong> Sabes cuánto pagas antes de confirmar.</p></li><li><span class=\"ds-num\">2</span><p><strong>Un vecino lava tu ropa.</strong> La pesa con foto de la balanza.</p></li></ol></section>",
+      "css": ":host{--rojo:#c8201a;--rojo-oscuro:#a81b15;--crema:#f6ebd3;--amarillo:#ffe14d;--tinta:#1e1a17;--ease-out:cubic-bezier(0.23,1,0.32,1)} .ds-papel{background:var(--crema);color:var(--tinta);padding:40px 20px 56px;font-family:Archivo,system-ui,sans-serif} .ds-h2{margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:2.75rem;line-height:1;text-transform:uppercase;color:var(--rojo)} .ds-lista{list-style:none;margin:24px 0 0;padding:0;border-bottom:2px solid var(--tinta)} .ds-lista li{display:flex;gap:16px;border-top:2px solid var(--tinta);padding:16px 0} .ds-num{width:24px;flex-shrink:0;font-family:Anton,sans-serif;font-size:2rem;line-height:1;color:var(--rojo);font-variant-numeric:tabular-nums} .ds-lista p{margin:0;font-size:1.0625rem;line-height:1.375} .ds-lista strong{font-weight:600}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Portada de Lavandería",
+    "overview": "Lavander se ve como la portada de una revista de lavandería retro, y la portada es la app: el masthead manda arriba, los titulares condensados ocupan todo el ancho y los dos caminos (pedir lavado, ganar lavando) son titulares de portada que se tocan. Todo parece impreso: fondo rojo tomate con grano de papel, tintas planas, stickers recortados con borde crema y etiquetas pegadas un poco chuecas. La ilustración es un afiche serigrafiado propio (lavadoras naranjas, pared menta, piso de damero verde), con trama de puntos y contorno desfasado como un mal registro de imprenta.\n\nEl sistema rechaza la app de lavandería blanca y celeste con burbujas, y también el aspecto de tarjeta SaaS: aquí no hay tarjetas flotantes, degradados ni íconos de glifo. La jerarquía sale de la tipografía y del color de tinta, no de contenedores. El cuerpo de texto en Archivo es sobrio a propósito, para que el titular y la promesa se lean en segundos en un celular de 390 px.\n\nLas secciones de lectura cambian de soporte: pasan de la tapa roja a papel crema con tinta oscura, como la página interior de la revista (\"En este número\"), con reglas horizontales en lugar de cajas.",
+    "keyCharacteristics": [
+      "Tapa roja tomate con grano de papel; interiores en crema con tinta.",
+      "Masthead retro en Shrikhand, levemente girado; titulares en Anton en mayúsculas.",
+      "Llamados a la acción que son titulares de portada a todo el ancho.",
+      "Stickers y etiquetas recortados, con giros leves de -12° a 6°.",
+      "Ilustración propia serigrafiada, recortada como un solo sticker."
+    ],
+    "rules": [
+      {
+        "name": "The Tapa y Papel Rule",
+        "body": "Solo hay dos soportes: tapa roja con texto crema y amarillo, o papel crema con texto tinta y rojo. Ningún fondo blanco, gris ni celeste.",
+        "section": "colors"
+      },
+      {
+        "name": "The Amarillo Grande Rule",
+        "body": "El amarillo sobre rojo se usa solo en titulares y etiquetas grandes; el texto corrido sobre rojo va siempre en crema.",
+        "section": "colors"
+      },
+      {
+        "name": "The Titular Impreso Rule",
+        "body": "El titular display sobre ilustración lleva relleno amarillo con contorno rojo tinta de 7px pintado detrás del relleno (`paint-order: stroke fill`), para que se lea encima del dibujo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Folio Único Rule",
+        "body": "El texto pequeño en mayúsculas con tracking existe solo en el folio del masthead, entre reglas crema. Nunca como antetítulo sobre un titular o sección.",
+        "section": "typography"
+      },
+      {
+        "name": "The Pegado, No Flotando Rule",
+        "body": "Una sola sombra, corta y pegada al borde. Si algo parece flotar sobre la página, sobra la sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar Rojo Tomate (#c8201a) como tapa y Crema Papel (#f6ebd3) como interior, con texto crema o tinta según el soporte.",
+      "**Do** escribir titulares en Anton en mayúsculas y el nombre en Shrikhand girado -3°.",
+      "**Do** hacer que las acciones principales sean titulares de portada a todo el ancho, con bajada en Archivo.",
+      "**Do** recortar ilustraciones y stickers con borde crema de 3px y girarlos entre -12° y 6°.",
+      "**Do** separar contenido con reglas de 2px, no con cajas.",
+      "**Do** usar `--ease-out`, menos de 300ms, presión `scale(0.97)` y hover solo con puntero fino."
+    ],
+    "donts": [
+      "**Don't** usar fondos blancos, celestes, burbujas ni el lenguaje de lavandería genérica.",
+      "**Don't** poner texto corrido amarillo sobre rojo; el amarillo sobre rojo es solo para tamaños grandes.",
+      "**Don't** usar texto pequeño en mayúsculas como antetítulo; el folio vive solo bajo el masthead.",
+      "**Don't** usar tarjetas flotantes, degradados, sombras difusas grandes ni íconos de glifo.",
+      "**Don't** inventar fotos, testimonios ni cifras; la imagen es ilustración propia hasta tener fotos reales.",
+      "**Don't** animar en bucle ni pasar de 300ms en movimiento de interfaz."
+    ]
+  }
+}
