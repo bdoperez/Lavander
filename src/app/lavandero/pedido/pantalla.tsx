@@ -1,0 +1,158 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { IndicePedido } from "@/components/IndicePedido";
+import { MenuCuenta } from "@/components/MenuCuenta";
+import { Aviso, BotonContorno, BotonPrincipal, Campo, CampoFoto, EnlaceContorno, Fila, Pagina } from "@/components/ui";
+import { cambiarEstado, registrarPeso, useDatos } from "@/lib/datos";
+import { fechaLarga, nombrePrenda, siguientePaso } from "@/lib/estados";
+import { gananciaLavandero, kilos, pesos } from "@/lib/precios";
+import { sector } from "@/lib/sectores";
+
+export function PantallaPedidoLavandero() {
+  const d = useDatos();
+  const id = useSearchParams().get("id");
+  const p = d.pedidos.find((x) => x.id === id && x.lavanderoId === d.sesion.lavanderoId);
+  const [kg, setKg] = useState("");
+  const [foto, setFoto] = useState<string>();
+  const [intento, setIntento] = useState(false);
+  const [rechazando, setRechazando] = useState(false);
+
+  if (!p) {
+    return (
+      <Pagina titulo="No encontramos ese pedido" volver={{ href: "/lavandero", texto: "Mi panel" }}>
+        <EnlaceContorno href="/lavandero">Volver a mi panel</EnlaceContorno>
+      </Pagina>
+    );
+  }
+
+  const c = d.clientes.find((x) => x.id === p.clienteId);
+  const precio = p.final ?? p.estimado;
+  const siguiente = siguientePaso(p);
+  const pesando = p.estado === "aceptado";
+  const kgN = Number(kg.replace(",", "."));
+  const errorKg = intento && !(kgN > 0 && kgN <= 40) ? "Escribe el peso que marca la balanza, por ejemplo 6,4." : null;
+  const errorFoto = intento && !foto ? "Falta la foto de la balanza: el cliente la ve junto al peso." : null;
+
+  let accion: React.ReactNode = null;
+  if (p.estado === "solicitado") {
+    accion = rechazando ? (
+      <div className="flex gap-3">
+        <BotonContorno type="button" className="shrink-0" onClick={() => setRechazando(false)}>
+          Volver
+        </BotonContorno>
+        <BotonPrincipal type="button" onClick={() => cambiarEstado(p.id, "rechazado")} bajada="Se le devuelve el pago al cliente">
+          Sí, rechazar
+        </BotonPrincipal>
+      </div>
+    ) : (
+      <div className="flex gap-3">
+        <BotonContorno type="button" className="shrink-0" onClick={() => setRechazando(true)}>
+          Rechazar
+        </BotonContorno>
+        <BotonPrincipal type="button" onClick={() => cambiarEstado(p.id, "aceptado")} bajada={`Ganas ${pesos(gananciaLavandero(precio))}`}>
+          Aceptar
+        </BotonPrincipal>
+      </div>
+    );
+  } else if (pesando) {
+    accion = (
+      <BotonPrincipal type="submit" form="form-peso">
+        Guardar peso
+      </BotonPrincipal>
+    );
+  } else if (siguiente) {
+    accion = (
+      <BotonPrincipal type="button" onClick={() => cambiarEstado(p.id, siguiente.estado)}>
+        {siguiente.accion}
+      </BotonPrincipal>
+    );
+  }
+
+  return (
+    <Pagina
+      titulo={`Pedido N.º ${p.numero}`}
+      bajada={c ? `${c.nombre}, ${sector(c.sectorId).nombre}` : "Cliente de ejemplo"}
+      volver={{ href: "/lavandero", texto: "Mi panel" }}
+      menu={<MenuCuenta />}
+      accion={accion}
+    >
+      <IndicePedido pedido={p} />
+
+      {pesando && (
+        <section aria-labelledby="pesar" className="mt-8">
+          <h2 id="pesar" className="font-display text-[2rem] uppercase leading-none">
+            Pesa la ropa
+          </h2>
+          <p className="mt-2 leading-snug">
+            El cliente pidió {kilos(p.kgEstimados)}. Con el peso real ajustamos el precio: si hay más ropa, paga la diferencia al recibirla; si hay
+            menos, se la devolvemos.
+          </p>
+          <form
+            id="form-peso"
+            noValidate
+            className="mt-4 flex flex-col gap-5"
+            onSubmit={(e) => {
+              e.preventDefault();
+              setIntento(true);
+              if (!(kgN > 0 && kgN <= 40) || !foto) return;
+              registrarPeso(p.id, Math.round(kgN * 10) / 10, foto);
+              setIntento(false);
+            }}
+          >
+            <Campo etiqueta="Peso real" error={errorKg}>
+              {(pr) => (
+                <div className="flex items-center gap-2">
+                  <input {...pr} inputMode="decimal" placeholder="6,4" value={kg} onChange={(e) => setKg(e.target.value)} />
+                  <span className="font-display text-[1.5rem]">kg</span>
+                </div>
+              )}
+            </Campo>
+            {kgN > 0 && kgN <= 40 && (
+              <p className="-mt-2 text-[0.9375rem] text-negro/75">Ganas {pesos(Math.round(kgN * p.estimado.tarifaKg) + p.estimado.traslado)} con ese peso.</p>
+            )}
+            <CampoFoto etiqueta="Foto de la balanza" ayuda="Que se lea el número." valor={foto} onChange={setFoto} error={errorFoto} />
+          </form>
+        </section>
+      )}
+
+      {p.estado === "rechazado" && (
+        <div className="mt-6">
+          <Aviso>Rechazaste este pedido. Al cliente se le devuelve el pago.</Aviso>
+        </div>
+      )}
+
+      {p.calificacion && (
+        <div className="mt-6">
+          <Aviso tono="exito">
+            Te dio {p.calificacion} de 5.{p.resena && <> “{p.resena}”</>}
+          </Aviso>
+        </div>
+      )}
+
+      <section aria-labelledby="detalle" className="mt-8">
+        <h2 id="detalle" className="font-display text-[2rem] uppercase leading-none">
+          Detalle
+        </h2>
+        <dl className="mt-3">
+          <Fila etiqueta={p.entrega === "domicilio" ? "Retiro" : "Te la trae"} valor={`${fechaLarga(p.fecha)}, ${p.franja}`} />
+          {p.entrega === "domicilio" && c && p.estado !== "solicitado" && <Fila etiqueta="Dirección" valor={c.direccion} />}
+          {c && p.estado !== "solicitado" && <Fila etiqueta="Celular" valor={c.telefono} />}
+          <Fila etiqueta="Ropa" valor={p.prendas.map(nombrePrenda).join(", ")} />
+          <Fila etiqueta={`Lavado (${kilos(precio.kg)} × ${pesos(precio.tarifaKg)})`} valor={pesos(precio.lavado)} />
+          <Fila etiqueta="Traslado" valor={precio.traslado ? pesos(precio.traslado) : "No aplica"} />
+          <Fila etiqueta={p.final ? "Ganas" : "Ganas (estimado)"} valor={pesos(gananciaLavandero(precio))} fuerte />
+        </dl>
+        {p.estado === "solicitado" && p.entrega === "domicilio" && (
+          <p className="mt-3 text-[0.9375rem] leading-snug text-negro/75">Ves la dirección y el celular cuando aceptes.</p>
+        )}
+        {p.notas && (
+          <p className="mt-3 leading-snug">
+            <strong className="font-semibold">Indicaciones:</strong> {p.notas}
+          </p>
+        )}
+      </section>
+    </Pagina>
+  );
+}

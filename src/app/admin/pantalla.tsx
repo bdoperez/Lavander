@@ -1,0 +1,229 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { MenuCuenta } from "@/components/MenuCuenta";
+import { BotonContorno, BotonPrincipal, Campo, Pagina } from "@/components/ui";
+import { cambiarSesion, guardarAjustes, resolverReclamo, useDatos } from "@/lib/datos";
+import { nombreEstado } from "@/lib/estados";
+import { pesos } from "@/lib/precios";
+import { sector } from "@/lib/sectores";
+import type { Ajustes, Reclamo } from "@/lib/tipos";
+
+export function PantallaAdmin() {
+  const d = useDatos();
+
+  if (!d.sesion.admin) {
+    return (
+      <Pagina titulo="Administración" bajada="Solo para el equipo de Lavander." volver={{ href: "/", texto: "Portada" }}>
+        <BotonContorno type="button" onClick={() => cambiarSesion({ ...d.sesion, admin: true })}>
+          Entrar en modo prueba
+        </BotonContorno>
+      </Pagina>
+    );
+  }
+
+  const porAprobar = d.lavanderos.filter((l) => l.estado === "en_revision");
+  const abiertos = d.reclamos.filter((r) => !r.resuelto);
+  const pagados = d.pedidos.filter((p) => p.pagado && !["rechazado", "cancelado"].includes(p.estado));
+  const total = pagados.reduce((s, p) => s + (p.final ?? p.estimado).total, 0);
+  const servicio = pagados.reduce((s, p) => s + (p.final ?? p.estimado).servicio, 0);
+  const recientes = d.pedidos
+    .filter((p) => p.pagado)
+    .sort((a, b) => b.creadoEn.localeCompare(a.creadoEn))
+    .slice(0, 15);
+
+  return (
+    <Pagina titulo="Administración" menu={<MenuCuenta />}>
+      <div className="grid grid-cols-3 border-y-[3px] border-negro">
+        <Cifra valor={String(pagados.length)} etiqueta="Pedidos" />
+        <Cifra valor={pesos(total)} etiqueta="Pagado por clientes" borde chico />
+        <Cifra valor={pesos(servicio)} etiqueta="Servicio Lavander" borde chico />
+      </div>
+
+      <section aria-labelledby="por-aprobar" className="mt-8">
+        <h2 id="por-aprobar" className="font-display text-[2rem] uppercase leading-none">
+          Por aprobar {porAprobar.length > 0 && <span className="tabular-nums">({porAprobar.length})</span>}
+        </h2>
+        {porAprobar.length === 0 ? (
+          <p className="mt-3 border-y-2 border-negro/15 py-4 leading-snug">No hay registros esperando revisión.</p>
+        ) : (
+          <ul className="mt-3 border-t-[3px] border-negro">
+            {porAprobar.map((l) => (
+              <li key={l.id} className="border-b-2 border-negro">
+                <Link href={`/admin/lavandero?id=${l.id}`} className="fila-lavandero flex items-center justify-between gap-3 py-3">
+                  <span>
+                    <span className="block font-semibold">{l.nombre}</span>
+                    <span className="block text-[0.9375rem] text-negro/75">
+                      {l.rut} · {sector(l.sectorId).nombre}
+                    </span>
+                  </span>
+                  <span className="font-semibold">Revisar</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section aria-labelledby="reclamos" className="mt-8">
+        <h2 id="reclamos" className="font-display text-[2rem] uppercase leading-none">
+          Reclamos {abiertos.length > 0 && <span className="tabular-nums">({abiertos.length})</span>}
+        </h2>
+        {abiertos.length === 0 ? (
+          <p className="mt-3 border-y-2 border-negro/15 py-4 leading-snug">No hay reclamos abiertos.</p>
+        ) : (
+          <ul className="mt-3 border-t-[3px] border-negro">
+            {abiertos.map((r) => (
+              <ReclamoAbierto key={r.id} reclamo={r} />
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section aria-labelledby="pedidos" className="mt-8">
+        <h2 id="pedidos" className="font-display text-[2rem] uppercase leading-none">
+          Últimos pedidos
+        </h2>
+        {recientes.length === 0 ? (
+          <p className="mt-3 border-y-2 border-negro/15 py-4 leading-snug">Aún no hay pedidos pagados.</p>
+        ) : (
+          <ul className="mt-3 border-t-[3px] border-negro">
+            {recientes.map((p) => {
+              const l = d.lavanderos.find((x) => x.id === p.lavanderoId);
+              const c = d.clientes.find((x) => x.id === p.clienteId);
+              return (
+                <li key={p.id} className="flex items-center justify-between gap-3 border-b-2 border-negro/15 py-3">
+                  <span className="min-w-0">
+                    <span className="block font-semibold">
+                      N.º {p.numero} · {c?.nombre ?? "Ejemplo"} con {l?.nombre}
+                    </span>
+                    <span className="block text-[0.9375rem] text-negro/75">{nombreEstado(p.estado, p.entrega)}</span>
+                  </span>
+                  <span className="shrink-0 font-semibold tabular-nums">{pesos((p.final ?? p.estimado).total)}</span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+
+      <FormAjustes ajustes={d.ajustes} />
+    </Pagina>
+  );
+}
+
+function Cifra({ valor, etiqueta, borde, chico }: { valor: string; etiqueta: string; borde?: boolean; chico?: boolean }) {
+  return (
+    <div className={`px-3 py-3 ${borde ? "border-l-2 border-negro/20" : ""}`}>
+      <span className={`block font-display leading-none tabular-nums ${chico ? "text-[1.375rem]" : "text-[2.5rem]"}`}>{valor}</span>
+      <span className="mt-1 block text-[0.8125rem] font-semibold leading-tight">{etiqueta}</span>
+    </div>
+  );
+}
+
+function ReclamoAbierto({ reclamo: r }: { reclamo: Reclamo }) {
+  const d = useDatos();
+  const [respuesta, setRespuesta] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const p = d.pedidos.find((x) => x.id === r.pedidoId);
+  const c = d.clientes.find((x) => x.id === p?.clienteId);
+  const l = d.lavanderos.find((x) => x.id === p?.lavanderoId);
+  return (
+    <li className="border-b-2 border-negro py-4">
+      <p className="font-semibold">
+        {r.motivo} · Pedido N.º {p?.numero}
+      </p>
+      <p className="text-[0.9375rem] text-negro/75">
+        {c?.nombre} ({c?.telefono}) con {l?.nombre}
+      </p>
+      {r.detalle && <p className="mt-2 leading-snug">“{r.detalle}”</p>}
+      <form
+        className="mt-3 flex flex-col gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (respuesta.trim().length < 5) return setError("Escribe qué se hizo, por ejemplo: “Se devolvieron $3.000”.");
+          resolverReclamo(r.id, respuesta.trim());
+        }}
+      >
+        <Campo etiqueta="Cómo se resolvió" error={error}>
+          {(pr) => <textarea {...pr} rows={2} value={respuesta} onChange={(e) => setRespuesta(e.target.value)} />}
+        </Campo>
+        <BotonContorno type="submit" className="self-start">
+          Marcar resuelto
+        </BotonContorno>
+      </form>
+    </li>
+  );
+}
+
+function FormAjustes({ ajustes }: { ajustes: Ajustes }) {
+  const [v, setV] = useState({
+    comisionPct: String(ajustes.comisionPct),
+    trasladoCerca: String(ajustes.trasladoCerca),
+    trasladoMedio: String(ajustes.trasladoMedio),
+    kmCerca: String(ajustes.kmCerca),
+    kmMaximo: String(ajustes.kmMaximo),
+  });
+  const [guardado, setGuardado] = useState(false);
+  const n = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, Number(x.replace(",", "."))])) as Ajustes;
+  const error =
+    !(n.comisionPct >= 0 && n.comisionPct <= 30)
+      ? "La comisión va entre 0 % y 30 %."
+      : !(n.kmCerca > 0 && n.kmMaximo > n.kmCerca)
+        ? "El tramo máximo tiene que ser mayor que el tramo cercano."
+        : !(n.trasladoCerca >= 0 && n.trasladoMedio >= n.trasladoCerca)
+          ? "El traslado lejano no puede costar menos que el cercano."
+          : null;
+
+  const campo = (k: keyof typeof v, etiqueta: string, sufijo: string) => (
+    <Campo etiqueta={etiqueta}>
+      {(pr) => (
+        <div className="flex items-center gap-2">
+          <input
+            {...pr}
+            inputMode="decimal"
+            value={v[k]}
+            onChange={(e) => {
+              setV({ ...v, [k]: e.target.value });
+              setGuardado(false);
+            }}
+          />
+          <span className="shrink-0 font-semibold">{sufijo}</span>
+        </div>
+      )}
+    </Campo>
+  );
+
+  return (
+    <section aria-labelledby="ajustes" className="mt-10 border-t-[3px] border-negro pt-4">
+      <h2 id="ajustes" className="font-display text-[2rem] uppercase leading-none">
+        Precios de la plataforma
+      </h2>
+      <p className="mt-2 leading-snug text-negro/75">Valen para los pedidos nuevos.</p>
+      <form
+        className="mt-4 flex flex-col gap-5"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (error) return;
+          guardarAjustes(n);
+          setGuardado(true);
+        }}
+      >
+        {campo("comisionPct", "Servicio Lavander", "% del lavado")}
+        <div className="grid grid-cols-2 gap-3">
+          {campo("kmCerca", "Tramo cercano", "km")}
+          {campo("trasladoCerca", "Cuesta", "$")}
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          {campo("kmMaximo", "Tramo máximo", "km")}
+          {campo("trasladoMedio", "Cuesta", "$")}
+        </div>
+        {error && <p className="font-semibold text-rojo">{error}</p>}
+        <BotonPrincipal type="submit" disabled={Boolean(error)} bajada={guardado ? "Guardado" : undefined}>
+          Guardar precios
+        </BotonPrincipal>
+      </form>
+    </section>
+  );
+}

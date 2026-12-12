@@ -1,0 +1,375 @@
+"use client";
+
+// Capa de datos en modo prueba: todo se guarda en el navegador (localStorage).
+// Las funciones de abajo son la única puerta a los datos, para poder
+// reemplazarlas por Supabase sin tocar las pantallas.
+
+import { useSyncExternalStore } from "react";
+import { AJUSTES_INICIALES, calcularPrecio, distanciaKm } from "./precios";
+import { sector } from "./sectores";
+import type {
+  Ajustes,
+  Cliente,
+  Datos,
+  EstadoPedido,
+  Lavandero,
+  Pedido,
+  Reclamo,
+  Sesion,
+} from "./tipos";
+
+const CLAVE = "lavander:datos";
+const VERSION = 1;
+
+function ahora() {
+  return new Date().toISOString();
+}
+
+export function nuevoId(prefijo: string) {
+  return `${prefijo}_${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function haceDias(n: number) {
+  return new Date(Date.now() - n * 86_400_000).toISOString();
+}
+
+// Lavanderos de ejemplo para que el piloto se pueda probar sin registros reales.
+// Se marcan como ejemplo en la interfaz: no son personas reales.
+function lavanderosDeEjemplo(): Lavandero[] {
+  const base = {
+    rut: "",
+    telefono: "",
+    correo: "",
+    direccion: "",
+    estado: "aprobado" as const,
+    disponible: true,
+    ejemplo: true,
+  };
+  return [
+    {
+      ...base,
+      id: "lav_carmen",
+      nombre: "Carmen R.",
+      sectorId: "santa-maria",
+      presentacion: "Lavo en casa con lavadora y secadora de carga frontal. Doblo todo por tipo de prenda.",
+      tarifaKg: 1000,
+      kgPorDia: 15,
+      haceRetiro: true,
+      dias: ["lun", "mar", "mie", "jue", "vie"],
+      horaDesde: "09:00",
+      horaHasta: "18:00",
+      creadoEn: haceDias(40),
+    },
+    {
+      ...base,
+      id: "lav_jorge",
+      nombre: "Jorge M.",
+      sectorId: "vitacura-centro",
+      presentacion: "Jubilado, con tiempo y mucho cuidado. Especialista en sábanas y toallas.",
+      tarifaKg: 900,
+      kgPorDia: 10,
+      haceRetiro: true,
+      dias: ["lun", "mie", "vie", "sab"],
+      horaDesde: "10:00",
+      horaHasta: "17:00",
+      creadoEn: haceDias(30),
+    },
+    {
+      ...base,
+      id: "lav_francisca",
+      nombre: "Francisca T.",
+      sectorId: "lo-curro",
+      presentacion: "Estoy en postnatal y lavo desde casa. Puedes dejar y retirar tu ropa aquí.",
+      tarifaKg: 1100,
+      kgPorDia: 8,
+      haceRetiro: false,
+      dias: ["mar", "jue", "sab"],
+      horaDesde: "11:00",
+      horaHasta: "19:00",
+      creadoEn: haceDias(20),
+    },
+    {
+      ...base,
+      id: "lav_patricio",
+      nombre: "Patricio A.",
+      sectorId: "las-hualtatas",
+      presentacion: "Abrigos y prendas delicadas con programa suave. Plancho camisas sin costo extra.",
+      tarifaKg: 1200,
+      kgPorDia: 12,
+      haceRetiro: true,
+      dias: ["lun", "mar", "mie", "jue", "vie", "sab"],
+      horaDesde: "08:30",
+      horaHasta: "20:00",
+      creadoEn: haceDias(15),
+    },
+  ];
+}
+
+function pedidosDeEjemplo(lavanderos: Lavandero[]): Pedido[] {
+  // Reseñas de ejemplo para que los perfiles no se vean vacíos.
+  const resenas: [string, number, string][] = [
+    ["lav_carmen", 5, "Todo doblado por tipo, y llegó el día que dijimos."],
+    ["lav_carmen", 5, "Muy ordenada. Me avisó el peso con foto."],
+    ["lav_jorge", 5, "Las sábanas quedaron impecables."],
+    ["lav_jorge", 4, "Buen trabajo, se demoró un poco en responder."],
+    ["lav_patricio", 5, "Cuidó mucho mi abrigo de lana."],
+  ];
+  return resenas.map(([lavanderoId, calificacion, resena], i) => {
+    const lav = lavanderos.find((l) => l.id === lavanderoId)!;
+    const precio = calcularPrecio({
+      kg: 6,
+      tarifaKg: lav.tarifaKg,
+      entrega: "domicilio",
+      km: 1,
+      ajustes: AJUSTES_INICIALES,
+    });
+    return {
+      id: `ped_ejemplo_${i}`,
+      numero: i + 1,
+      clienteId: "cli_ejemplo",
+      lavanderoId,
+      prendas: ["diaria"],
+      kgEstimados: 6,
+      entrega: "domicilio",
+      fecha: haceDias(10 + i).slice(0, 10),
+      franja: "10:00 a 13:00",
+      notas: "",
+      estimado: precio,
+      final: precio,
+      kgReales: 6,
+      pagado: true,
+      estado: "calificado",
+      historial: [{ estado: "calificado", en: haceDias(8 + i) }],
+      calificacion,
+      resena,
+      creadoEn: haceDias(10 + i),
+    } satisfies Pedido;
+  });
+}
+
+function datosIniciales(): Datos {
+  const lavanderos = lavanderosDeEjemplo();
+  const pedidos = pedidosDeEjemplo(lavanderos);
+  return {
+    version: VERSION,
+    lavanderos,
+    clientes: [],
+    pedidos,
+    reclamos: [],
+    ajustes: AJUSTES_INICIALES,
+    sesion: {},
+    ultimoNumero: 100,
+  };
+}
+
+let cache: Datos | null = null;
+const oyentes = new Set<() => void>();
+
+function leer(): Datos {
+  if (cache) return cache;
+  try {
+    const crudo = localStorage.getItem(CLAVE);
+    const parsed = crudo ? (JSON.parse(crudo) as Datos) : null;
+    cache = parsed && parsed.version === VERSION ? parsed : datosIniciales();
+  } catch {
+    cache = datosIniciales();
+  }
+  return cache;
+}
+
+function escribir(siguiente: Datos) {
+  cache = siguiente;
+  try {
+    localStorage.setItem(CLAVE, JSON.stringify(siguiente));
+  } catch {
+    // Sin espacio (fotos muy grandes): los datos siguen en memoria en esta visita.
+  }
+  oyentes.forEach((o) => o());
+}
+
+function actualizar(fn: (d: Datos) => Datos) {
+  escribir(fn(leer()));
+}
+
+function suscribir(oyente: () => void) {
+  oyentes.add(oyente);
+  const alCambiarOtraPestana = (e: StorageEvent) => {
+    if (e.key === CLAVE) {
+      cache = null;
+      oyente();
+    }
+  };
+  window.addEventListener("storage", alCambiarOtraPestana);
+  return () => {
+    oyentes.delete(oyente);
+    window.removeEventListener("storage", alCambiarOtraPestana);
+  };
+}
+
+export function useDatos(): Datos {
+  return useSyncExternalStore(suscribir, leer, leer);
+}
+
+// ---------- Sesión ----------
+
+export function cambiarSesion(sesion: Sesion) {
+  actualizar((d) => ({ ...d, sesion }));
+}
+
+export function salir() {
+  cambiarSesion({});
+}
+
+export function reiniciarPrueba() {
+  escribir(datosIniciales());
+}
+
+// ---------- Clientes ----------
+
+export function registrarCliente(datos: Omit<Cliente, "id" | "creadoEn">) {
+  const existente = leer().clientes.find((c) => c.correo.toLowerCase() === datos.correo.trim().toLowerCase());
+  const cliente: Cliente = existente
+    ? { ...existente, ...datos }
+    : { ...datos, id: nuevoId("cli"), creadoEn: ahora() };
+  actualizar((d) => ({
+    ...d,
+    clientes: existente ? d.clientes.map((c) => (c.id === cliente.id ? cliente : c)) : [...d.clientes, cliente],
+    sesion: { ...d.sesion, clienteId: cliente.id },
+  }));
+  return cliente;
+}
+
+// ---------- Lavanderos ----------
+
+export function registrarLavandero(datos: Omit<Lavandero, "id" | "creadoEn" | "estado" | "disponible">) {
+  const lavandero: Lavandero = {
+    ...datos,
+    id: nuevoId("lav"),
+    estado: "en_revision",
+    disponible: true,
+    creadoEn: ahora(),
+  };
+  actualizar((d) => ({
+    ...d,
+    lavanderos: [...d.lavanderos, lavandero],
+    sesion: { ...d.sesion, lavanderoId: lavandero.id },
+  }));
+  return lavandero;
+}
+
+export function editarLavandero(id: string, cambios: Partial<Lavandero>) {
+  actualizar((d) => ({
+    ...d,
+    lavanderos: d.lavanderos.map((l) => (l.id === id ? { ...l, ...cambios } : l)),
+  }));
+}
+
+export function revisarLavandero(id: string, aprobado: boolean, motivo?: string) {
+  editarLavandero(id, aprobado ? { estado: "aprobado", motivoRechazo: undefined } : { estado: "rechazado", motivoRechazo: motivo });
+}
+
+// ---------- Pedidos ----------
+
+export function crearPedido(
+  datos: Pick<Pedido, "clienteId" | "lavanderoId" | "prendas" | "kgEstimados" | "entrega" | "fecha" | "franja" | "notas">,
+) {
+  const d = leer();
+  const cliente = d.clientes.find((c) => c.id === datos.clienteId)!;
+  const lav = d.lavanderos.find((l) => l.id === datos.lavanderoId)!;
+  const km = distanciaKm(sector(cliente.sectorId), sector(lav.sectorId));
+  const estimado = calcularPrecio({
+    kg: datos.kgEstimados,
+    tarifaKg: lav.tarifaKg,
+    entrega: datos.entrega,
+    km,
+    ajustes: d.ajustes,
+  });
+  const numero = d.ultimoNumero + 1;
+  const pedido: Pedido = {
+    ...datos,
+    id: nuevoId("ped"),
+    numero,
+    estimado,
+    pagado: false,
+    estado: "solicitado",
+    historial: [],
+    creadoEn: ahora(),
+  };
+  actualizar((x) => ({ ...x, pedidos: [...x.pedidos, pedido], ultimoNumero: numero }));
+  return pedido;
+}
+
+function editarPedido(id: string, fn: (p: Pedido) => Pedido) {
+  actualizar((d) => ({ ...d, pedidos: d.pedidos.map((p) => (p.id === id ? fn(p) : p)) }));
+}
+
+export function pagarPedido(id: string) {
+  editarPedido(id, (p) => ({ ...p, pagado: true, historial: [{ estado: "solicitado", en: ahora() }] }));
+}
+
+export function cambiarEstado(id: string, estado: EstadoPedido) {
+  editarPedido(id, (p) => ({ ...p, estado, historial: [...p.historial, { estado, en: ahora() }] }));
+}
+
+export function registrarPeso(id: string, kgReales: number, fotoBalanza: string) {
+  const d = leer();
+  editarPedido(id, (p) => {
+    const cliente = d.clientes.find((c) => c.id === p.clienteId);
+    const lav = d.lavanderos.find((l) => l.id === p.lavanderoId)!;
+    const km = cliente ? distanciaKm(sector(cliente.sectorId), sector(lav.sectorId)) : 0;
+    const final = calcularPrecio({ kg: kgReales, tarifaKg: p.estimado.tarifaKg, entrega: p.entrega, km, ajustes: d.ajustes });
+    // El traslado queda como se cobró al pedir.
+    final.traslado = p.estimado.traslado;
+    final.total = final.lavado + final.traslado + final.servicio;
+    return {
+      ...p,
+      kgReales,
+      fotoBalanza,
+      final,
+      estado: "retirado",
+      historial: [...p.historial, { estado: "retirado", en: ahora() }],
+    };
+  });
+}
+
+export function calificar(id: string, calificacion: number, resena: string) {
+  editarPedido(id, (p) => ({
+    ...p,
+    calificacion,
+    resena,
+    estado: "calificado",
+    historial: [...p.historial, { estado: "calificado", en: ahora() }],
+  }));
+}
+
+// ---------- Reclamos ----------
+
+export function crearReclamo(pedidoId: string, motivo: string, detalle: string) {
+  const reclamo: Reclamo = { id: nuevoId("rec"), pedidoId, motivo, detalle, resuelto: false, creadoEn: ahora() };
+  actualizar((d) => ({ ...d, reclamos: [...d.reclamos, reclamo] }));
+}
+
+export function resolverReclamo(id: string, respuesta: string) {
+  actualizar((d) => ({
+    ...d,
+    reclamos: d.reclamos.map((r) => (r.id === id ? { ...r, resuelto: true, respuesta } : r)),
+  }));
+}
+
+// ---------- Ajustes ----------
+
+export function guardarAjustes(ajustes: Ajustes) {
+  actualizar((d) => ({ ...d, ajustes }));
+}
+
+// ---------- Consultas ----------
+
+export function resenasDe(d: Datos, lavanderoId: string) {
+  return d.pedidos.filter((p) => p.lavanderoId === lavanderoId && p.calificacion);
+}
+
+export function promedio(d: Datos, lavanderoId: string) {
+  const r = resenasDe(d, lavanderoId);
+  if (!r.length) return null;
+  return r.reduce((s, p) => s + (p.calificacion ?? 0), 0) / r.length;
+}

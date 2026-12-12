@@ -1,0 +1,88 @@
+"use client";
+
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { Aviso, BotonPrincipal, EnlaceContorno, Fila, Pagina } from "@/components/ui";
+import { pagarPedido, useDatos } from "@/lib/datos";
+import { fechaLarga, nombrePrenda } from "@/lib/estados";
+import { kilos, pesos } from "@/lib/precios";
+import { sector } from "@/lib/sectores";
+
+export function PantallaPago() {
+  const d = useDatos();
+  const router = useRouter();
+  const id = useSearchParams().get("id");
+  const p = d.pedidos.find((x) => x.id === id && x.clienteId === d.sesion.clienteId);
+  const [pagando, setPagando] = useState(false);
+
+  if (!p) {
+    return (
+      <Pagina titulo="No encontramos ese pedido" volver={{ href: "/pedir", texto: "Lavanderos" }}>
+        <EnlaceContorno href="/pedir">Volver a pedir</EnlaceContorno>
+      </Pagina>
+    );
+  }
+  if (p.pagado && !pagando) {
+    return (
+      <Pagina titulo="Este pedido ya está pagado" volver={{ href: "/pedidos", texto: "Mis pedidos" }}>
+        <EnlaceContorno href={`/pedidos/detalle?id=${p.id}`}>Ver cómo va</EnlaceContorno>
+      </Pagina>
+    );
+  }
+
+  const l = d.lavanderos.find((x) => x.id === p.lavanderoId)!;
+  const e = p.estimado;
+
+  return (
+    <Pagina
+      titulo="Revisa y paga"
+      bajada="Así queda tu pedido. Puedes volver atrás para cambiar algo."
+      volver={{ href: `/pedir/lavandero?id=${l.id}`, texto: "Cambiar el pedido" }}
+      accion={
+        <BotonPrincipal
+          disabled={pagando}
+          bajada={pagando ? "Procesando el pago de prueba…" : "Pago de prueba: no se cobra nada real"}
+          onClick={() => {
+            setPagando(true);
+            // Mercado Pago aún no está conectado: el pago es simulado.
+            setTimeout(() => {
+              pagarPedido(p.id);
+              router.push(`/pedidos/detalle?id=${p.id}&nuevo=1`);
+            }, 700);
+          }}
+        >
+          Pagar {pesos(e.total)}
+        </BotonPrincipal>
+      }
+    >
+      <dl>
+        <Fila etiqueta="Lavandero" valor={l.nombre} />
+        <Fila etiqueta="Ropa" valor={p.prendas.map(nombrePrenda).join(", ")} />
+        <Fila etiqueta={p.entrega === "domicilio" ? "Retiro" : "La llevas"} valor={`${fechaLarga(p.fecha)}, ${p.franja}`} />
+        <Fila
+          etiqueta="Dónde"
+          valor={p.entrega === "domicilio" ? "En tu dirección" : `Casa de ${l.nombre.split(" ")[0]}, ${sector(l.sectorId).nombre}`}
+        />
+      </dl>
+
+      <h2 className="mt-8 font-display text-[2rem] uppercase leading-none">Precio</h2>
+      <dl className="mt-3">
+        <Fila etiqueta={`Lavado, secado y doblado (${kilos(e.kg)} × ${pesos(e.tarifaKg)})`} valor={pesos(e.lavado)} />
+        <Fila etiqueta="Retiro y despacho" valor={e.traslado ? pesos(e.traslado) : "Sin costo"} />
+        <Fila etiqueta={`Servicio Lavander (${d.ajustes.comisionPct}%)`} valor={pesos(e.servicio)} />
+        <Fila etiqueta="Total" valor={pesos(e.total)} fuerte />
+      </dl>
+
+      <div className="mt-6 flex flex-col gap-3">
+        <Aviso>
+          <strong className="font-semibold">Se cobra el peso real.</strong> Al recibir tu ropa, {l.nombre.split(" ")[0]} la pesa
+          y te deja la foto de la balanza. Si pesa más, pagas la diferencia; si pesa menos, te devolvemos la diferencia.
+        </Aviso>
+        <Aviso tono="alerta">
+          <strong className="font-semibold">Pago de prueba.</strong> Mercado Pago todavía no está conectado, así que este botón
+          simula el pago y no te cobra.
+        </Aviso>
+      </div>
+    </Pagina>
+  );
+}

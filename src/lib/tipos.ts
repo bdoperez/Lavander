@@ -1,0 +1,131 @@
+// Modelo de datos de Lavander. Refleja las tablas de supabase/migrations.
+
+export type EstadoPedido =
+  | "solicitado"
+  | "aceptado"
+  | "retirado"
+  | "lavando"
+  | "listo"
+  | "entregado"
+  | "calificado"
+  | "rechazado"
+  | "cancelado";
+
+export type EstadoRegistro = "en_revision" | "aprobado" | "rechazado";
+
+export type Entrega = "domicilio" | "en_casa_del_lavandero";
+
+export type Prenda = "diaria" | "sabanas_toallas" | "abrigos_delicadas";
+
+export type Dia = "lun" | "mar" | "mie" | "jue" | "vie" | "sab" | "dom";
+
+export type Sector = {
+  id: string;
+  nombre: string;
+  lat: number;
+  lng: number;
+};
+
+export type Lavandero = {
+  id: string;
+  nombre: string;
+  rut: string;
+  telefono: string;
+  correo: string;
+  sectorId: string;
+  direccion: string;
+  presentacion: string;
+  tarifaKg: number;
+  kgPorDia: number;
+  haceRetiro: boolean;
+  dias: Dia[];
+  horaDesde: string;
+  horaHasta: string;
+  fotoCedula?: string;
+  selfie?: string;
+  antecedentes?: string;
+  estado: EstadoRegistro;
+  motivoRechazo?: string;
+  disponible: boolean;
+  creadoEn: string;
+  ejemplo?: boolean;
+};
+
+export type Cliente = {
+  id: string;
+  nombre: string;
+  telefono: string;
+  correo: string;
+  sectorId: string;
+  direccion: string;
+  creadoEn: string;
+};
+
+export type Precio = {
+  kg: number;
+  tarifaKg: number;
+  lavado: number;
+  traslado: number;
+  servicio: number;
+  total: number;
+};
+
+export type CambioEstado = { estado: EstadoPedido; en: string };
+
+export type Pedido = {
+  id: string;
+  numero: number;
+  clienteId: string;
+  lavanderoId: string;
+  prendas: Prenda[];
+  kgEstimados: number;
+  entrega: Entrega;
+  fecha: string;
+  franja: string;
+  notas: string;
+  estimado: Precio;
+  final?: Precio;
+  kgReales?: number;
+  fotoBalanza?: string;
+  pagado: boolean;
+  estado: EstadoPedido;
+  historial: CambioEstado[];
+  calificacion?: number;
+  resena?: string;
+  creadoEn: string;
+};
+
+export type Reclamo = {
+  id: string;
+  pedidoId: string;
+  motivo: string;
+  detalle: string;
+  resuelto: boolean;
+  respuesta?: string;
+  creadoEn: string;
+};
+
+export type Ajustes = {
+  comisionPct: number;
+  trasladoCerca: number;
+  trasladoMedio: number;
+  kmCerca: number;
+  kmMaximo: number;
+};
+
+export type Sesion = {
+  clienteId?: string;
+  lavanderoId?: string;
+  admin?: boolean;
+};
+
+export type Datos = {
+  version: number;
+  lavanderos: Lavandero[];
+  clientes: Cliente[];
+  pedidos: Pedido[];
+  reclamos: Reclamo[];
+  ajustes: Ajustes;
+  sesion: Sesion;
+  ultimoNumero: number;
+};

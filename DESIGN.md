@@ -317,8 +317,20 @@ Pasos en papel blanco: numeral Anton rojo, texto Body negro con frase inicial en
 ### Enlace de texto
 Archivo 600, subrayado de 2px con 4px de separación, en el color del texto que lo rodea.
 
-### Página interior provisoria
-Soporte aguamarina con masthead enlazado, Display interior negro, Body negro y botón de contorno negro de 3px, radio 6px, "Volver a la portada".
+### Página interior (flujos de la app)
+Lo que se opera (pedir, pagar, seguir, registrarse, panel, administración) va en modo Operate: banda aguamarina con masthead Shrikhand de 2rem y la marca amarilla "Modo prueba", franja de damero fina y papel Blanco Papel para el trabajo. Display interior en Anton 2.75rem; títulos de sección en Anton 2rem; montos en Anton con cifras tabulares. Una sola acción principal roja, fija abajo en una barra con regla negra de 3px y respeto del área segura del teléfono; la acción secundaria es un botón de contorno a su izquierda.
+
+### Filas con regla
+Listas, opciones y desgloses se arman con reglas (3px negra arriba, 2px negra al 15% entre filas), nunca con tarjetas. Las opciones (radio y casilla) son filas tocables enteras con una marca negra de 24px; el desglose de precio es una lista de definición con el total en Anton sobre regla de 3px.
+
+### Campos
+Etiqueta Archivo 600 arriba, ayuda en Caption al 75%, campo de 48px con borde negro de 3px y radio 6px. El error va debajo en rojo Archivo 600 con marca SVG, se anuncia con `aria-describedby` y el foco salta al primer campo con error. Las fotos (cédula, selfie, balanza) se toman con la cámara y se reducen en el teléfono antes de guardarlas.
+
+### Índice del pedido
+El seguimiento es el índice de una revista: seis pasos numerados en círculos de Anton, el paso actual en rojo con su detalle, los hechos en negro con visto aguamarina y la hora a la derecha.
+
+### Aviso
+Recuadro de borde negro de 3px y radio 6px: blanco para información, aguamarina para lo resuelto y amarillo (texto negro) para el modo prueba y lo que hay que saber antes de pagar.
 
 ### Movimiento (gramática común)
 Según las skills de Emil Kowalski: corto, con propósito y nunca decorativo.
