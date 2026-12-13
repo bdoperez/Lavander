@@ -17,7 +17,7 @@ import {
   tieneNovedad,
   useDatos,
 } from "@/lib/datos";
-import { fechaLarga, nombrePrenda } from "@/lib/estados";
+import { cuando, fechaLarga, listaEstimada, nombrePrenda, plazoAceptar, plazoVencido } from "@/lib/estados";
 import { kilos, pesos } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
 
@@ -89,6 +89,26 @@ export function PantallaDetalle() {
       }
     >
       <IndicePedido pedido={p} />
+
+      {/* Cuándo: saber cuánto falta tranquiliza más que saber en qué paso va. */}
+      {["solicitado", "aceptado", "retirado", "lavando"].includes(p.estado) && (
+        <div className="mt-4 flex flex-col gap-2">
+          {p.estado === "solicitado" &&
+            (!plazoVencido(p) ? (
+              <Aviso>
+                {nombreL} tiene hasta <strong className="font-semibold">{cuando(plazoAceptar(p))}</strong> para aceptarlo. Si no responde, puedes
+                cancelar y te devolvemos todo.
+              </Aviso>
+            ) : (
+              <Aviso tono="alerta">
+                {nombreL} no respondió a tiempo. Puedes cancelarlo abajo y te devolvemos todo, o seguir esperando.
+              </Aviso>
+            ))}
+          <Aviso>
+            Tu ropa estaría lista aprox. <strong className="font-semibold">{cuando(listaEstimada(p, l), false)} en la tarde</strong>.
+          </Aviso>
+        </div>
+      )}
 
       {verDireccion && (
         <div className="mt-6">

@@ -21,7 +21,7 @@ export function detalleEstado(e: EstadoPedido, entrega: Entrega) {
   const enCasa = entrega === "en_casa_del_lavandero";
   return {
     solicitado: "Esperando que el lavandero lo acepte.",
-    aceptado: enCasa ? "Lleva tu ropa el día y la hora acordados." : "El lavandero pasará a buscar tu ropa en la franja elegida.",
+    aceptado: enCasa ? "Lleva tu ropa el día y la hora acordados." : "El lavandero pasará a buscar tu ropa en el horario elegido.",
     retirado: "Pesó tu ropa y te dejó la foto de la balanza.",
     lavando: "Tu ropa se está lavando, secando y doblando.",
     listo: enCasa ? "Puedes pasar a buscarla." : "Va camino a tu casa.",
@@ -113,6 +113,56 @@ export function fechaLarga(iso: string) {
   const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
   const t = new Date(y, m - 1, d).toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" });
   return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+/** Inicio del horario elegido ("10:00 a 13:00") en el día del retiro o la entrega. */
+function inicioRetiro(p: Pedido) {
+  const [y, m, d] = p.fecha.split("-").map(Number);
+  const [h, min] = p.franja.slice(0, 5).split(":").map(Number);
+  return new Date(y, m - 1, d, h || 0, min || 0);
+}
+
+/**
+ * Hasta cuándo tiene el lavandero para aceptar: 12 horas desde el pago,
+ * pero siempre 2 horas antes del retiro (y nunca menos de 1 hora para responder).
+ */
+export function plazoAceptar(p: Pedido) {
+  const pago = new Date(p.historial.find((h) => h.estado === "solicitado")?.en ?? p.creadoEn).getTime();
+  let limite = new Date(Math.min(pago + 12 * 3_600_000, inicioRetiro(p).getTime() - 2 * 3_600_000));
+  // Nadie debería tener que responder de madrugada: un plazo nocturno pasa a las 22:00 de la noche anterior.
+  if (limite.getHours() >= 22 || limite.getHours() < 8) {
+    const noche = new Date(limite.getFullYear(), limite.getMonth(), limite.getDate() - (limite.getHours() < 8 ? 1 : 0), 22, 0);
+    limite = noche;
+  }
+  return new Date(Math.max(limite.getTime(), pago + 3_600_000));
+}
+
+/** Ya pasó el plazo para que el lavandero acepte. */
+export function plazoVencido(p: Pedido) {
+  return plazoAceptar(p).getTime() <= Date.now();
+}
+
+/** Día aproximado en que la ropa queda lista: el siguiente día que trabaja el lavandero después del retiro. */
+export function listaEstimada(p: Pedido, l: Lavandero) {
+  const base = inicioRetiro(p);
+  for (let i = 1; i <= 7; i++) {
+    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+    if (l.dias.includes(DIA_JS[d.getDay()])) return d;
+  }
+  return new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1);
+}
+
+/** "hoy a las 20:00", "mañana a las 10:00" o "el martes 16 a las 10:00". */
+export function cuando(fecha: Date, conHora = true) {
+  const hoy = new Date();
+  const dias = Math.round(
+    (new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate()).getTime() - new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()).getTime()) /
+      86_400_000,
+  );
+  const dia =
+    dias === 0 ? "hoy" : dias === 1 ? "mañana" : `el ${fecha.toLocaleDateString("es-CL", { weekday: "long", day: "numeric" })}`;
+  const hora = fecha.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", hour12: false });
+  return conHora ? `${dia} a las ${hora}` : dia;
 }
 
 export function horaCorta(iso: string) {

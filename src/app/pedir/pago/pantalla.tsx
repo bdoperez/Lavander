@@ -3,9 +3,9 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Toallas } from "@/components/Ilustraciones";
-import { Aviso, BotonPrincipal, EnlaceContorno, Fila, Pagina } from "@/components/ui";
+import { Aviso, BotonPrincipal, EnlaceContorno, Fila, IndicadorPasos, Pagina } from "@/components/ui";
 import { pagarPedido, useDatos } from "@/lib/datos";
-import { fechaLarga, nombrePrenda } from "@/lib/estados";
+import { cuando, fechaLarga, listaEstimada, nombrePrenda } from "@/lib/estados";
 import { kilos, pesos, precioPorKilo } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
 
@@ -39,7 +39,7 @@ export function PantallaPago() {
     <Pagina
       titulo="Revisa y paga"
       bajada="Así queda tu pedido. Puedes volver atrás para cambiar algo."
-      volver={{ href: `/pedir/lavandero?id=${l.id}`, texto: "Cambiar el pedido" }}
+      volver={{ href: `/pedir/lavandero?id=${l.id}&paso=2`, texto: "Cambiar el pedido" }}
       ilustracion={<Toallas className="h-24 w-24" />}
       accion={
         <BotonPrincipal
@@ -58,7 +58,8 @@ export function PantallaPago() {
         </BotonPrincipal>
       }
     >
-      <dl className="tarjeta px-4 py-3">
+      <IndicadorPasos paso={3} />
+      <dl className="tarjeta mt-4 px-4 py-3">
         <Fila etiqueta="Lavandero" valor={l.nombre} />
         <Fila etiqueta="Ropa" valor={p.prendas.map(nombrePrenda).join(", ")} />
         <Fila etiqueta={p.entrega === "domicilio" ? "Retiro" : "La llevas"} valor={`${fechaLarga(p.fecha)}, ${p.franja}`} />
@@ -66,6 +67,7 @@ export function PantallaPago() {
           etiqueta="Dónde"
           valor={p.entrega === "domicilio" ? "En tu dirección" : `Casa de ${l.nombre.split(" ")[0]}, ${sector(l.sectorId).nombre}`}
         />
+        <Fila etiqueta="Lista aprox." valor={`${cuando(listaEstimada(p, l), false).replace(/^el /, "")}, en la tarde`} />
       </dl>
 
       <h2 className="mt-7 font-display text-[1.25rem] leading-tight">Precio</h2>
@@ -75,6 +77,9 @@ export function PantallaPago() {
         <Fila etiqueta={`Servicio Lavander (${e.comisionPct ?? d.ajustes.comisionPct}%)`} valor={pesos(e.servicio)} />
         <Fila etiqueta="Total" valor={pesos(e.total)} fuerte />
       </dl>
+      <p className="mt-2.5 text-[0.875rem] leading-snug text-tinta-2">
+        El servicio Lavander paga la revisión de cada lavandero, el pago dentro de la app y la ayuda si algo sale mal.
+      </p>
 
       <div className="mt-6 flex flex-col gap-3">
         <Aviso>

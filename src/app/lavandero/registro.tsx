@@ -212,7 +212,7 @@ export function Registro() {
             </Campo>
             {tarifaN >= 300 && (
               <p className="-mt-2 text-[0.9375rem] text-tinta-2">
-                6 kg te dan {pesos(tarifaN * 6)}, más el traslado si haces retiro.
+                6 kg te dan {pesos(tarifaN * 6)}, más el retiro y despacho si lo haces.
               </p>
             )}
             <Campo etiqueta="¿Cuántos kilos puedes lavar al día?" error={ver("kgPorDia")}>
@@ -223,7 +223,7 @@ export function Registro() {
               valor={haceRetiro}
               onChange={setHaceRetiro}
               opciones={[
-                { valor: "si", titulo: "Sí, retiro y despacho", detalle: "El traslado se cobra por tramo y es para ti." },
+                { valor: "si", titulo: "Sí, retiro y despacho", detalle: "El retiro y despacho se cobra por distancia y es para ti." },
                 { valor: "no", titulo: "No, la traen y la retiran", detalle: "El cliente va a tu casa." },
               ]}
             />

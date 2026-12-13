@@ -19,7 +19,7 @@ export function FormCliente({ alListo }: { alListo?: () => void }) {
     nombre: nombre.trim().length < 2 ? "Escribe tu nombre." : null,
     telefono: !telefonoValido(telefono) ? "Escribe un celular chileno, por ejemplo 9 1234 5678." : null,
     correo: !correoValido(correo) ? "Revisa tu correo: falta la @ o el dominio." : null,
-    sectorId: !sectorId ? "Elige tu sector para calcular el traslado." : null,
+    sectorId: !sectorId ? "Elige tu sector para calcular el retiro y despacho." : null,
     direccion: direccion.trim().length < 5 ? "Escribe calle y número para el retiro." : null,
   };
   const ver = (k: keyof typeof errores) => (intento ? errores[k] : null);

@@ -6,7 +6,7 @@ import { IndicePedido } from "@/components/IndicePedido";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { Aviso, BotonContorno, BotonPrincipal, Campo, CampoFoto, EnlaceContorno, Fila, Pagina } from "@/components/ui";
 import { cambiarEstado, diferenciaDe, faltaPagarDiferencia, registrarPeso, useDatos } from "@/lib/datos";
-import { fechaLarga, nombrePrenda, siguientePaso } from "@/lib/estados";
+import { cuando, fechaLarga, listaEstimada, nombrePrenda, plazoAceptar, plazoVencido, siguientePaso } from "@/lib/estados";
 import { gananciaLavandero, kilos, pesos } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
 
@@ -28,6 +28,7 @@ export function PantallaPedidoLavandero() {
   }
 
   const c = d.clientes.find((x) => x.id === p.clienteId);
+  const lav = d.lavanderos.find((x) => x.id === p.lavanderoId);
   const precio = p.final ?? p.estimado;
   // La dirección y el celular del cliente solo se ven mientras el pedido está en curso o terminado,
   // nunca si el lavandero no lo aceptó, lo rechazó o el cliente lo canceló.
@@ -82,6 +83,24 @@ export function PantallaPedidoLavandero() {
       accion={accion}
     >
       <IndicePedido pedido={p} />
+
+      {p.estado === "solicitado" && (
+        <div className="mt-4">
+          {!plazoVencido(p) ? (
+            <Aviso tono="alerta">
+              <strong className="font-semibold">Responde antes de {cuando(plazoAceptar(p))}.</strong> Al cliente le dijimos que tendría tu respuesta a esa
+              hora.
+            </Aviso>
+          ) : (
+            <Aviso tono="alerta">Pasó el plazo para responder. Si aún puedes tomarlo, acéptalo; el cliente puede cancelarlo.</Aviso>
+          )}
+        </div>
+      )}
+      {["solicitado", "aceptado", "retirado", "lavando"].includes(p.estado) && lav && (
+        <p className="mt-3 text-[0.9375rem] leading-snug text-tinta-2">
+          Al cliente le dijimos que la ropa estaría lista aprox. {cuando(listaEstimada(p, lav), false)} en la tarde.
+        </p>
+      )}
 
       {pesando && (
         <section aria-labelledby="pesar" className="mt-8">
@@ -156,7 +175,7 @@ export function PantallaPedidoLavandero() {
           {c && verContacto && <Fila etiqueta="Celular" valor={c.telefono} />}
           <Fila etiqueta="Ropa" valor={p.prendas.map(nombrePrenda).join(", ")} />
           <Fila etiqueta={`Lavado (${kilos(precio.kg)} × ${pesos(precio.tarifaKg)})`} valor={pesos(precio.lavado)} />
-          <Fila etiqueta="Traslado" valor={precio.traslado ? pesos(precio.traslado) : "No aplica"} />
+          <Fila etiqueta="Retiro y despacho" valor={precio.traslado ? pesos(precio.traslado) : "No aplica"} />
           <Fila etiqueta={p.final ? "Ganas" : "Ganas (estimado)"} valor={pesos(gananciaLavandero(precio))} fuerte />
         </dl>
         {p.estado === "solicitado" && p.entrega === "domicilio" && (

@@ -110,6 +110,23 @@ export function Pagina({
   );
 }
 
+// "Paso 2 de 3" del pedido: qué lavas, cuándo, revisar y pagar.
+const NOMBRES_PASOS = ["Qué lavas", "Cuándo", "Revisar y pagar"];
+export function IndicadorPasos({ paso }: { paso: 1 | 2 | 3 }) {
+  return (
+    <div>
+      <p className="text-[0.875rem] font-bold text-lavanda-oscura">
+        Paso {paso} de 3 <span className="font-semibold text-tinta-2">· {NOMBRES_PASOS[paso - 1]}</span>
+      </p>
+      <div className="mt-1.5 grid grid-cols-3 gap-1.5" aria-hidden="true">
+        {[1, 2, 3].map((n) => (
+          <span key={n} className={`h-1.5 rounded-full ${n <= paso ? "bg-lavanda" : "bg-lavanda-100"}`} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // Título de sección dentro de la hoja
 export function Seccion({ titulo, id, children, className, extra }: { titulo: ReactNode; id?: string; children: ReactNode; className?: string; extra?: ReactNode }) {
   return (

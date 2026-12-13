@@ -17,7 +17,7 @@ export function PantallaPedir() {
     return (
       <Pagina
         titulo="Pedir lavado"
-        bajada="Primero tus datos, para calcular el traslado y avisarte cómo va tu ropa."
+        bajada="Primero tus datos, para calcular el retiro y despacho y coordinar con tu lavandero."
         volver={{ href: "/", texto: "Portada" }}
       >
         <FormCliente />
