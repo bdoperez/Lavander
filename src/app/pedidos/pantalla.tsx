@@ -24,7 +24,7 @@ export function PantallaPedidos() {
     .sort((a, b) => b.creadoEn.localeCompare(a.creadoEn));
 
   return (
-    <Pagina titulo="Mis pedidos" volver={{ href: "/pedir", texto: "Lavanderos" }} menu={<MenuCuenta />}>
+    <Pagina titulo="Mis pedidos" menu={<MenuCuenta />} navegacion="pedidos">
       {pedidos.length === 0 ? (
         <div>
           <p className="tarjeta px-4 py-5 leading-snug text-tinta-2">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense, use, useId, useState, type ReactNode } from "react";
 import { browser } from "react-dom";
 import { Check } from "./Check";
+import { BarraCliente } from "./BarraCliente";
 import { Burbujas, Logo } from "./Marca";
 
 // Los datos viven en el navegador (modo prueba): estas pantallas se pintan solo ahí.
@@ -52,6 +53,7 @@ export function Pagina({
   tono = "lavanda",
   ilustracion,
   cabecera,
+  navegacion,
 }: {
   titulo: string;
   bajada?: ReactNode;
@@ -62,11 +64,15 @@ export function Pagina({
   tono?: "lavanda" | "noche";
   ilustracion?: ReactNode;
   cabecera?: ReactNode;
+  /** Muestra la barra inferior del cliente cuando la pantalla no tiene un botón principal. */
+  navegacion?: "pedir" | "pedidos";
 }) {
   return (
     <div className="flex flex-1 flex-col bg-papel text-tinta">
       <header className={`relative overflow-hidden text-white ${tono === "noche" ? "bg-noche" : "banda-lavanda"}`}>
-        <Burbujas className="absolute -right-10 -bottom-4 h-36 w-52 opacity-[0.12]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 mx-auto max-w-md">
+          <Burbujas className="absolute right-1 bottom-2 h-28 w-28 opacity-[0.12]" />
+        </div>
         <div className="relative mx-auto max-w-md px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-12">
           <div className="flex items-center justify-between gap-3">
             <Link href="/" aria-label="Lavander, volver al inicio" className="text-[1.375rem]">
@@ -93,7 +99,7 @@ export function Pagina({
               <h1 className="font-display text-[2rem] leading-[1.05] text-balance">{titulo}</h1>
               {bajada && <div className="mt-2 max-w-[34ch] text-[1rem] leading-snug text-white/85">{bajada}</div>}
             </div>
-            {ilustracion && <div className="-mb-6 shrink-0">{ilustracion}</div>}
+            {ilustracion && <div className="ilustracion-cabecera -mb-6 shrink-0">{ilustracion}</div>}
           </div>
           {cabecera}
         </div>
@@ -101,10 +107,12 @@ export function Pagina({
       <main className="hoja sube relative z-10 -mt-6 w-full flex-1">
         <div className="mx-auto max-w-md px-5 pt-6 pb-10">{children}</div>
       </main>
-      {accion && (
+      {accion ? (
         <div className="barra-accion sticky bottom-0 z-30">
           <div className="mx-auto max-w-md px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{accion}</div>
         </div>
+      ) : (
+        navegacion && <BarraCliente actual={navegacion} />
       )}
     </div>
   );

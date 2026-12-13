@@ -290,6 +290,14 @@ body {
   box-shadow: 0 0 0 3px rgb(255 200 61 / 0.3);
 }
 
+/* En teléfonos chicos el dibujo de la cabecera se oculta,
+   para que el precio y el contenido suban sin tener que bajar. */
+@media (max-height: 740px), (max-width: 359px) {
+  .ilustracion-cabecera {
+    display: none;
+  }
+}
+
 .barra-accion {
   background: rgb(255 255 255 / 0.94);
   backdrop-filter: blur(12px);

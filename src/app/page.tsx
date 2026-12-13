@@ -28,7 +28,10 @@ export default function Bienvenida() {
   return (
     <div className="flex-1 overflow-x-clip bg-papel text-tinta">
       <header className="banda-lavanda relative overflow-hidden">
-        <Burbujas className="absolute -right-10 top-24 h-56 w-72 opacity-[0.16]" />
+        {/* Las burbujas siguen a la columna del contenido, no al borde de la pantalla. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 mx-auto max-w-md">
+          <Burbujas className="absolute right-1 top-16 h-48 w-48 opacity-[0.16]" />
+        </div>
         <div className="relative mx-auto max-w-md px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-20">
           <div className="flex items-center justify-between gap-3">
             <span className="text-[1.625rem]">
@@ -49,7 +52,7 @@ export default function Bienvenida() {
                 Un lavandero verificado de Vitacura la lava en su casa. Ves el precio total antes de confirmar.
               </p>
             </div>
-            <Canasto className="-mr-2 h-32 w-32 shrink-0" />
+            <Canasto className="-mr-2 h-24 w-24 shrink-0 min-[380px]:h-32 min-[380px]:w-32" />
           </div>
         </div>
       </header>
@@ -115,7 +118,7 @@ export default function Bienvenida() {
         </section>
 
         <section aria-labelledby="ganar" className="relative mt-10 overflow-hidden rounded-[24px] bg-noche px-5 pt-5 pb-5 text-white">
-          <Burbujas className="absolute -right-4 -bottom-6 h-40 w-48 opacity-[0.12]" />
+          <Burbujas className="absolute right-1 bottom-1 h-32 w-32 opacity-[0.12]" />
           <div className="relative flex items-start gap-2">
             <div className="min-w-0 flex-1">
               <h2 id="ganar" className="font-display text-[1.5rem] leading-tight">

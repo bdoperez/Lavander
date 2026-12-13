@@ -42,6 +42,7 @@ export function PantallaPedir() {
         </>
       }
       menu={<MenuCuenta />}
+      navegacion="pedir"
     >
       {(activos.length > 0 || conNovedad.length > 0) && (
         <Link href="/pedidos" className="presionable relative mb-6 flex items-center gap-3 overflow-hidden rounded-[20px] bg-noche px-4 py-3.5 text-white">

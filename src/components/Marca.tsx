@@ -27,22 +27,23 @@ export function Logo({ claro, className }: { claro?: boolean; className?: string
 }
 
 // Burbujas de decoración, siempre detrás del contenido.
+// Todas caben enteras en el cuadro de 100 × 100 (con su borde), así ninguna queda cortada.
 const BURBUJAS: [number, number, number, boolean][] = [
-  [8, 18, 14, false],
-  [22, 70, 5, true],
-  [40, 12, 4, true],
-  [58, 82, 22, false],
-  [74, 30, 6, true],
-  [88, 62, 9, false],
-  [95, 14, 3.5, true],
-  [12, 88, 9, false],
-  [66, 8, 9, false],
-  [48, 50, 3, true],
+  [20, 22, 13, false],
+  [40, 74, 4, true],
+  [47, 15, 3, true],
+  [70, 72, 20, false],
+  [79, 27, 6, true],
+  [89, 47, 6, false],
+  [92, 9, 3, true],
+  [17, 80, 9, false],
+  [62, 11, 7, false],
+  [50, 46, 3, true],
 ];
 
 export function Burbujas({ className, color = "#fff" }: { className?: string; color?: string }) {
   return (
-    <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={`pointer-events-none ${className ?? ""}`}>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" className={`pointer-events-none ${className ?? ""}`}>
       {BURBUJAS.map(([x, y, r, lleno], i) =>
         lleno ? (
           <ellipse key={i} cx={x} cy={y} rx={r * 0.6} ry={r * 0.6} fill={color} />

@@ -69,6 +69,7 @@ export function PantallaDetalle() {
       bajada={nuevo && p.estado === "solicitado" ? `¡Listo! Le enviamos tu pedido a ${nombreL}. Revisa aquí cuando lo acepte.` : undefined}
       volver={{ href: "/pedidos", texto: "Mis pedidos" }}
       menu={<MenuCuenta />}
+      navegacion="pedidos"
       ilustracion={<Lavadora className="h-28 w-28" />}
       accion={
         porPagar ? (

@@ -109,6 +109,10 @@ export function PantallaAdmin() {
       </section>
 
       <FormAjustes ajustes={d.ajustes} />
+
+      <form method="post" action="/api/admin/salir" className="mt-10" onSubmit={() => cambiarSesion({ ...d.sesion, admin: false })}>
+        <BotonContorno type="submit">Salir de administración</BotonContorno>
+      </form>
     </Pagina>
   );
 }
