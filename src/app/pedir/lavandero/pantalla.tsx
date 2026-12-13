@@ -301,7 +301,9 @@ export function PantallaLavandero() {
           <h2 className="mt-2 font-display text-[1.375rem] leading-tight">{paso === 1 ? "¿Qué lavas?" : "¿Cuándo?"}</h2>
           {borrador && (
             <p className="mt-2 rounded-2xl bg-lavanda-50 px-4 py-3 text-[0.9375rem] leading-snug">
-              Seguimos con el pedido que dejaste sin pagar. Cambia lo que quieras y lo actualizamos.
+              {borrador.fecha
+                ? "Seguimos con el pedido que dejaste sin pagar. Cambia lo que quieras y lo actualizamos."
+                : "Copiamos tu pedido anterior. Revisa el día y la hora, y pagas en el paso siguiente."}
             </p>
           )}
         </div>

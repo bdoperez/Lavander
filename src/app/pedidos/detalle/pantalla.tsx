@@ -1,6 +1,6 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { IndicePedido } from "@/components/IndicePedido";
 import { Lavadora } from "@/components/Ilustraciones";
@@ -14,6 +14,7 @@ import {
   faltaPagarDiferencia,
   marcarVisto,
   pagarDiferencia,
+  repetirPedido,
   tieneNovedad,
   useDatos,
 } from "@/lib/datos";
@@ -29,8 +30,8 @@ export function PantallaDetalle() {
   const id = params.get("id");
   const nuevo = params.get("nuevo") === "1";
   const p = d.pedidos.find((x) => x.id === id && x.clienteId === d.sesion.clienteId);
-  const [estrellas, setEstrellas] = useState(0);
-  const [resena, setResena] = useState("");
+  const router = useRouter();
+  const [resena, setResena] = useState<string | null>(null);
   const [reclamando, setReclamando] = useState(false);
   const [confirmando, setConfirmando] = useState(false);
   const [motivo, setMotivo] = useState("");
@@ -88,6 +89,91 @@ export function PantallaDetalle() {
         ) : undefined
       }
     >
+      {(p.estado === "entregado" || p.estado === "calificado") && (
+        <section aria-labelledby="final" className="relative mb-6 overflow-hidden rounded-[24px] bg-sol-50 px-4 pt-4 pb-5">
+          <h2 id="final" className="font-display text-[1.5rem] leading-tight">
+            ¡Tu ropa está lista para guardar!
+          </h2>
+          <p className="mt-1 leading-snug">Gracias por confiar en {nombreL}.</p>
+
+          {/* Un toque en una estrella ya guarda la nota; la reseña es opcional. */}
+          <fieldset className="mt-4">
+            <legend className="font-bold">{p.calificacion ? `Le diste ${p.calificacion} de 5` : `¿Cómo te fue con ${nombreL}?`}</legend>
+            <div className="mt-2 flex gap-1.5">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <label key={n} className="estrella cursor-pointer">
+                  <input
+                    type="radio"
+                    name="estrellas"
+                    className="peer sr-only"
+                    checked={p.calificacion === n}
+                    onChange={() => calificar(p.id, n, p.resena ?? "")}
+                  />
+                  <span className="sr-only">{n} de 5</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className={`h-12 w-12 ${n <= (p.calificacion ?? 0) ? "text-sol" : "text-tinta/15"} rounded-lg peer-focus-visible:outline-[3px] peer-focus-visible:outline-lavanda`}
+                  >
+                    <path fill="currentColor" d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z" />
+                  </svg>
+                </label>
+              ))}
+            </div>
+            {!p.calificacion && <p className="mt-1 text-[0.9375rem] text-tinta-2">Toca una estrella: se guarda de inmediato.</p>}
+          </fieldset>
+
+          {p.calificacion && (
+            <form
+              className="aparece mt-4 flex flex-col gap-3"
+              onSubmit={(e) => {
+                e.preventDefault();
+                calificar(p.id, p.calificacion!, (resena ?? "").trim());
+                setResena(null);
+              }}
+            >
+              {resena === null ? (
+                <p className="leading-snug">
+                  {p.resena ? <>Tu reseña: “{p.resena}” </> : null}
+                  <button type="button" className="font-bold text-lavanda-oscura underline decoration-2 underline-offset-4" onClick={() => setResena(p.resena ?? "")}>
+                    {p.resena ? "Cambiarla" : "Dejar una reseña (opcional)"}
+                  </button>
+                </p>
+              ) : (
+                <>
+                  <Campo etiqueta="Tu reseña" ayuda="La verán otros clientes en su perfil.">
+                    {(pr) => <textarea {...pr} maxLength={280} value={resena} onChange={(e) => setResena(e.target.value)} />}
+                  </Campo>
+                  <div className="flex gap-3">
+                    <BotonContorno type="submit">Guardar reseña</BotonContorno>
+                    <BotonContorno type="button" onClick={() => setResena(null)}>
+                      Cancelar
+                    </BotonContorno>
+                  </div>
+                </>
+              )}
+            </form>
+          )}
+
+          {l.estado === "aprobado" && l.disponible && (
+            <div className="mt-5 border-t border-dashed border-tinta/15 pt-4">
+              <p className="font-bold">¿Repetir este pedido?</p>
+              <p className="mt-0.5 text-[0.9375rem] leading-snug text-tinta-2">
+                Con {nombreL}, {kilos(p.kgReales ? Math.max(2, Math.round(p.kgReales)) : p.kgEstimados)} y la misma ropa. Solo eliges el día y pagas.
+              </p>
+              <BotonContorno
+                className="mt-3 bg-white"
+                onClick={() => {
+                  if (repetirPedido(p.id)) router.push(`/pedir/lavandero?id=${l.id}&paso=2`);
+                }}
+              >
+                Repetir con {nombreL}
+              </BotonContorno>
+            </div>
+          )}
+        </section>
+      )}
+
       <IndicePedido pedido={p} />
 
       {/* Cuándo: saber cuánto falta tranquiliza más que saber en qué paso va. */}
@@ -152,48 +238,6 @@ export function PantallaDetalle() {
             )}
           </div>
         </section>
-      )}
-
-      {p.estado === "entregado" && (
-        <section aria-labelledby="calificar" className="mt-8">
-          <h2 id="calificar" className="font-display text-[1.25rem] leading-tight">
-            ¿Cómo te fue con {nombreL}?
-          </h2>
-          <form
-            className="mt-4 flex flex-col gap-5"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (estrellas) calificar(p.id, estrellas, resena.trim());
-            }}
-          >
-            <fieldset>
-              <legend className="font-bold">Tu nota</legend>
-              <div className="mt-2 flex gap-2">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <label key={n} className="estrella cursor-pointer">
-                    <input type="radio" name="estrellas" className="peer sr-only" checked={estrellas === n} onChange={() => setEstrellas(n)} />
-                    <span className="sr-only">{n} de 5</span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true" className={`h-11 w-11 ${n <= estrellas ? "text-sol" : "text-tinta/15"} rounded-lg peer-focus-visible:outline-[3px] peer-focus-visible:outline-lavanda`}>
-                      <path fill="currentColor" d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z" />
-                    </svg>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-            <Campo etiqueta="Reseña (opcional)" ayuda="La verán otros clientes en su perfil.">
-              {(pr) => <textarea {...pr} maxLength={280} value={resena} onChange={(e) => setResena(e.target.value)} />}
-            </Campo>
-            <BotonPrincipal type="submit" disabled={!estrellas}>
-              Enviar nota
-            </BotonPrincipal>
-          </form>
-        </section>
-      )}
-
-      {p.estado === "calificado" && p.calificacion && (
-        <div className="mt-8">
-          <Aviso tono="exito">Gracias. Le diste {p.calificacion} de 5 a {nombreL}.</Aviso>
-        </div>
       )}
 
       <section aria-labelledby="resumen" className="mt-8">

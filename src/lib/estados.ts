@@ -142,6 +142,14 @@ export function plazoVencido(p: Pedido) {
   return plazoAceptar(p).getTime() <= Date.now();
 }
 
+/** "3 h 20 min" que quedan para aceptar, o null si el plazo ya pasó. */
+export function tiempoParaAceptar(p: Pedido) {
+  const min = Math.floor((plazoAceptar(p).getTime() - Date.now()) / 60_000);
+  if (min <= 0) return null;
+  const h = Math.floor(min / 60);
+  return h > 0 ? `${h} h${min % 60 ? ` ${min % 60} min` : ""}` : `${min} min`;
+}
+
 /** Día aproximado en que la ropa queda lista: el siguiente día que trabaja el lavandero después del retiro. */
 export function listaEstimada(p: Pedido, l: Lavandero) {
   const base = inicioRetiro(p);

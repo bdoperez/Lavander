@@ -7,11 +7,18 @@ import { revisarLavandero, useDatos } from "@/lib/datos";
 import { DIAS } from "@/lib/estados";
 import { kilos, pesos } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
+import type { Documento } from "@/lib/tipos";
 
-const MOTIVOS = [
-  "La foto de la cédula no se lee.",
-  "La selfie no coincide con la foto de la cédula.",
-  "El certificado de antecedentes no está vigente.",
+const MOTIVOS: { texto: string; documento: Documento }[] = [
+  { texto: "La foto de la cédula no se lee.", documento: "fotoCedula" },
+  { texto: "La selfie no coincide con la foto de la cédula.", documento: "selfie" },
+  { texto: "El certificado de antecedentes no está vigente.", documento: "antecedentes" },
+];
+
+const DOCUMENTOS: { id: Documento; nombre: string }[] = [
+  { id: "fotoCedula", nombre: "Foto de la cédula" },
+  { id: "selfie", nombre: "Selfie" },
+  { id: "antecedentes", nombre: "Certificado de antecedentes" },
 ];
 
 export function PantallaRevision() {
@@ -21,6 +28,7 @@ export function PantallaRevision() {
   const l = d.lavanderos.find((x) => x.id === id);
   const [rechazando, setRechazando] = useState(false);
   const [motivo, setMotivo] = useState("");
+  const [corregir, setCorregir] = useState<Documento[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   if (!d.sesion.admin || !l) {
@@ -113,21 +121,46 @@ export function PantallaRevision() {
           onSubmit={(e) => {
             e.preventDefault();
             if (motivo.trim().length < 5) return setError("Escribe el motivo: el lavandero lo verá para corregirlo.");
-            revisarLavandero(l.id, false, motivo.trim());
+            revisarLavandero(l.id, false, motivo.trim(), corregir);
             router.push("/admin");
           }}
         >
           <h2 className="font-display text-[1.25rem] leading-tight">Motivo del rechazo</h2>
           <div className="flex flex-wrap gap-2">
             {MOTIVOS.map((m) => (
-              <button key={m} type="button" className="presionable rounded-2xl border border-tinta/10 px-2.5 py-1.5 text-left text-[0.9375rem]" onClick={() => setMotivo(m)}>
-                {m}
+              <button
+                key={m.texto}
+                type="button"
+                className="presionable rounded-2xl border border-tinta/10 px-2.5 py-1.5 text-left text-[0.9375rem]"
+                onClick={() => {
+                  setMotivo(m.texto);
+                  setCorregir((c) => (c.includes(m.documento) ? c : [...c, m.documento]));
+                }}
+              >
+                {m.texto}
               </button>
             ))}
           </div>
           <Campo etiqueta="Motivo" error={error}>
             {(pr) => <textarea {...pr} rows={3} value={motivo} onChange={(e) => setMotivo(e.target.value)} />}
           </Campo>
+          <fieldset>
+            <legend className="font-semibold">¿Qué tiene que corregir?</legend>
+            <p className="text-[0.9375rem] leading-snug text-tinta-2">Le pediremos de nuevo solo estos documentos. Si no marcas ninguno, se los pedimos todos.</p>
+            <div className="mt-2 flex flex-col gap-2">
+              {DOCUMENTOS.map((doc) => (
+                <label key={doc.id} className="opcion tarjeta flex cursor-pointer items-center gap-3 px-4 py-3">
+                  <input
+                    type="checkbox"
+                    className="h-5 w-5 accent-lavanda"
+                    checked={corregir.includes(doc.id)}
+                    onChange={(e) => setCorregir((c) => (e.target.checked ? [...c, doc.id] : c.filter((x) => x !== doc.id)))}
+                  />
+                  <span>{doc.nombre}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
         </form>
       )}
     </Pagina>

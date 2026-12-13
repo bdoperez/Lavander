@@ -11,6 +11,7 @@ import type {
   Ajustes,
   Cliente,
   Datos,
+  Documento,
   EstadoPedido,
   Lavandero,
   Pedido,
@@ -264,13 +265,18 @@ export function editarLavandero(id: string, cambios: Partial<Lavandero>) {
   }));
 }
 
-export function revisarLavandero(id: string, aprobado: boolean, motivo?: string) {
+export function revisarLavandero(id: string, aprobado: boolean, motivo?: string, documentos?: Documento[]) {
   editarLavandero(
     id,
     aprobado
-      ? { estado: "aprobado", motivoRechazo: undefined, revisadoEn: ahora() }
-      : { estado: "rechazado", motivoRechazo: motivo, revisadoEn: undefined },
+      ? { estado: "aprobado", motivoRechazo: undefined, documentosRechazados: undefined, revisadoEn: ahora() }
+      : { estado: "rechazado", motivoRechazo: motivo, documentosRechazados: documentos?.length ? documentos : undefined, revisadoEn: undefined },
   );
+}
+
+/** El lavandero rechazado reemplaza solo los documentos que fallaron y vuelve a revisión. */
+export function reenviarRegistro(id: string, nuevos: Partial<Pick<Lavandero, Documento>>) {
+  editarLavandero(id, { ...nuevos, estado: "en_revision", motivoRechazo: undefined, documentosRechazados: undefined });
 }
 
 // ---------- Pedidos ----------
@@ -382,8 +388,26 @@ export function calificar(id: string, calificacion: number, resena: string) {
     calificacion,
     resena,
     estado: "calificado",
-    historial: [...p.historial, { estado: "calificado", en: ahora() }],
+    // Cambiar la nota o agregar la reseña después no repite el paso en el historial.
+    historial: p.estado === "calificado" ? p.historial : [...p.historial, { estado: "calificado", en: ahora() }],
   }));
+}
+
+/** Deja listo un pedido igual al anterior (mismo lavandero, kilos, ropa y entrega) para elegir el día y pagar. */
+export function repetirPedido(id: string) {
+  const p = leer().pedidos.find((x) => x.id === id);
+  if (!p) return null;
+  const borrador = borradorDe(leer(), p.clienteId, p.lavanderoId);
+  return guardarBorrador({
+    clienteId: p.clienteId,
+    lavanderoId: p.lavanderoId,
+    prendas: p.prendas,
+    kgEstimados: p.kgReales ? Math.max(2, Math.round(p.kgReales)) : p.kgEstimados,
+    entrega: p.entrega,
+    fecha: "",
+    franja: p.franja,
+    notas: p.notas,
+  }, borrador?.id);
 }
 
 // ---------- Reclamos ----------

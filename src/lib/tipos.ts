@@ -17,6 +17,8 @@ export type Entrega = "domicilio" | "en_casa_del_lavandero";
 
 export type Prenda = "diaria" | "sabanas_toallas" | "abrigos_delicadas";
 
+export type Documento = "fotoCedula" | "selfie" | "antecedentes";
+
 export type Dia = "lun" | "mar" | "mie" | "jue" | "vie" | "sab" | "dom";
 
 export type Sector = {
@@ -46,6 +48,8 @@ export type Lavandero = {
   antecedentes?: string;
   estado: EstadoRegistro;
   motivoRechazo?: string;
+  /** Documentos que tiene que volver a subir tras un rechazo. */
+  documentosRechazados?: Documento[];
   /** Cuándo administración aprobó sus documentos. */
   revisadoEn?: string;
   disponible: boolean;
