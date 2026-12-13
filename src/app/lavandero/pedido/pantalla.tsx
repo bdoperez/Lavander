@@ -21,7 +21,7 @@ export function PantallaPedidoLavandero() {
 
   if (!p) {
     return (
-      <Pagina titulo="No encontramos ese pedido" volver={{ href: "/lavandero", texto: "Mi panel" }}>
+      <Pagina tono="noche" titulo="No encontramos ese pedido" volver={{ href: "/lavandero", texto: "Mi panel" }}>
         <EnlaceContorno href="/lavandero">Volver a mi panel</EnlaceContorno>
       </Pagina>
     );
@@ -71,7 +71,7 @@ export function PantallaPedidoLavandero() {
   }
 
   return (
-    <Pagina
+    <Pagina tono="noche"
       titulo={`Pedido N.º ${p.numero}`}
       bajada={c ? `${c.nombre}, ${sector(c.sectorId).nombre}` : "Cliente de ejemplo"}
       volver={{ href: "/lavandero", texto: "Mi panel" }}
@@ -82,7 +82,7 @@ export function PantallaPedidoLavandero() {
 
       {pesando && (
         <section aria-labelledby="pesar" className="mt-8">
-          <h2 id="pesar" className="font-display text-[2rem] uppercase leading-none">
+          <h2 id="pesar" className="font-display text-[1.25rem] leading-tight">
             Pesa la ropa
           </h2>
           <p className="mt-2 leading-snug">
@@ -110,7 +110,7 @@ export function PantallaPedidoLavandero() {
               )}
             </Campo>
             {kgN > 0 && kgN <= 40 && (
-              <p className="-mt-2 text-[0.9375rem] text-negro/75">Ganas {pesos(Math.round(kgN * p.estimado.tarifaKg) + p.estimado.traslado)} con ese peso.</p>
+              <p className="-mt-2 text-[0.9375rem] text-tinta-2">Ganas {pesos(Math.round(kgN * p.estimado.tarifaKg) + p.estimado.traslado)} con ese peso.</p>
             )}
             <CampoFoto etiqueta="Foto de la balanza" ayuda="Que se lea el número." valor={foto} onChange={setFoto} error={errorFoto} />
           </form>
@@ -132,10 +132,10 @@ export function PantallaPedidoLavandero() {
       )}
 
       <section aria-labelledby="detalle" className="mt-8">
-        <h2 id="detalle" className="font-display text-[2rem] uppercase leading-none">
+        <h2 id="detalle" className="font-display text-[1.25rem] leading-tight">
           Detalle
         </h2>
-        <dl className="mt-3">
+        <dl className="tarjeta mt-3 px-4 py-3">
           <Fila etiqueta={p.entrega === "domicilio" ? "Retiro" : "Te la trae"} valor={`${fechaLarga(p.fecha)}, ${p.franja}`} />
           {p.entrega === "domicilio" && c && p.estado !== "solicitado" && <Fila etiqueta="Dirección" valor={c.direccion} />}
           {c && p.estado !== "solicitado" && <Fila etiqueta="Celular" valor={c.telefono} />}
@@ -145,7 +145,7 @@ export function PantallaPedidoLavandero() {
           <Fila etiqueta={p.final ? "Ganas" : "Ganas (estimado)"} valor={pesos(gananciaLavandero(precio))} fuerte />
         </dl>
         {p.estado === "solicitado" && p.entrega === "domicilio" && (
-          <p className="mt-3 text-[0.9375rem] leading-snug text-negro/75">Ves la dirección y el celular cuando aceptes.</p>
+          <p className="mt-3 text-[0.9375rem] leading-snug text-tinta-2">Ves la dirección y el celular cuando aceptes.</p>
         )}
         {p.notas && (
           <p className="mt-3 leading-snug">

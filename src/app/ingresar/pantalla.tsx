@@ -31,10 +31,10 @@ export function PantallaCuenta() {
       </Aviso>
 
       <section aria-labelledby="como-cliente" className="mt-8">
-        <h2 id="como-cliente" className="font-display text-[2rem] uppercase leading-none">
+        <h2 id="como-cliente" className="font-display text-[1.25rem] leading-tight">
           Cliente
         </h2>
-        <ul className="mt-3 border-t-[3px] border-negro">
+        <ul className="tarjeta mt-3 px-4 py-1">
           {d.clientes.map((c) => (
             <Fila
               key={c.id}
@@ -49,10 +49,10 @@ export function PantallaCuenta() {
       </section>
 
       <section aria-labelledby="como-lavandero" className="mt-8">
-        <h2 id="como-lavandero" className="font-display text-[2rem] uppercase leading-none">
+        <h2 id="como-lavandero" className="font-display text-[1.25rem] leading-tight">
           Lavandero
         </h2>
-        <ul className="mt-3 border-t-[3px] border-negro">
+        <ul className="tarjeta mt-3 px-4 py-1">
           {[...reales, ...ejemplos].map((l) => (
             <Fila
               key={l.id}
@@ -67,15 +67,15 @@ export function PantallaCuenta() {
       </section>
 
       <section aria-labelledby="como-admin" className="mt-8">
-        <h2 id="como-admin" className="font-display text-[2rem] uppercase leading-none">
+        <h2 id="como-admin" className="font-display text-[1.25rem] leading-tight">
           Administración
         </h2>
-        <ul className="mt-3 border-t-[3px] border-negro">
+        <ul className="tarjeta mt-3 px-4 py-1">
           <Fila titulo="Entrar a administración" detalle="Aprobar lavanderos, ver pedidos y reclamos." activo={d.sesion.admin} onClick={() => entrar({ admin: true }, "/admin")} />
         </ul>
       </section>
 
-      <section aria-labelledby="datos-prueba" className="mt-10 border-t-[3px] border-negro pt-4">
+      <section aria-labelledby="datos-prueba" className="tarjeta mt-8 px-4 py-4">
         <h2 id="datos-prueba" className="font-semibold">
           Datos de prueba
         </h2>
@@ -86,7 +86,7 @@ export function PantallaCuenta() {
           {confirmar ? (
             <BotonContorno
               type="button"
-              className="border-rojo text-rojo"
+              className="border-rojo text-error"
               onClick={() => {
                 reiniciarPrueba();
                 setConfirmar(false);
@@ -108,14 +108,14 @@ export function PantallaCuenta() {
 
 function Fila({ titulo, detalle, activo, onClick }: { titulo: string; detalle: string; activo?: boolean; onClick: () => void }) {
   return (
-    <li className="border-b-2 border-negro/15">
+    <li className="border-b border-tinta/6 last:border-b-0">
       <button type="button" onClick={onClick} className="fila-lavandero flex w-full items-center justify-between gap-3 py-3 text-left">
         <span className="min-w-0">
           <span className="block font-semibold">{titulo}</span>
-          <span className="block truncate text-[0.9375rem] text-negro/75">{detalle}</span>
+          <span className="block truncate text-[0.9375rem] text-tinta-2">{detalle}</span>
         </span>
         {activo ? (
-          <span className="shrink-0 rounded-[4px] bg-negro px-1.5 py-0.5 text-[0.8125rem] font-semibold text-aguamarina">Activa</span>
+          <span className="shrink-0 pildora bg-lavanda text-white">Activa</span>
         ) : (
           <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 5l7 7-7 7" />

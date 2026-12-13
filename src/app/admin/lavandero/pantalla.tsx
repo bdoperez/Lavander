@@ -77,9 +77,9 @@ export function PantallaRevision() {
           <figure key={f.titulo}>
             {f.src ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={f.src} alt={f.alt} className="aspect-[3/4] w-full rounded-[4px] border-2 border-negro object-cover" />
+              <img src={f.src} alt={f.alt} className="aspect-[3/4] w-full rounded-lg border border-tinta/10 object-cover" />
             ) : (
-              <div className="grid aspect-[3/4] place-items-center rounded-[4px] border-2 border-dashed border-negro/40 text-[0.8125rem] text-negro/70">
+              <div className="grid aspect-[3/4] place-items-center rounded-lg border-2 border-dashed border-tinta/10/40 text-[0.8125rem] text-tinta-2">
                 Sin foto
               </div>
             )}
@@ -101,7 +101,7 @@ export function PantallaRevision() {
       {l.presentacion && <p className="mt-3 leading-snug">“{l.presentacion}”</p>}
 
       {l.estado !== "en_revision" && (
-        <p className="mt-6 border-y-2 border-negro py-3 font-semibold">
+        <p className="mt-6 rounded-2xl bg-superficie px-4 py-3 text-tinta-2 font-semibold">
           {l.estado === "aprobado" ? "Aprobado." : `Rechazado: ${l.motivoRechazo}`}
         </p>
       )}
@@ -117,10 +117,10 @@ export function PantallaRevision() {
             router.push("/admin");
           }}
         >
-          <h2 className="font-display text-[2rem] uppercase leading-none">Motivo del rechazo</h2>
+          <h2 className="font-display text-[1.25rem] leading-tight">Motivo del rechazo</h2>
           <div className="flex flex-wrap gap-2">
             {MOTIVOS.map((m) => (
-              <button key={m} type="button" className="presionable rounded-[6px] border-2 border-negro px-2.5 py-1.5 text-left text-[0.9375rem]" onClick={() => setMotivo(m)}>
+              <button key={m} type="button" className="presionable rounded-2xl border border-tinta/10 px-2.5 py-1.5 text-left text-[0.9375rem]" onClick={() => setMotivo(m)}>
                 {m}
               </button>
             ))}

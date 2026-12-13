@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { FormCliente } from "@/components/FormCliente";
 import { MenuCuenta } from "@/components/MenuCuenta";
-import { Retrato } from "@/components/Retrato";
-import { Estrellas, Pagina } from "@/components/ui";
+import { Avatar } from "@/components/Marca";
+import { Estrellas, Pagina, Seccion } from "@/components/ui";
 import { promedio, resenasDe, useDatos } from "@/lib/datos";
 import { distanciaKm, pesos, tramoTraslado } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
@@ -43,79 +43,74 @@ export function PantallaPedir() {
       menu={<MenuCuenta />}
     >
       {activos.length > 0 && (
-        <Link
-          href="/pedidos"
-          className="presionable mb-6 flex items-center justify-between gap-3 rounded-[6px] border-[3px] border-negro bg-aguamarina px-4 py-3"
-        >
-          <span>
-            <span className="block font-semibold">
+        <Link href="/pedidos" className="presionable relative mb-6 flex items-center gap-3 overflow-hidden rounded-[20px] bg-noche px-4 py-3.5 text-white">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sol text-noche">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="5" y="3" width="14" height="18" rx="3" />
+              <circle cx="12" cy="13" r="4" />
+              <path d="M8 6.5h.01M11 6.5h2" />
+            </svg>
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-bold">
               {activos.length === 1 ? "Tienes un pedido en curso" : `Tienes ${activos.length} pedidos en curso`}
             </span>
-            <span className="block text-[0.9375rem]">Ver cómo va</span>
+            <span className="block text-[0.875rem] text-white/75">Ver cómo va</span>
           </span>
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0 text-sol" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 5l7 7-7 7" />
           </svg>
         </Link>
       )}
 
-      {lavanderos.length === 0 ? (
-        <p className="border-y-2 border-negro py-6 text-[1.0625rem] leading-snug">
-          Todavía no hay lavanderos disponibles en Vitacura. Estamos aprobando los primeros registros; vuelve pronto.
-        </p>
-      ) : (
-        <ul className="border-t-[3px] border-negro">
-          {lavanderos.map(({ l, km }) => {
-            const prom = promedio(d, l.id);
-            const n = resenasDe(d, l.id).length;
-            const tramo = tramoTraslado(km, d.ajustes);
-            return (
-              <li key={l.id} className="border-b-2 border-negro">
-                <Link href={`/pedir/lavandero?id=${l.id}`} className="fila-lavandero flex gap-4 py-4">
-                  <span className="grid h-20 w-16 shrink-0 place-items-end overflow-hidden rounded-[4px] border-2 border-negro bg-aguamarina">
-                    {l.selfie ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={l.selfie} alt="" className="h-full w-full object-cover" />
-                    ) : (
-                      <Retrato className="h-16 w-16 text-aguamarina-oscura" />
-                    )}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-baseline justify-between gap-2">
-                      <span className="font-display text-[1.75rem] uppercase leading-none">{l.nombre}</span>
-                      <span className="shrink-0 font-display text-[1.5rem] leading-none tabular-nums">
-                        {pesos(l.tarifaKg)}
-                        <span className="font-sans text-[0.8125rem] font-semibold"> /kg</span>
+      <Seccion titulo="Lavanderos cerca">
+        {lavanderos.length === 0 ? (
+          <p className="tarjeta px-4 py-5 leading-snug text-tinta-2">
+            Todavía no hay lavanderos disponibles en Vitacura. Estamos aprobando los primeros registros; vuelve pronto.
+          </p>
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {lavanderos.map(({ l, km }) => {
+              const prom = promedio(d, l.id);
+              const n = resenasDe(d, l.id).length;
+              const tramo = tramoTraslado(km, d.ajustes);
+              return (
+                <li key={l.id}>
+                  <Link href={`/pedir/lavandero?id=${l.id}`} className="presionable fila-lavandero tarjeta flex gap-3.5 px-4 py-4">
+                    <Avatar nombre={l.nombre} foto={l.selfie} className="h-14 w-14 text-[1.375rem] ring-4 ring-lavanda-50" />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline justify-between gap-2">
+                        <span className="truncate font-display text-[1.125rem] leading-tight">{l.nombre}</span>
+                        <span className="shrink-0 font-display text-[1.125rem] leading-tight text-lavanda tabular-nums">
+                          {pesos(l.tarifaKg)}
+                          <span className="text-[0.8125rem] font-semibold text-tinta-2"> /kg</span>
+                        </span>
+                      </span>
+                      <span className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.875rem]">
+                        {prom ? (
+                          <>
+                            <Estrellas valor={prom} tamano="h-3.5 w-3.5" />
+                            <span className="font-bold">{prom.toLocaleString("es-CL", { maximumFractionDigits: 1 })}</span>
+                            <span className="text-tinta-3">({n})</span>
+                          </>
+                        ) : (
+                          <span className="pildora bg-lavanda-50 text-lavanda-oscura">Nuevo en Lavander</span>
+                        )}
+                        {l.ejemplo && <span className="pildora bg-sol-50 text-noche">Ejemplo</span>}
+                      </span>
+                      <span className="mt-1.5 block text-[0.875rem] leading-snug text-tinta-2">
+                        {sector(l.sectorId).nombre} · {km < 0.5 ? "en tu sector" : `a ${km.toLocaleString("es-CL", { maximumFractionDigits: 1 })} km`}
+                        {" · "}
+                        {l.haceRetiro ? (tramo ? `retiro ${pesos(tramo.precio)}` : "fuera del radio de retiro") : "solo dejar y retirar"}
                       </span>
                     </span>
-                    <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.9375rem]">
-                      {prom ? (
-                        <>
-                          <Estrellas valor={prom} tamano="h-4 w-4" />
-                          <span className="font-semibold">{prom.toLocaleString("es-CL", { maximumFractionDigits: 1 })}</span>
-                          <span className="text-negro/75">({n})</span>
-                        </>
-                      ) : (
-                        <span className="font-semibold">Nuevo en Lavander</span>
-                      )}
-                    </span>
-                    <span className="mt-1 block text-[0.9375rem] leading-snug text-negro/75">
-                      {sector(l.sectorId).nombre} · {km < 0.5 ? "en tu sector" : `a ${km.toLocaleString("es-CL", { maximumFractionDigits: 1 })} km`}
-                      {" · "}
-                      {l.haceRetiro ? (tramo ? `retiro ${pesos(tramo.precio)}` : "fuera del radio de retiro") : "solo dejar y retirar"}
-                    </span>
-                    {l.ejemplo && (
-                      <span className="mt-1.5 inline-block rounded-[4px] bg-amarillo px-1.5 py-0.5 text-[0.8125rem] font-semibold uppercase">
-                        Ejemplo
-                      </span>
-                    )}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Seccion>
     </Pagina>
   );
 }

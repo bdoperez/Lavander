@@ -18,12 +18,12 @@ export function Panel({ lavandero: l }: { lavandero: Lavandero }) {
 
   if (l.estado === "en_revision") {
     return (
-      <Pagina titulo="Estamos revisando tu registro" menu={<MenuCuenta />}>
+      <Pagina tono="noche" titulo="Estamos revisando tu registro" menu={<MenuCuenta />}>
         <p className="text-[1.0625rem] leading-snug">
           Gracias, {nombre}. Revisamos tu cédula, tu selfie y tus antecedentes antes de que recibas pedidos. Te avisamos por WhatsApp
           y correo apenas terminemos la revisión.
         </p>
-        <dl className="mt-6 border-t-[3px] border-negro">
+        <dl className="tarjeta mt-6 px-4 py-1">
           <Dato etiqueta="Tarifa" valor={`${pesos(l.tarifaKg)} por kilo`} />
           <Dato etiqueta="Hasta" valor={`${kilos(l.kgPorDia)} al día`} />
           <Dato etiqueta="Retiro y despacho" valor={l.haceRetiro ? "Sí" : "No"} />
@@ -40,7 +40,7 @@ export function Panel({ lavandero: l }: { lavandero: Lavandero }) {
 
   if (l.estado === "rechazado") {
     return (
-      <Pagina titulo="No pudimos aprobar tu registro" menu={<MenuCuenta />}>
+      <Pagina tono="noche" titulo="No pudimos aprobar tu registro" menu={<MenuCuenta />}>
         <p className="text-[1.0625rem] leading-snug">{l.motivoRechazo || "No pudimos verificar tus documentos."}</p>
         <p className="mt-3 leading-snug">Corrige lo que falta y vuelve a enviarlo. Lo revisamos de nuevo.</p>
         <div className="mt-6">
@@ -64,17 +64,17 @@ export function Panel({ lavandero: l }: { lavandero: Lavandero }) {
   const nota = promedio(d, l.id);
 
   return (
-    <Pagina titulo={`Hola, ${nombre}`} menu={<MenuCuenta />}>
-      <div className="grid grid-cols-3 border-y-[3px] border-negro">
+    <Pagina tono="noche" titulo={`Hola, ${nombre}`} bajada="Modo lavandero" menu={<MenuCuenta />}>
+      <div className="grid grid-cols-3 gap-2.5">
         <Cifra valor={String(nuevos.length)} etiqueta="Nuevos" />
         <Cifra valor={String(enCurso.length)} etiqueta="En curso" borde />
         <Cifra valor={pesos(ganado)} etiqueta="Ganado" borde chico />
       </div>
 
-      <label className="opcion mt-5 flex cursor-pointer items-center justify-between gap-4 rounded-[6px] border-[3px] border-negro px-4 py-3">
+      <label className="opcion tarjeta mt-4 flex cursor-pointer items-center justify-between gap-4 px-4 py-3.5">
         <span>
-          <span className="block font-semibold">{l.disponible ? "Recibiendo pedidos" : "Pausado"}</span>
-          <span className="block text-[0.9375rem] leading-snug text-negro/75">
+          <span className="block font-bold">{l.disponible ? "Recibiendo pedidos" : "Pausado"}</span>
+          <span className="block text-[0.9375rem] leading-snug text-tinta-2">
             {l.disponible ? "Apareces en la lista de lavanderos." : "No apareces en la lista hasta que lo actives."}
           </span>
         </span>
@@ -87,9 +87,9 @@ export function Panel({ lavandero: l }: { lavandero: Lavandero }) {
         />
         <span
           aria-hidden="true"
-          className={`interruptor relative h-8 w-14 shrink-0 rounded-full border-[3px] border-negro ${l.disponible ? "bg-aguamarina" : "bg-negro/15"}`}
+          className={`interruptor relative h-8 w-14 shrink-0 rounded-full transition-colors ${l.disponible ? "bg-menta" : "bg-tinta/15"}`}
         >
-          <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-negro ${l.disponible ? "left-[1.6rem]" : "left-0.5"}`} />
+          <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-[left] ${l.disponible ? "left-7" : "left-1"}`} />
         </span>
       </label>
 
@@ -98,10 +98,10 @@ export function Panel({ lavandero: l }: { lavandero: Lavandero }) {
       {hechos.length > 0 && <Lista titulo="Entregados" pedidos={hechos.slice(0, 10)} />}
 
       <section aria-labelledby="mi-servicio" className="mt-10">
-        <h2 id="mi-servicio" className="font-display text-[2rem] uppercase leading-none">
+        <h2 id="mi-servicio" className="font-display text-[1.25rem] leading-tight">
           Mi servicio
         </h2>
-        <dl className="mt-3 border-t-[3px] border-negro">
+        <dl className="tarjeta mt-3 px-4 py-1">
           <Dato etiqueta="Tarifa" valor={`${pesos(l.tarifaKg)} por kilo`} />
           <Dato etiqueta="Hasta" valor={`${kilos(l.kgPorDia)} al día`} />
           <Dato etiqueta="Retiro y despacho" valor={l.haceRetiro ? "Sí" : "No"} />
@@ -118,17 +118,17 @@ export function Panel({ lavandero: l }: { lavandero: Lavandero }) {
 
 function Cifra({ valor, etiqueta, borde, chico }: { valor: string; etiqueta: string; borde?: boolean; chico?: boolean }) {
   return (
-    <div className={`px-3 py-3 ${borde ? "border-l-2 border-negro/20" : ""}`}>
-      <span className={`block font-display leading-none tabular-nums ${chico ? "text-[1.5rem]" : "text-[2.5rem]"}`}>{valor}</span>
-      <span className="mt-1 block text-[0.9375rem] font-semibold">{etiqueta}</span>
+    <div className={`tarjeta px-3 py-3 ${borde ? "" : "bg-sol-50! shadow-none!"}`}>
+      <span className={`block font-display leading-none tabular-nums ${chico ? "pt-1 text-[1.125rem]" : "text-[1.75rem]"}`}>{valor}</span>
+      <span className="mt-1.5 block text-[0.8125rem] font-semibold text-tinta-2">{etiqueta}</span>
     </div>
   );
 }
 
 function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b-2 border-negro/15 py-2">
-      <dt>{etiqueta}</dt>
+    <div className="flex items-baseline justify-between gap-4 border-b border-tinta/6 py-2.5 last:border-b-0">
+      <dt className="text-tinta-2">{etiqueta}</dt>
       <dd className="font-semibold">{valor}</dd>
     </div>
   );
@@ -138,28 +138,28 @@ function Lista({ titulo, vacio, pedidos }: { titulo: string; vacio?: string; ped
   const d = useDatos();
   return (
     <section className="mt-8">
-      <h2 className="font-display text-[2rem] uppercase leading-none">{titulo}</h2>
+      <h2 className="font-display text-[1.25rem] leading-tight">{titulo}</h2>
       {pedidos.length === 0 ? (
-        <p className="mt-3 border-y-2 border-negro/15 py-4 leading-snug">{vacio}</p>
+        <p className="mt-3 rounded-2xl bg-superficie px-4 py-4 leading-snug text-tinta-2">{vacio}</p>
       ) : (
-        <ul className="mt-3 border-t-[3px] border-negro">
+        <ul className="mt-3 flex flex-col gap-2.5">
           {pedidos.map((p) => {
             const c = d.clientes.find((x) => x.id === p.clienteId);
             const precio = p.final ?? p.estimado;
             return (
-              <li key={p.id} className="border-b-2 border-negro">
-                <Link href={`/lavandero/pedido?id=${p.id}`} className="fila-lavandero flex items-center justify-between gap-3 py-3">
+              <li key={p.id}>
+                <Link href={`/lavandero/pedido?id=${p.id}`} className={`presionable fila-lavandero tarjeta flex items-center justify-between gap-3 px-4 py-3.5 ${p.estado === "solicitado" ? "ring-2 ring-sol" : ""}`}>
                   <span className="min-w-0">
-                    <span className="block font-semibold">
+                    <span className="block font-bold">
                       N.º {p.numero} · {c?.nombre.split(" ")[0] ?? "Cliente de ejemplo"}
                     </span>
-                    <span className="block text-[0.9375rem] leading-snug text-negro/75">
+                    <span className="block text-[0.9375rem] leading-snug text-tinta-2">
                       {nombreEstado(p.estado, p.entrega)} · {fechaLarga(p.fecha)}, {p.franja}
                     </span>
                   </span>
                   <span className="shrink-0 text-right">
-                    <span className="block font-display text-[1.5rem] leading-none tabular-nums">{pesos(gananciaLavandero(precio))}</span>
-                    <span className="block text-[0.8125rem] text-negro/75">{kilos(p.kgReales ?? p.kgEstimados)}</span>
+                    <span className="block font-display text-[1.125rem] leading-none text-menta tabular-nums">{pesos(gananciaLavandero(precio))}</span>
+                    <span className="mt-1 block text-[0.8125rem] text-tinta-3">{kilos(p.kgReales ?? p.kgEstimados)}</span>
                   </span>
                 </Link>
               </li>

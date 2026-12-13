@@ -35,26 +35,26 @@ export function PantallaAdmin() {
 
   return (
     <Pagina titulo="Administración" menu={<MenuCuenta />}>
-      <div className="grid grid-cols-3 border-y-[3px] border-negro">
+      <div className="grid grid-cols-3 gap-2.5">
         <Cifra valor={String(pagados.length)} etiqueta="Pedidos" />
         <Cifra valor={pesos(total)} etiqueta="Pagado por clientes" borde chico />
         <Cifra valor={pesos(servicio)} etiqueta="Servicio Lavander" borde chico />
       </div>
 
       <section aria-labelledby="por-aprobar" className="mt-8">
-        <h2 id="por-aprobar" className="font-display text-[2rem] uppercase leading-none">
+        <h2 id="por-aprobar" className="font-display text-[1.25rem] leading-tight">
           Por aprobar {porAprobar.length > 0 && <span className="tabular-nums">({porAprobar.length})</span>}
         </h2>
         {porAprobar.length === 0 ? (
-          <p className="mt-3 border-y-2 border-negro/15 py-4 leading-snug">No hay registros esperando revisión.</p>
+          <p className="mt-3 rounded-2xl bg-superficie px-4 py-4 text-tinta-2 leading-snug">No hay registros esperando revisión.</p>
         ) : (
-          <ul className="mt-3 border-t-[3px] border-negro">
+          <ul className="tarjeta mt-3 px-4 py-1">
             {porAprobar.map((l) => (
-              <li key={l.id} className="border-b-2 border-negro">
+              <li key={l.id} className="border-b border-tinta/6 last:border-b-0">
                 <Link href={`/admin/lavandero?id=${l.id}`} className="fila-lavandero flex items-center justify-between gap-3 py-3">
                   <span>
                     <span className="block font-semibold">{l.nombre}</span>
-                    <span className="block text-[0.9375rem] text-negro/75">
+                    <span className="block text-[0.9375rem] text-tinta-2">
                       {l.rut} · {sector(l.sectorId).nombre}
                     </span>
                   </span>
@@ -67,13 +67,13 @@ export function PantallaAdmin() {
       </section>
 
       <section aria-labelledby="reclamos" className="mt-8">
-        <h2 id="reclamos" className="font-display text-[2rem] uppercase leading-none">
+        <h2 id="reclamos" className="font-display text-[1.25rem] leading-tight">
           Reclamos {abiertos.length > 0 && <span className="tabular-nums">({abiertos.length})</span>}
         </h2>
         {abiertos.length === 0 ? (
-          <p className="mt-3 border-y-2 border-negro/15 py-4 leading-snug">No hay reclamos abiertos.</p>
+          <p className="mt-3 rounded-2xl bg-superficie px-4 py-4 text-tinta-2 leading-snug">No hay reclamos abiertos.</p>
         ) : (
-          <ul className="mt-3 border-t-[3px] border-negro">
+          <ul className="tarjeta mt-3 px-4 py-1">
             {abiertos.map((r) => (
               <ReclamoAbierto key={r.id} reclamo={r} />
             ))}
@@ -82,23 +82,23 @@ export function PantallaAdmin() {
       </section>
 
       <section aria-labelledby="pedidos" className="mt-8">
-        <h2 id="pedidos" className="font-display text-[2rem] uppercase leading-none">
+        <h2 id="pedidos" className="font-display text-[1.25rem] leading-tight">
           Últimos pedidos
         </h2>
         {recientes.length === 0 ? (
-          <p className="mt-3 border-y-2 border-negro/15 py-4 leading-snug">Aún no hay pedidos pagados.</p>
+          <p className="mt-3 rounded-2xl bg-superficie px-4 py-4 text-tinta-2 leading-snug">Aún no hay pedidos pagados.</p>
         ) : (
-          <ul className="mt-3 border-t-[3px] border-negro">
+          <ul className="tarjeta mt-3 px-4 py-1">
             {recientes.map((p) => {
               const l = d.lavanderos.find((x) => x.id === p.lavanderoId);
               const c = d.clientes.find((x) => x.id === p.clienteId);
               return (
-                <li key={p.id} className="flex items-center justify-between gap-3 border-b-2 border-negro/15 py-3">
+                <li key={p.id} className="flex items-center justify-between gap-3 border-b border-tinta/6 last:border-b-0 py-3">
                   <span className="min-w-0">
                     <span className="block font-semibold">
                       N.º {p.numero} · {c?.nombre ?? "Ejemplo"} con {l?.nombre}
                     </span>
-                    <span className="block text-[0.9375rem] text-negro/75">{nombreEstado(p.estado, p.entrega)}</span>
+                    <span className="block text-[0.9375rem] text-tinta-2">{nombreEstado(p.estado, p.entrega)}</span>
                   </span>
                   <span className="shrink-0 font-semibold tabular-nums">{pesos((p.final ?? p.estimado).total)}</span>
                 </li>
@@ -115,7 +115,7 @@ export function PantallaAdmin() {
 
 function Cifra({ valor, etiqueta, borde, chico }: { valor: string; etiqueta: string; borde?: boolean; chico?: boolean }) {
   return (
-    <div className={`px-3 py-3 ${borde ? "border-l-2 border-negro/20" : ""}`}>
+    <div className={`tarjeta px-3 py-3 ${borde ? "" : "bg-sol-50! shadow-none!"}`}>
       <span className={`block font-display leading-none tabular-nums ${chico ? "text-[1.375rem]" : "text-[2.5rem]"}`}>{valor}</span>
       <span className="mt-1 block text-[0.8125rem] font-semibold leading-tight">{etiqueta}</span>
     </div>
@@ -130,11 +130,11 @@ function ReclamoAbierto({ reclamo: r }: { reclamo: Reclamo }) {
   const c = d.clientes.find((x) => x.id === p?.clienteId);
   const l = d.lavanderos.find((x) => x.id === p?.lavanderoId);
   return (
-    <li className="border-b-2 border-negro py-4">
+    <li className="border-b border-tinta/6 last:border-b-0 py-4">
       <p className="font-semibold">
         {r.motivo} · Pedido N.º {p?.numero}
       </p>
-      <p className="text-[0.9375rem] text-negro/75">
+      <p className="text-[0.9375rem] text-tinta-2">
         {c?.nombre} ({c?.telefono}) con {l?.nombre}
       </p>
       {r.detalle && <p className="mt-2 leading-snug">“{r.detalle}”</p>}
@@ -196,11 +196,11 @@ function FormAjustes({ ajustes }: { ajustes: Ajustes }) {
   );
 
   return (
-    <section aria-labelledby="ajustes" className="mt-10 border-t-[3px] border-negro pt-4">
-      <h2 id="ajustes" className="font-display text-[2rem] uppercase leading-none">
+    <section aria-labelledby="ajustes" className="tarjeta mt-8 px-4 py-4">
+      <h2 id="ajustes" className="font-display text-[1.25rem] leading-tight">
         Precios de la plataforma
       </h2>
-      <p className="mt-2 leading-snug text-negro/75">Valen para los pedidos nuevos.</p>
+      <p className="mt-2 leading-snug text-tinta-2">Valen para los pedidos nuevos.</p>
       <form
         className="mt-4 flex flex-col gap-5"
         onSubmit={(e) => {
@@ -219,7 +219,7 @@ function FormAjustes({ ajustes }: { ajustes: Ajustes }) {
           {campo("kmMaximo", "Tramo máximo", "km")}
           {campo("trasladoMedio", "Cuesta", "$")}
         </div>
-        {error && <p className="font-semibold text-rojo">{error}</p>}
+        {error && <p className="font-semibold text-error">{error}</p>}
         <BotonPrincipal type="submit" disabled={Boolean(error)} bajada={guardado ? "Guardado" : undefined}>
           Guardar precios
         </BotonPrincipal>

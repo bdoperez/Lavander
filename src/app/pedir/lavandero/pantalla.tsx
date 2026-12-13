@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Check } from "@/components/Check";
 import { MenuCuenta } from "@/components/MenuCuenta";
-import { Retrato } from "@/components/Retrato";
+import { Avatar } from "@/components/Marca";
 import { Aviso, BotonPrincipal, Campo, EnlaceContorno, Estrellas, Fila, Opciones, Pagina } from "@/components/ui";
 import { crearPedido, promedio, resenasDe, useDatos } from "@/lib/datos";
 import { DIAS, PRENDAS, franjas, proximosDias } from "@/lib/estados";
@@ -62,11 +62,11 @@ export function PantallaLavandero() {
       menu={<MenuCuenta />}
       accion={
         <div>
-          <p className="mb-2 flex items-baseline justify-between text-[0.9375rem]">
+          <p className="mb-2.5 flex items-baseline justify-between text-[0.9375rem] text-tinta-2">
             <span>
               Total estimado por <strong className="font-semibold">{kilos(kg)}</strong>
             </span>
-            <strong className="font-display text-[1.75rem] leading-none tabular-nums">{pesos(precio.total)}</strong>
+            <strong className="font-display text-[1.5rem] leading-none tabular-nums">{pesos(precio.total)}</strong>
           </p>
           <BotonPrincipal
             type="submit"
@@ -79,59 +79,73 @@ export function PantallaLavandero() {
       }
     >
       {/* Perfil */}
-      <section aria-label="Perfil del lavandero" className="flex gap-4">
-        <span className="grid h-28 w-24 shrink-0 place-items-end overflow-hidden rounded-[4px] border-2 border-negro bg-aguamarina">
-          {l.selfie ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={l.selfie} alt={`Foto de ${l.nombre}`} className="h-full w-full object-cover" />
-          ) : (
-            <Retrato className="h-24 w-24 text-aguamarina-oscura" />
-          )}
-        </span>
-        <div className="min-w-0">
-          <p className="font-display text-[2rem] leading-none tabular-nums">
-            {pesos(l.tarifaKg)}
-            <span className="font-sans text-[0.9375rem] font-semibold"> por kilo</span>
-          </p>
-          <p className="mt-1.5 flex items-center gap-2 text-[0.9375rem]">
-            {prom ? (
-              <>
-                <Estrellas valor={prom} tamano="h-4 w-4" />
-                <span className="font-semibold">{prom.toLocaleString("es-CL", { maximumFractionDigits: 1 })}</span>
-                <span className="text-negro/75">({resenas.length} reseñas)</span>
-              </>
-            ) : (
-              <span className="font-semibold">Nuevo en Lavander, sin reseñas aún</span>
-            )}
-          </p>
-          <p className="mt-1 text-[0.9375rem] leading-snug text-negro/75">
-            {sector(l.sectorId).nombre} · hasta {l.kgPorDia} kg al día ·{" "}
-            {l.dias.map((x) => DIAS.find((y) => y.valor === x)?.corto).join(", ")} de {l.horaDesde} a {l.horaHasta}
-          </p>
-          {l.ejemplo && (
-            <span className="mt-1.5 inline-block rounded-[4px] bg-amarillo px-1.5 py-0.5 text-[0.8125rem] font-semibold uppercase">
-              Ejemplo
-            </span>
-          )}
+      <section aria-label="Perfil del lavandero" className="tarjeta relative -mt-1 overflow-hidden px-4 pt-4 pb-4">
+        <div className="flex items-center gap-4">
+          <Avatar nombre={l.nombre} foto={l.selfie} className="h-[4.5rem] w-[4.5rem] text-[1.75rem] ring-4 ring-sol-50" />
+          <div className="min-w-0">
+            <p className="font-display text-[1.75rem] leading-none text-lavanda tabular-nums">
+              {pesos(l.tarifaKg)}
+              <span className="text-[0.9375rem] font-semibold text-tinta-2"> por kilo</span>
+            </p>
+            <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[0.875rem]">
+              {prom ? (
+                <>
+                  <Estrellas valor={prom} tamano="h-4 w-4" />
+                  <span className="font-bold">{prom.toLocaleString("es-CL", { maximumFractionDigits: 1 })}</span>
+                  <span className="text-tinta-3">({resenas.length} reseñas)</span>
+                </>
+              ) : (
+                <span className="pildora bg-lavanda-50 text-lavanda-oscura">Nuevo en Lavander, sin reseñas aún</span>
+              )}
+              {l.ejemplo && <span className="pildora bg-sol-50 text-noche">Ejemplo</span>}
+            </p>
+          </div>
         </div>
+        <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+          {[
+            ["Sector", sector(l.sectorId).nombre],
+            ["Al día", `hasta ${l.kgPorDia} kg`],
+            ["Horario", `${l.horaDesde} a ${l.horaHasta}`],
+          ].map(([t, v]) => (
+            <div key={t} className="rounded-2xl bg-superficie px-2 py-2.5">
+              <span className="block text-[0.75rem] font-semibold text-tinta-3">{t}</span>
+              <span className="mt-0.5 block text-[0.875rem] font-bold leading-tight">{v}</span>
+            </div>
+          ))}
+        </div>
+        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Días que lava">
+          {DIAS.map((x) => {
+            const lava = l.dias.includes(x.valor);
+            return (
+              <li key={x.valor} className={`grid h-8 min-w-8 place-items-center rounded-full px-2 text-[0.8125rem] font-bold ${lava ? "bg-lavanda text-white" : "bg-superficie text-tinta-3"}`}>
+                <span className="sr-only">
+                  {x.largo}: {lava ? "lava" : "no lava"}
+                </span>
+                <span aria-hidden="true">{x.corto}</span>
+              </li>
+            );
+          })}
+        </ul>
+        {l.presentacion && <p className="mt-4 leading-snug text-tinta-2">“{l.presentacion}”</p>}
       </section>
-      {l.presentacion && <p className="mt-4 text-[1.0625rem] leading-snug">“{l.presentacion}”</p>}
 
-      <ul className="mt-4 flex flex-col text-[0.9375rem]">
+      <ul className="mt-3 flex flex-col gap-2 text-[0.9375rem]">
         {["Cédula y selfie revisadas", "Antecedentes al día", "Responde por tu ropa si algo se daña o se pierde"].map((t) => (
-          <li key={t} className="flex items-center gap-2 border-t-2 border-negro/15 py-2">
-            <Check className="h-5 w-5 shrink-0 text-aguamarina-oscura" />
+          <li key={t} className="flex items-center gap-2.5 rounded-2xl bg-menta-50 px-3.5 py-2.5 font-semibold">
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-menta text-white">
+              <Check className="h-3.5 w-3.5" />
+            </span>
             {t}
           </li>
         ))}
       </ul>
 
       {resenas.length > 0 && (
-        <details className="mt-2 border-y-2 border-negro">
-          <summary className="cursor-pointer py-3 font-semibold">Ver reseñas ({resenas.length})</summary>
+        <details className="tarjeta mt-3 px-4">
+          <summary className="cursor-pointer py-3.5 font-bold">Ver reseñas ({resenas.length})</summary>
           <ul className="pb-2">
             {resenas.map((r) => (
-              <li key={r.id} className="border-t-2 border-negro/15 py-2">
+              <li key={r.id} className="border-t border-tinta/6 py-2.5">
                 <Estrellas valor={r.calificacion ?? 0} tamano="h-4 w-4" />
                 {r.resena && <p className="mt-1 leading-snug">{r.resena}</p>}
               </li>
@@ -165,31 +179,31 @@ export function PantallaLavandero() {
           router.push(`/pedir/pago?id=${p.id}`);
         }}
       >
-        <h2 className="font-display text-[2rem] uppercase leading-none">Tu pedido</h2>
+        <h2 className="font-display text-[1.375rem] leading-tight">Tu pedido</h2>
 
         <div>
-          <p className="font-semibold" id="kg-etiqueta">
+          <p className="font-bold" id="kg-etiqueta">
             ¿Cuánta ropa, más o menos?
           </p>
-          <p className="mt-0.5 text-[0.9375rem] leading-snug text-negro/75">
+          <p className="mt-0.5 text-[0.9375rem] leading-snug text-tinta-2">
             Una carga de lavadora llena pesa cerca de 5 kg. Se cobra el peso real, con foto de la balanza.
           </p>
-          <div className="mt-3 flex items-center gap-3" role="group" aria-labelledby="kg-etiqueta">
+          <div className="tarjeta mt-3 flex items-center justify-between gap-3 px-3 py-3" role="group" aria-labelledby="kg-etiqueta">
             <button
               type="button"
-              className="presionable boton-contorno h-14 w-14 p-0 text-[1.75rem]"
+              className="presionable boton-contorno h-12 w-12 rounded-full p-0 text-[1.5rem]"
               aria-label="Un kilo menos"
               disabled={kg <= 2}
               onClick={() => setKg((k) => Math.max(2, k - 1))}
             >
               −
             </button>
-            <output aria-live="polite" className="min-w-24 text-center font-display text-[2.75rem] leading-none tabular-nums">
+            <output aria-live="polite" className="min-w-24 text-center font-display text-[2.25rem] leading-none tabular-nums">
               {kg} kg
             </output>
             <button
               type="button"
-              className="presionable boton-contorno h-14 w-14 p-0 text-[1.75rem]"
+              className="presionable boton-contorno h-12 w-12 rounded-full p-0 text-[1.5rem]"
               aria-label="Un kilo más"
               disabled={kg >= Math.min(20, l.kgPorDia)}
               onClick={() => setKg((k) => Math.min(Math.min(20, l.kgPorDia), k + 1))}
@@ -207,7 +221,7 @@ export function PantallaLavandero() {
             opciones={PRENDAS}
             onChange={(v) => setPrendas((ps) => (ps.includes(v) ? ps.filter((x) => x !== v) : [...ps, v]))}
           />
-          {intento && errores.prendas && <p className="mt-1.5 font-semibold text-rojo">{errores.prendas}</p>}
+          {intento && errores.prendas && <p className="mt-1.5 font-semibold text-error">{errores.prendas}</p>}
         </div>
 
         <Opciones<Entrega>
@@ -240,12 +254,12 @@ export function PantallaLavandero() {
             onChange={setFecha}
             opciones={dias.map((x) => ({ valor: x.valor, titulo: x.titulo }))}
           />
-          {intento && errores.fecha && <p className="mt-1.5 font-semibold text-rojo">{errores.fecha}</p>}
+          {intento && errores.fecha && <p className="mt-1.5 font-semibold text-error">{errores.fecha}</p>}
         </div>
 
         <div data-error={intento && Boolean(errores.franja)}>
           <Opciones leyenda="¿A qué hora?" valor={franja} onChange={setFranja} opciones={horarios.map((h) => ({ valor: h, titulo: h }))} />
-          {intento && errores.franja && <p className="mt-1.5 font-semibold text-rojo">{errores.franja}</p>}
+          {intento && errores.franja && <p className="mt-1.5 font-semibold text-error">{errores.franja}</p>}
         </div>
 
         <Campo etiqueta="Indicaciones (opcional)" ayuda="Manchas, prendas que no van a secadora, conserjería…">
@@ -253,10 +267,10 @@ export function PantallaLavandero() {
         </Campo>
 
         <section aria-labelledby="desglose">
-          <h2 id="desglose" className="font-display text-[2rem] uppercase leading-none">
+          <h2 id="desglose" className="font-display text-[1.375rem] leading-tight">
             Precio
           </h2>
-          <dl className="mt-3">
+          <dl className="tarjeta mt-3 px-4 py-3">
             <Fila etiqueta={`Lavado, secado y doblado (${kilos(kg)} × ${pesos(l.tarifaKg)})`} valor={pesos(precio.lavado)} />
             <Fila etiqueta="Retiro y despacho" valor={precio.traslado ? pesos(precio.traslado) : "Sin costo"} />
             <Fila etiqueta={`Servicio Lavander (${d.ajustes.comisionPct}%)`} valor={pesos(precio.servicio)} />

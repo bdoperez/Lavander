@@ -27,7 +27,7 @@ export function PantallaPedidos() {
     <Pagina titulo="Mis pedidos" volver={{ href: "/pedir", texto: "Lavanderos" }} menu={<MenuCuenta />}>
       {pedidos.length === 0 ? (
         <div>
-          <p className="border-y-2 border-negro py-6 text-[1.0625rem] leading-snug">
+          <p className="tarjeta px-4 py-5 leading-snug text-tinta-2">
             Aún no tienes pedidos. Elige un lavandero, ves el precio total y pagas en dos pasos.
           </p>
           <div className="mt-6">
@@ -35,20 +35,20 @@ export function PantallaPedidos() {
           </div>
         </div>
       ) : (
-        <ul className="border-t-[3px] border-negro">
+        <ul className="flex flex-col gap-2.5">
           {pedidos.map((p) => {
             const l = d.lavanderos.find((x) => x.id === p.lavanderoId);
             return (
-              <li key={p.id} className="border-b-2 border-negro">
-                <Link href={`/pedidos/detalle?id=${p.id}`} className="fila-lavandero flex items-center justify-between gap-3 py-4">
+              <li key={p.id}>
+                <Link href={`/pedidos/detalle?id=${p.id}`} className="presionable fila-lavandero tarjeta flex items-center justify-between gap-3 px-4 py-4">
                   <span>
-                    <span className="block font-display text-[1.5rem] uppercase leading-none">
+                    <span className="block font-display text-[1.125rem] leading-tight">
                       N.º {p.numero} · {l?.nombre}
                     </span>
-                    <span className="mt-1 block font-semibold">{nombreEstado(p.estado, p.entrega)}</span>
-                    <span className="block text-[0.9375rem] text-negro/75">{fechaLarga(p.fecha)}</span>
+                    <span className="pildora mt-1.5 bg-lavanda-50 text-lavanda-oscura">{nombreEstado(p.estado, p.entrega)}</span>
+                    <span className="mt-1 block text-[0.875rem] text-tinta-2">{fechaLarga(p.fecha)}</span>
                   </span>
-                  <span className="font-display text-[1.5rem] leading-none tabular-nums">{pesos((p.final ?? p.estimado).total)}</span>
+                  <span className="font-display text-[1.125rem] leading-none tabular-nums">{pesos((p.final ?? p.estimado).total)}</span>
                 </Link>
               </li>
             );

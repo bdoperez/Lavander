@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { Toallas } from "@/components/Ilustraciones";
 import { Aviso, BotonPrincipal, EnlaceContorno, Fila, Pagina } from "@/components/ui";
 import { pagarPedido, useDatos } from "@/lib/datos";
 import { fechaLarga, nombrePrenda } from "@/lib/estados";
@@ -38,6 +39,7 @@ export function PantallaPago() {
       titulo="Revisa y paga"
       bajada="Así queda tu pedido. Puedes volver atrás para cambiar algo."
       volver={{ href: `/pedir/lavandero?id=${l.id}`, texto: "Cambiar el pedido" }}
+      ilustracion={<Toallas className="h-24 w-24" />}
       accion={
         <BotonPrincipal
           disabled={pagando}
@@ -55,7 +57,7 @@ export function PantallaPago() {
         </BotonPrincipal>
       }
     >
-      <dl>
+      <dl className="tarjeta px-4 py-3">
         <Fila etiqueta="Lavandero" valor={l.nombre} />
         <Fila etiqueta="Ropa" valor={p.prendas.map(nombrePrenda).join(", ")} />
         <Fila etiqueta={p.entrega === "domicilio" ? "Retiro" : "La llevas"} valor={`${fechaLarga(p.fecha)}, ${p.franja}`} />
@@ -65,8 +67,8 @@ export function PantallaPago() {
         />
       </dl>
 
-      <h2 className="mt-8 font-display text-[2rem] uppercase leading-none">Precio</h2>
-      <dl className="mt-3">
+      <h2 className="mt-7 font-display text-[1.25rem] leading-tight">Precio</h2>
+      <dl className="tarjeta mt-3 px-4 py-3">
         <Fila etiqueta={`Lavado, secado y doblado (${kilos(e.kg)} × ${pesos(e.tarifaKg)})`} valor={pesos(e.lavado)} />
         <Fila etiqueta="Retiro y despacho" valor={e.traslado ? pesos(e.traslado) : "Sin costo"} />
         <Fila etiqueta={`Servicio Lavander (${d.ajustes.comisionPct}%)`} valor={pesos(e.servicio)} />

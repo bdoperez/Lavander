@@ -100,7 +100,7 @@ export function Registro() {
   }
 
   return (
-    <Pagina
+    <Pagina tono="noche"
       titulo="Ganar lavando"
       bajada={paso === 0 ? "Lavas desde tu casa, fijas tu tarifa por kilo y eliges tus días. Te registras en 4 pasos." : undefined}
       volver={{ href: "/", texto: "Portada" }}
@@ -121,8 +121,8 @@ export function Registro() {
       <ol className="mb-6 grid grid-cols-4 gap-1.5" aria-label="Pasos del registro">
         {PASOS.map((p, i) => (
           <li key={p} aria-current={i === paso ? "step" : undefined} className="flex flex-col gap-1">
-            <span className={`h-1.5 rounded-[2px] ${i <= paso ? "bg-negro" : "bg-negro/15"}`} />
-            <span className={`text-[0.8125rem] leading-tight ${i === paso ? "font-semibold" : "text-negro/70"}`}>
+            <span className={`h-1.5 rounded-full ${i <= paso ? "bg-lavanda" : "bg-lavanda-100"}`} />
+            <span className={`text-[0.8125rem] leading-tight ${i === paso ? "font-semibold" : "text-tinta-2"}`}>
               {i < paso && <Check className="mr-0.5 inline h-3 w-3" />}
               {p}
             </span>
@@ -131,7 +131,7 @@ export function Registro() {
       </ol>
 
       <form id="form-registro" noValidate onSubmit={avanzar} className="flex flex-col gap-5" key={paso}>
-        <h2 className="aparece font-display text-[2rem] uppercase leading-none">
+        <h2 className="aparece font-display text-[1.25rem] leading-tight">
           {paso + 1}. {PASOS[paso]}
         </h2>
 
@@ -203,7 +203,7 @@ export function Registro() {
               )}
             </Campo>
             {tarifaN >= 300 && (
-              <p className="-mt-2 text-[0.9375rem] text-negro/75">
+              <p className="-mt-2 text-[0.9375rem] text-tinta-2">
                 6 kg te dan {pesos(tarifaN * 6)}, más el traslado si haces retiro.
               </p>
             )}
@@ -234,28 +234,28 @@ export function Registro() {
 
         {paso === 3 && (
           <>
-            <ul className="border-t-2 border-negro">
+            <ul className="tarjeta px-4 py-1">
               {[
                 ["Peso la ropa al recibirla", "y subo la foto de la balanza antes de lavar."],
                 ["Respondo por la ropa que recibo", "si algo se daña o se pierde."],
                 ["Entrego lavado, seco y doblado", "el día y la hora acordados."],
               ].map(([a, b]) => (
-                <li key={a} className="flex gap-3 border-b-2 border-negro/15 py-3 leading-snug">
-                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-aguamarina-oscura" />
+                <li key={a} className="flex gap-3 border-b border-tinta/6 last:border-b-0 py-3 leading-snug">
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-menta" />
                   <span>
                     <strong className="font-semibold">{a}</strong> {b}
                   </span>
                 </li>
               ))}
             </ul>
-            <label className="opcion flex cursor-pointer items-start gap-3 rounded-[6px] border-[3px] border-negro p-3">
+            <label className="opcion flex cursor-pointer items-start gap-3 rounded-2xl border border-tinta/10 p-3">
               <input type="checkbox" className="peer sr-only" aria-invalid={Boolean(ver("compromiso"))} checked={compromiso} onChange={(e) => setCompromiso(e.target.checked)} />
-              <span aria-hidden="true" className={`marca-opcion mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-[4px] border-[3px] border-negro ${compromiso ? "bg-negro text-aguamarina" : "bg-blanco"}`}>
+              <span aria-hidden="true" className={`marca-opcion mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-[7px] border-2 ${compromiso ? "border-lavanda bg-lavanda text-white" : "border-tinta/20 bg-white"}`}>
                 {compromiso && <Check className="h-4 w-4" />}
               </span>
               <span className="font-semibold leading-snug">Me comprometo a cumplir esto con cada pedido.</span>
             </label>
-            {ver("compromiso") && <p className="-mt-3 font-semibold text-rojo">{ver("compromiso")}</p>}
+            {ver("compromiso") && <p className="-mt-3 font-semibold text-error">{ver("compromiso")}</p>}
           </>
         )}
       </form>

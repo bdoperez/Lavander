@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { IndicePedido } from "@/components/IndicePedido";
+import { Lavadora } from "@/components/Ilustraciones";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { Aviso, BotonContorno, BotonPrincipal, Campo, EnlaceContorno, Fila, Opciones, Pagina } from "@/components/ui";
 import { calificar, cambiarEstado, crearReclamo, useDatos } from "@/lib/datos";
@@ -46,6 +47,7 @@ export function PantallaDetalle() {
       bajada={nuevo && p.estado === "solicitado" ? `¡Listo! Le avisamos a ${nombreL}. Te escribimos por WhatsApp cuando lo acepte.` : undefined}
       volver={{ href: "/pedidos", texto: "Mis pedidos" }}
       menu={<MenuCuenta />}
+      ilustracion={<Lavadora className="h-28 w-28" />}
     >
       <IndicePedido pedido={p} />
 
@@ -60,16 +62,16 @@ export function PantallaDetalle() {
 
       {p.kgReales !== undefined && (
         <section aria-labelledby="peso" className="mt-8">
-          <h2 id="peso" className="font-display text-[2rem] uppercase leading-none">
+          <h2 id="peso" className="font-display text-[1.25rem] leading-tight">
             Peso real
           </h2>
-          <div className="mt-3 flex gap-4">
+          <div className="tarjeta mt-3 flex gap-4 p-3">
             {p.fotoBalanza && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.fotoBalanza} alt={`Foto de la balanza marcando ${kilos(p.kgReales)}`} className="h-32 w-28 shrink-0 rounded-[4px] border-2 border-negro object-cover" />
+              <img src={p.fotoBalanza} alt={`Foto de la balanza marcando ${kilos(p.kgReales)}`} className="h-32 w-28 shrink-0 rounded-2xl object-cover" />
             )}
             <p className="leading-snug">
-              <span className="block font-display text-[2.5rem] leading-none tabular-nums">{kilos(p.kgReales)}</span>
+              <span className="block font-display text-[2rem] leading-none text-lavanda tabular-nums">{kilos(p.kgReales)}</span>
               <span className="mt-1 block">Pediste {kilos(p.kgEstimados)}.</span>
               {diferencia > 0 && (
                 <span className="mt-1 block font-semibold">
@@ -89,7 +91,7 @@ export function PantallaDetalle() {
 
       {p.estado === "entregado" && (
         <section aria-labelledby="calificar" className="mt-8">
-          <h2 id="calificar" className="font-display text-[2rem] uppercase leading-none">
+          <h2 id="calificar" className="font-display text-[1.25rem] leading-tight">
             ¿Cómo te fue con {nombreL}?
           </h2>
           <form
@@ -100,14 +102,14 @@ export function PantallaDetalle() {
             }}
           >
             <fieldset>
-              <legend className="font-semibold">Tu nota</legend>
+              <legend className="font-bold">Tu nota</legend>
               <div className="mt-2 flex gap-2">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <label key={n} className="estrella cursor-pointer">
                     <input type="radio" name="estrellas" className="peer sr-only" checked={estrellas === n} onChange={() => setEstrellas(n)} />
                     <span className="sr-only">{n} de 5</span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true" className={`h-11 w-11 ${n <= estrellas ? "text-negro" : "text-negro/20"} peer-focus-visible:outline-[3px] peer-focus-visible:outline-negro`}>
-                      <path fill="currentColor" stroke="var(--negro)" strokeWidth="1.5" d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z" />
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className={`h-11 w-11 ${n <= estrellas ? "text-sol" : "text-tinta/15"} rounded-lg peer-focus-visible:outline-[3px] peer-focus-visible:outline-lavanda`}>
+                      <path fill="currentColor" d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z" />
                     </svg>
                   </label>
                 ))}
@@ -130,10 +132,10 @@ export function PantallaDetalle() {
       )}
 
       <section aria-labelledby="resumen" className="mt-8">
-        <h2 id="resumen" className="font-display text-[2rem] uppercase leading-none">
+        <h2 id="resumen" className="font-display text-[1.25rem] leading-tight">
           Resumen
         </h2>
-        <dl className="mt-3">
+        <dl className="tarjeta mt-3 px-4 py-3">
           <Fila etiqueta="Lavandero" valor={l.nombre} />
           <Fila etiqueta="Ropa" valor={p.prendas.map(nombrePrenda).join(", ")} />
           <Fila etiqueta={p.entrega === "domicilio" ? "Retiro" : "La llevas"} valor={`${fechaLarga(p.fecha)}, ${p.franja}`} />
@@ -142,12 +144,12 @@ export function PantallaDetalle() {
           <Fila etiqueta="Servicio Lavander" valor={pesos(precio.servicio)} />
           <Fila etiqueta={p.final ? "Total final" : "Total estimado"} valor={pesos(precio.total)} fuerte />
         </dl>
-        {p.notas && <p className="mt-3 text-[0.9375rem] leading-snug text-negro/75">Tus indicaciones: {p.notas}</p>}
+        {p.notas && <p className="mt-3 text-[0.9375rem] leading-snug text-tinta-2">Tus indicaciones: {p.notas}</p>}
       </section>
 
       {p.estado === "solicitado" && (
-        <section aria-labelledby="cancelar" className="mt-10 border-t-[3px] border-negro pt-4">
-          <h2 id="cancelar" className="font-semibold">
+        <section aria-labelledby="cancelar" className="tarjeta mt-8 px-4 py-4">
+          <h2 id="cancelar" className="font-bold">
             ¿Te arrepentiste?
           </h2>
           <p className="mt-1 leading-snug">Puedes cancelar mientras {nombreL} no lo acepte. Te devolvemos todo el pago.</p>
@@ -158,8 +160,8 @@ export function PantallaDetalle() {
       )}
 
       {!["solicitado", "rechazado", "cancelado"].includes(p.estado) && (
-        <section aria-labelledby="problema" className="mt-10 border-t-[3px] border-negro pt-4">
-          <h2 id="problema" className="font-semibold">
+        <section aria-labelledby="problema" className="tarjeta mt-8 px-4 py-4">
+          <h2 id="problema" className="font-bold">
             ¿Algo salió mal?
           </h2>
           {reclamo ? (

@@ -1,7 +1,7 @@
 // Service worker de Lavander: permite instalar la app y abrirla sin conexión.
 // Páginas: primero la red y, si no hay conexión, la última copia guardada.
 // Archivos estáticos con nombre único (/_next/static, íconos): primero la copia guardada.
-const VERSION = "lavander-v1";
+const VERSION = "lavander-v2";
 const PAGINAS = ["/", "/pedir", "/pedidos", "/lavandero", "/ingresar", "/admin"];
 
 // Guarda cada página principal y los archivos que necesita para abrirse sin conexión.

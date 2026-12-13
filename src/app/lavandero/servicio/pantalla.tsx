@@ -13,7 +13,7 @@ export function PantallaServicio() {
   const l = d.lavanderos.find((x) => x.id === d.sesion.lavanderoId);
   if (!l) {
     return (
-      <Pagina titulo="Mi servicio" bajada="Ingresa como lavandero para cambiar tu servicio.">
+      <Pagina tono="noche" titulo="Mi servicio" bajada="Ingresa como lavandero para cambiar tu servicio.">
         <EnlaceContorno href="/ingresar">Ir a Cuenta</EnlaceContorno>
       </Pagina>
     );
@@ -43,7 +43,7 @@ function Formulario({ l }: { l: Lavandero }) {
   const ver = (x: keyof typeof errores) => (intento ? errores[x] : null);
 
   return (
-    <Pagina
+    <Pagina tono="noche"
       titulo="Mi servicio"
       bajada="Los cambios valen para los pedidos nuevos. Los que ya aceptaste mantienen su precio."
       volver={{ href: "/lavandero", texto: "Mi panel" }}
