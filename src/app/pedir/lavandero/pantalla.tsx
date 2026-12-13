@@ -4,14 +4,86 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { flushSync } from "react-dom";
 import { Check } from "@/components/Check";
+import { Bolsa, Canasto } from "@/components/Ilustraciones";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { Avatar } from "@/components/Marca";
 import { Aviso, BotonPrincipal, Campo, EnlaceContorno, Estrellas, Fila, Opciones, Pagina } from "@/components/ui";
-import { crearPedido, promedio, resenasDe, useDatos } from "@/lib/datos";
-import { DIAS, PRENDAS, franjas, proximosDias } from "@/lib/estados";
-import { calcularPrecio, distanciaKm, kilos, pesos, tramoTraslado } from "@/lib/precios";
+import { borradorDe, guardarBorrador, promedio, resenasDe, useDatos } from "@/lib/datos";
+import { DIAS, PRENDAS, fechaLarga, franjas, proximosDias } from "@/lib/estados";
+import { calcularPrecio, distanciaKm, kilos, pesos, precioPorKilo, tramoTraslado } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
-import type { Entrega, Prenda } from "@/lib/tipos";
+import type { Entrega, Lavandero, Prenda } from "@/lib/tipos";
+
+// Cantidades que la gente reconoce sin saber cuánto pesa su ropa.
+const CANTIDADES = [
+  { kg: 3, titulo: "Una bolsa chica", dibujo: <Bolsa className="h-14 w-14" /> },
+  { kg: 6, titulo: "Un canasto", dibujo: <Canasto className="h-14 w-14" /> },
+  {
+    kg: 10,
+    titulo: "Dos canastos",
+    dibujo: (
+      <span className="relative block h-14 w-16">
+        <Canasto className="absolute top-0 left-0 h-12 w-12" />
+        <Canasto className="absolute right-0 bottom-0 h-12 w-12" />
+      </span>
+    ),
+  },
+];
+
+// Solo se muestra lo que administración revisó de verdad. Cada línea se toca para ver qué se revisó.
+function Verificaciones({ l }: { l: Lavandero }) {
+  const nombre = l.nombre.split(" ")[0];
+  const cuando = l.revisadoEn ? ` el ${fechaLarga(l.revisadoEn).toLowerCase()}` : "";
+  const items: { titulo: string; detalle: string; tono: "ok" | "ejemplo" }[] = [];
+  if (l.ejemplo) {
+    items.push({
+      titulo: "Perfil de ejemplo, sin documentos",
+      detalle: "Es un lavandero de muestra para probar la app. En los lavanderos reales aquí ves qué documentos revisamos y cuándo.",
+      tono: "ejemplo",
+    });
+  } else {
+    if (l.fotoCedula && l.selfie)
+      items.push({
+        titulo: "Cédula y selfie revisadas",
+        detalle: `Comparamos su selfie con la foto de su cédula${cuando}.`,
+        tono: "ok",
+      });
+    if (l.antecedentes)
+      items.push({
+        titulo: "Antecedentes al día",
+        detalle: `Revisamos su certificado de antecedentes${cuando}.`,
+        tono: "ok",
+      });
+  }
+  items.push({
+    titulo: "Responde por tu ropa si algo se daña o se pierde",
+    detalle: `Si pasa algo, lo reportas en el pedido y ${nombre} se hace cargo.`,
+    tono: "ok",
+  });
+  return (
+    <ul className="mt-3 flex flex-col gap-2 text-[0.9375rem]" aria-label="Lo que revisamos">
+      {items.map((t) => (
+        <li key={t.titulo}>
+          <details className={`verificacion rounded-2xl ${t.tono === "ok" ? "bg-menta-50" : "bg-sol-50"}`}>
+            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2.5 px-3.5 py-2.5 font-semibold">
+              <span
+                aria-hidden="true"
+                className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${t.tono === "ok" ? "bg-menta text-white" : "bg-sol text-noche"}`}
+              >
+                {t.tono === "ok" ? <Check className="h-3.5 w-3.5" /> : <span className="text-[0.8125rem] font-bold">i</span>}
+              </span>
+              <span className="flex-1">{t.titulo}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="flecha h-4 w-4 shrink-0 text-tinta-2" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+            <p className="px-3.5 pb-3 pl-12 leading-snug text-tinta-2">{t.detalle}</p>
+          </details>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function PantallaLavandero() {
   const d = useDatos();
@@ -19,13 +91,15 @@ export function PantallaLavandero() {
   const id = useSearchParams().get("id");
   const l = d.lavanderos.find((x) => x.id === id && x.estado === "aprobado");
   const cliente = d.clientes.find((c) => c.id === d.sesion.clienteId);
+  // Si ya armó un pedido con este lavandero y volvió sin pagar, sigue donde lo dejó.
+  const borrador = l && cliente ? borradorDe(d, cliente.id, l.id) : undefined;
 
-  const [kgElegido, setKg] = useState(6);
-  const [prendas, setPrendas] = useState<Prenda[]>(["diaria"]);
-  const [entrega, setEntrega] = useState<Entrega | null>(null);
-  const [fecha, setFecha] = useState("");
-  const [franja, setFranja] = useState("");
-  const [notas, setNotas] = useState("");
+  const [kgElegido, setKg] = useState(() => borrador?.kgEstimados ?? 6);
+  const [prendas, setPrendas] = useState<Prenda[]>(() => borrador?.prendas ?? ["diaria"]);
+  const [entrega, setEntrega] = useState<Entrega | null>(() => borrador?.entrega ?? null);
+  const [fecha, setFecha] = useState(() => borrador?.fecha ?? "");
+  const [franja, setFranja] = useState(() => borrador?.franja ?? "");
+  const [notas, setNotas] = useState(() => borrador?.notas ?? "");
   const [intento, setIntento] = useState(false);
 
   if (!l || !cliente) {
@@ -45,17 +119,21 @@ export function PantallaLavandero() {
   const km = distanciaKm(sector(cliente.sectorId), sector(l.sectorId));
   const tramo = tramoTraslado(km, d.ajustes);
   const puedeDomicilio = l.haceRetiro && tramo !== null;
-  const entregaFinal: Entrega = entrega ?? (puedeDomicilio ? "domicilio" : "en_casa_del_lavandero");
+  const entregaFinal: Entrega = entrega === "domicilio" && !puedeDomicilio ? "en_casa_del_lavandero" : (entrega ?? (puedeDomicilio ? "domicilio" : "en_casa_del_lavandero"));
   const precio = calcularPrecio({ kg, tarifaKg: l.tarifaKg, entrega: entregaFinal, km, ajustes: d.ajustes });
   const dias = proximosDias(l);
   const horarios = franjas(l);
+  // Un día u hora guardados en el borrador pueden haber dejado de estar disponibles.
+  const fechaOk = dias.some((x) => x.valor === fecha) ? fecha : "";
+  const franjaOk = horarios.includes(franja) ? franja : "";
+  const porKilo = precioPorKilo(l.tarifaKg, precio.comisionPct ?? d.ajustes.comisionPct);
   const resenas = resenasDe(d, l.id);
   const prom = promedio(d, l.id);
 
   const errores = {
     prendas: prendas.length === 0 ? "Elige al menos un tipo de ropa." : null,
-    fecha: !fecha ? "Elige el día." : null,
-    franja: !franja ? "Elige la franja horaria." : null,
+    fecha: !fechaOk ? "Elige el día." : null,
+    franja: !franjaOk ? "Elige la franja horaria." : null,
   };
   const listo = !Object.values(errores).some(Boolean);
   const sinHorarios = dias.length === 0 || horarios.length === 0;
@@ -137,16 +215,7 @@ export function PantallaLavandero() {
         {l.presentacion && <p className="mt-4 leading-snug text-tinta-2">“{l.presentacion}”</p>}
       </section>
 
-      <ul className="mt-3 flex flex-col gap-2 text-[0.9375rem]">
-        {["Cédula y selfie revisadas", "Antecedentes al día", "Responde por tu ropa si algo se daña o se pierde"].map((t) => (
-          <li key={t} className="flex items-center gap-2.5 rounded-2xl bg-menta-50 px-3.5 py-2.5 font-semibold">
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-menta text-white">
-              <Check className="h-3.5 w-3.5" />
-            </span>
-            {t}
-          </li>
-        ))}
-      </ul>
+      <Verificaciones l={l} />
 
       {resenas.length > 0 && (
         <details className="tarjeta mt-3 px-4">
@@ -175,52 +244,96 @@ export function PantallaLavandero() {
             e.currentTarget.querySelector<HTMLElement>("[data-error='true'] input, [aria-invalid='true']")?.focus();
             return;
           }
-          const p = crearPedido({
-            clienteId: cliente.id,
-            lavanderoId: l.id,
-            prendas,
-            kgEstimados: kg,
-            entrega: entregaFinal,
-            fecha,
-            franja,
-            notas: notas.trim(),
-          });
+          const p = guardarBorrador(
+            {
+              clienteId: cliente.id,
+              lavanderoId: l.id,
+              prendas,
+              kgEstimados: kg,
+              entrega: entregaFinal,
+              fecha: fechaOk,
+              franja: franjaOk,
+              notas: notas.trim(),
+            },
+            borrador?.id,
+          );
           router.push(`/pedir/pago?id=${p.id}`);
         }}
       >
-        <h2 className="font-display text-[1.375rem] leading-tight">Tu pedido</h2>
-
         <div>
-          <p className="font-bold" id="kg-etiqueta">
-            ¿Cuánta ropa, más o menos?
-          </p>
-          <p className="mt-0.5 text-[0.9375rem] leading-snug text-tinta-2">
-            Una carga de lavadora llena pesa cerca de 5 kg. Se cobra el peso real, con foto de la balanza.
-          </p>
-          <div className="tarjeta mt-3 flex items-center justify-between gap-3 px-3 py-3" role="group" aria-labelledby="kg-etiqueta">
-            <button
-              type="button"
-              className="presionable boton-contorno h-12 w-12 rounded-full p-0 text-[1.5rem]"
-              aria-label="Un kilo menos"
-              disabled={kg <= 2}
-              onClick={() => setKg(Math.max(2, kg - 1))}
-            >
-              −
-            </button>
-            <output aria-live="polite" className="min-w-24 text-center font-display text-[2.25rem] leading-none tabular-nums">
-              {kg} kg
-            </output>
-            <button
-              type="button"
-              className="presionable boton-contorno h-12 w-12 rounded-full p-0 text-[1.5rem]"
-              aria-label="Un kilo más"
-              disabled={kg >= maxKg}
-              onClick={() => setKg(Math.min(maxKg, kg + 1))}
-            >
-              +
-            </button>
-          </div>
+          <h2 className="font-display text-[1.375rem] leading-tight">Tu pedido</h2>
+          {borrador && (
+            <p className="mt-2 rounded-2xl bg-lavanda-50 px-4 py-3 text-[0.9375rem] leading-snug">
+              Seguimos con el pedido que dejaste sin pagar. Cambia lo que quieras y lo actualizamos.
+            </p>
+          )}
         </div>
+
+        <fieldset>
+          <legend className="font-bold">¿Cuánta ropa, más o menos?</legend>
+          <p className="mt-0.5 text-[0.9375rem] leading-snug text-tinta-2">Elige lo que se parece más. No tiene que ser exacto: se cobra el peso real, con foto de la balanza.</p>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {CANTIDADES.map((c) => {
+              const elegida = kg === c.kg;
+              const cabe = c.kg <= maxKg;
+              return (
+                <label
+                  key={c.kg}
+                  className={`opcion-cantidad tarjeta relative flex cursor-pointer flex-col items-center px-1.5 pt-3 pb-2.5 text-center ${elegida ? "ring-2 ring-lavanda bg-lavanda-50" : ""} ${cabe ? "" : "cursor-not-allowed opacity-50"}`}
+                >
+                  <input
+                    type="radio"
+                    name="cantidad"
+                    className="peer sr-only"
+                    checked={elegida}
+                    disabled={!cabe}
+                    onChange={() => setKg(c.kg)}
+                  />
+                  <span aria-hidden="true" className="grid h-14 place-items-center">
+                    {c.dibujo}
+                  </span>
+                  <span className="mt-1.5 block text-[0.9375rem] font-bold leading-tight">{c.titulo}</span>
+                  <span className="mt-0.5 block text-[0.8125rem] leading-tight text-tinta-2">
+                    {cabe ? `unos ${c.kg} kg` : `más de lo que recibe al día`}
+                  </span>
+                  {elegida && (
+                    <span aria-hidden="true" className="absolute top-2 right-2 grid h-5 w-5 place-items-center rounded-full bg-lavanda text-white">
+                      <Check className="h-3 w-3" />
+                    </span>
+                  )}
+                </label>
+              );
+            })}
+          </div>
+          <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-superficie px-3 py-2" role="group" aria-labelledby="kg-etiqueta">
+            <span id="kg-etiqueta" className="text-[0.9375rem] font-semibold text-tinta-2">
+              Ajustar kilos
+            </span>
+            <span className="flex items-center gap-2">
+              <button
+                type="button"
+                className="presionable boton-contorno h-12 w-12 rounded-full p-0 text-[1.5rem]"
+                aria-label="Un kilo menos"
+                disabled={kg <= 2}
+                onClick={() => setKg(Math.max(2, kg - 1))}
+              >
+                −
+              </button>
+              <output aria-live="polite" className="min-w-16 text-center font-display text-[1.5rem] leading-none tabular-nums">
+                {kg} kg
+              </output>
+              <button
+                type="button"
+                className="presionable boton-contorno h-12 w-12 rounded-full p-0 text-[1.5rem]"
+                aria-label="Un kilo más"
+                disabled={kg >= maxKg}
+                onClick={() => setKg(Math.min(maxKg, kg + 1))}
+              >
+                +
+              </button>
+            </span>
+          </div>
+        </fieldset>
 
         <div data-error={intento && Boolean(errores.prendas)}>
           <Opciones
@@ -267,7 +380,7 @@ export function PantallaLavandero() {
             <div data-error={intento && Boolean(errores.fecha)}>
               <Opciones
                 leyenda={entregaFinal === "domicilio" ? "¿Qué día la retira?" : "¿Qué día la llevas?"}
-                valor={fecha}
+                valor={fechaOk}
                 onChange={setFecha}
                 opciones={dias.map((x) => ({ valor: x.valor, titulo: x.titulo }))}
               />
@@ -275,7 +388,7 @@ export function PantallaLavandero() {
             </div>
 
             <div data-error={intento && Boolean(errores.franja)}>
-              <Opciones leyenda="¿A qué hora?" valor={franja} onChange={setFranja} opciones={horarios.map((h) => ({ valor: h, titulo: h }))} />
+              <Opciones leyenda="¿A qué hora?" valor={franjaOk} onChange={setFranja} opciones={horarios.map((h) => ({ valor: h, titulo: h }))} />
               {intento && errores.franja && <p className="mt-1.5 font-semibold text-error">{errores.franja}</p>}
             </div>
           </>
@@ -297,7 +410,8 @@ export function PantallaLavandero() {
           </dl>
           <div className="mt-4">
             <Aviso>
-              Si tu ropa pesa distinto, el total se ajusta al peso real y te mostramos la foto de la balanza antes de lavar.
+              <strong className="font-semibold">Si pesa distinto, ves el cambio antes de pagarlo.</strong> Por cada kilo de más pagas{" "}
+              {pesos(porKilo)} más, y por cada kilo de menos te devolvemos {pesos(porKilo)}. {l.nombre.split(" ")[0]} te deja la foto de la balanza.
             </Aviso>
           </div>
         </section>

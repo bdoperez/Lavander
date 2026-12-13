@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { EnlaceContorno, EnlacePrincipal, Pagina } from "@/components/ui";
-import { useDatos } from "@/lib/datos";
+import { faltaPagarDiferencia, tieneNovedad, useDatos } from "@/lib/datos";
 import { fechaLarga, nombreEstado } from "@/lib/estados";
 import { pesos } from "@/lib/precios";
 
@@ -38,6 +38,8 @@ export function PantallaPedidos() {
         <ul className="flex flex-col gap-2.5">
           {pedidos.map((p) => {
             const l = d.lavanderos.find((x) => x.id === p.lavanderoId);
+            const novedad = tieneNovedad(p);
+            const porPagar = faltaPagarDiferencia(p);
             return (
               <li key={p.id}>
                 <Link href={`/pedidos/detalle?id=${p.id}`} className="presionable fila-lavandero tarjeta flex items-center justify-between gap-3 px-4 py-4">
@@ -45,7 +47,19 @@ export function PantallaPedidos() {
                     <span className="block font-display text-[1.125rem] leading-tight">
                       N.º {p.numero} · {l?.nombre}
                     </span>
-                    <span className="pildora mt-1.5 bg-lavanda-50 text-lavanda-oscura">{nombreEstado(p.estado, p.entrega)}</span>
+                    <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                      <span className="pildora bg-lavanda-50 text-lavanda-oscura">{nombreEstado(p.estado, p.entrega)}</span>
+                      {porPagar ? (
+                        <span className="pildora bg-sol-50 text-noche">Revisa la diferencia por peso</span>
+                      ) : (
+                        novedad && (
+                          <span className="pildora bg-sol-50 text-noche">
+                            <span aria-hidden="true" className="punto-novedad" />
+                            Novedad
+                          </span>
+                        )
+                      )}
+                    </span>
                     <span className="mt-1 block text-[0.875rem] text-tinta-2">{fechaLarga(p.fecha)}</span>
                   </span>
                   <span className="font-display text-[1.125rem] leading-none tabular-nums">{pesos((p.final ?? p.estimado).total)}</span>

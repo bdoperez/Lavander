@@ -265,25 +265,51 @@ export function editarLavandero(id: string, cambios: Partial<Lavandero>) {
 }
 
 export function revisarLavandero(id: string, aprobado: boolean, motivo?: string) {
-  editarLavandero(id, aprobado ? { estado: "aprobado", motivoRechazo: undefined } : { estado: "rechazado", motivoRechazo: motivo });
+  editarLavandero(
+    id,
+    aprobado
+      ? { estado: "aprobado", motivoRechazo: undefined, revisadoEn: ahora() }
+      : { estado: "rechazado", motivoRechazo: motivo, revisadoEn: undefined },
+  );
 }
 
 // ---------- Pedidos ----------
 
-export function crearPedido(
-  datos: Pick<Pedido, "clienteId" | "lavanderoId" | "prendas" | "kgEstimados" | "entrega" | "fecha" | "franja" | "notas">,
-) {
-  const d = leer();
+type DatosPedido = Pick<Pedido, "clienteId" | "lavanderoId" | "prendas" | "kgEstimados" | "entrega" | "fecha" | "franja" | "notas">;
+
+function estimar(d: Datos, datos: DatosPedido) {
   const cliente = d.clientes.find((c) => c.id === datos.clienteId)!;
   const lav = d.lavanderos.find((l) => l.id === datos.lavanderoId)!;
   const km = distanciaKm(sector(cliente.sectorId), sector(lav.sectorId));
-  const estimado = calcularPrecio({
+  return calcularPrecio({
     kg: datos.kgEstimados,
     tarifaKg: lav.tarifaKg,
     entrega: datos.entrega,
     km,
     ajustes: d.ajustes,
   });
+}
+
+/** Pedido que el cliente armó con este lavandero y todavía no paga (borrador). */
+export function borradorDe(d: Datos, clienteId: string, lavanderoId: string) {
+  return d.pedidos
+    .filter((p) => p.clienteId === clienteId && p.lavanderoId === lavanderoId && !p.pagado && p.estado === "solicitado")
+    .sort((a, b) => b.creadoEn.localeCompare(a.creadoEn))[0];
+}
+
+/**
+ * Guarda el pedido sin pagar. Si ya hay un borrador, lo actualiza en vez de crear otro:
+ * así, al volver desde el pago para cambiar algo, no quedan pedidos duplicados.
+ */
+export function guardarBorrador(datos: DatosPedido, borradorId?: string) {
+  const d = leer();
+  const estimado = estimar(d, datos);
+  const existente = borradorId ? d.pedidos.find((p) => p.id === borradorId && !p.pagado && p.estado === "solicitado") : undefined;
+  if (existente) {
+    const pedido: Pedido = { ...existente, ...datos, estimado };
+    actualizar((x) => ({ ...x, pedidos: x.pedidos.map((p) => (p.id === pedido.id ? pedido : p)) }));
+    return pedido;
+  }
   const numero = d.ultimoNumero + 1;
   const pedido: Pedido = {
     ...datos,
@@ -340,6 +366,16 @@ export function registrarPeso(id: string, kgReales: number, fotoBalanza: string)
   });
 }
 
+/** El cliente abrió el pedido: lo que había cambiado deja de ser novedad. */
+export function marcarVisto(id: string) {
+  editarPedido(id, (p) => ({ ...p, vistoCliente: ahora() }));
+}
+
+// Mercado Pago aún no está conectado: el pago de la diferencia es simulado, como el pago inicial.
+export function pagarDiferencia(id: string) {
+  editarPedido(id, (p) => ({ ...p, diferenciaPagada: ahora() }));
+}
+
 export function calificar(id: string, calificacion: number, resena: string) {
   editarPedido(id, (p) => ({
     ...p,
@@ -371,6 +407,22 @@ export function guardarAjustes(ajustes: Ajustes) {
 }
 
 // ---------- Consultas ----------
+
+/** Algo del pedido cambió desde la última vez que el cliente lo abrió. */
+export function tieneNovedad(p: Pedido) {
+  const ultimo = p.historial[p.historial.length - 1]?.en;
+  return p.pagado && Boolean(ultimo) && (!p.vistoCliente || ultimo > p.vistoCliente);
+}
+
+/** Diferencia por peso real: positiva si el cliente paga más, negativa si se le devuelve. */
+export function diferenciaDe(p: Pedido) {
+  return p.final ? p.final.total - p.estimado.total : 0;
+}
+
+/** Hay una diferencia por pagar que el cliente todavía no paga. */
+export function faltaPagarDiferencia(p: Pedido) {
+  return diferenciaDe(p) > 0 && !p.diferenciaPagada && !["rechazado", "cancelado"].includes(p.estado);
+}
 
 export function resenasDe(d: Datos, lavanderoId: string) {
   return d.pedidos.filter((p) => p.lavanderoId === lavanderoId && p.calificacion);

@@ -20,8 +20,8 @@ export function Panel({ lavandero: l }: { lavandero: Lavandero }) {
     return (
       <Pagina tono="noche" titulo="Estamos revisando tu registro" menu={<MenuCuenta />}>
         <p className="text-[1.0625rem] leading-snug">
-          Gracias, {nombre}. Revisamos tu cédula, tu selfie y tus antecedentes antes de que recibas pedidos. Te avisamos por WhatsApp
-          y correo apenas terminemos la revisión.
+          Gracias, {nombre}. Revisamos tu cédula, tu selfie y tus antecedentes antes de que recibas pedidos. Vuelve a esta página para
+          ver el resultado: aquí aparece apenas terminemos.
         </p>
         <dl className="tarjeta mt-6 px-4 py-1">
           <Dato etiqueta="Tarifa" valor={`${pesos(l.tarifaKg)} por kilo`} />
@@ -93,7 +93,7 @@ export function Panel({ lavandero: l }: { lavandero: Lavandero }) {
         </span>
       </label>
 
-      <Lista titulo="Pedidos nuevos" vacio="No tienes pedidos nuevos. Te avisamos por WhatsApp cuando llegue uno." pedidos={nuevos} />
+      <Lista titulo="Pedidos nuevos" vacio="No tienes pedidos nuevos. Cuando llegue uno, aparece aquí." pedidos={nuevos} />
       <Lista titulo="En curso" vacio="Nada en curso." pedidos={enCurso} />
       {hechos.length > 0 && <Lista titulo="Entregados" pedidos={hechos.slice(0, 10)} />}
 

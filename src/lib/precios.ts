@@ -57,6 +57,11 @@ export function calcularPrecio(opciones: {
   return { kg, tarifaKg, lavado, traslado, servicio, total: lavado + traslado + servicio, comisionPct };
 }
 
+/** Cuánto cambia el total por cada kilo de más o de menos (lavado más servicio; el traslado no cambia). */
+export function precioPorKilo(tarifaKg: number, comisionPct: number) {
+  return tarifaKg + Math.round((tarifaKg * comisionPct) / 100);
+}
+
 // Lo que recibe el lavandero: el lavado y el traslado (lo hace él).
 export function gananciaLavandero(p: Precio) {
   return p.lavado + p.traslado;

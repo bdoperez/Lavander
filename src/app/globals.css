@@ -258,6 +258,38 @@ body {
   outline-offset: 2px;
 }
 
+/* Tarjetas de cantidad de ropa: el foco del teclado se ve en toda la tarjeta */
+.opcion-cantidad:has(input:focus-visible) {
+  outline: 3px solid var(--lavanda);
+  outline-offset: 2px;
+}
+
+/* Verificaciones que se abren al tocarlas */
+.verificacion summary::-webkit-details-marker {
+  display: none;
+}
+.verificacion summary:focus-visible {
+  outline: 3px solid var(--lavanda);
+  outline-offset: 2px;
+  border-radius: 1rem;
+}
+.verificacion .flecha {
+  transition: transform 200ms var(--ease-out);
+}
+.verificacion[open] .flecha {
+  transform: rotate(180deg);
+}
+
+/* Punto de novedad en un pedido */
+.punto-novedad {
+  display: inline-block;
+  height: 0.625rem;
+  width: 0.625rem;
+  border-radius: 9999px;
+  background: var(--sol);
+  box-shadow: 0 0 0 3px rgb(255 200 61 / 0.3);
+}
+
 .barra-accion {
   background: rgb(255 255 255 / 0.94);
   backdrop-filter: blur(12px);
@@ -291,6 +323,9 @@ body {
   .boton-principal:active,
   .boton-contorno:active {
     transform: none;
+  }
+  .verificacion .flecha {
+    transition: none;
   }
   .aparece,
   .sube {

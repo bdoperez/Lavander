@@ -153,7 +153,7 @@ export function Registro() {
                 <input {...p} inputMode="text" autoComplete="off" placeholder="12.345.678-9" value={rut} onChange={(e) => setRut(e.target.value)} onBlur={() => rutValido(rut) && setRut(formatearRut(rut))} />
               )}
             </Campo>
-            <Campo etiqueta="Celular" ayuda="Aquí te llegan los pedidos por WhatsApp." error={ver("telefono")}>
+            <Campo etiqueta="Celular" ayuda="El cliente lo ve cuando aceptas su pedido, para coordinar. Los pedidos nuevos los ves en tu panel." error={ver("telefono")}>
               {(p) => <input {...p} type="tel" inputMode="tel" autoComplete="tel" placeholder="+56 9 1234 5678" value={telefono} onChange={(e) => setTelefono(e.target.value)} />}
             </Campo>
             <Campo etiqueta="Correo" error={ver("correo")}>

@@ -50,7 +50,7 @@ export function FormCliente({ alListo }: { alListo?: () => void }) {
       <Campo etiqueta="Tu nombre" error={ver("nombre")}>
         {(p) => <input {...p} autoComplete="given-name" value={nombre} onChange={(e) => setNombre(e.target.value)} />}
       </Campo>
-      <Campo etiqueta="Celular" ayuda="Te avisamos por WhatsApp cada cambio de tu pedido." error={ver("telefono")}>
+      <Campo etiqueta="Celular" ayuda="Tu lavandero lo ve al aceptar tu pedido, para coordinar. Cómo va tu pedido lo ves en Mis pedidos." error={ver("telefono")}>
         {(p) => (
           <input {...p} type="tel" inputMode="tel" autoComplete="tel" placeholder="+56 9 1234 5678" value={telefono} onChange={(e) => setTelefono(e.target.value)} />
         )}

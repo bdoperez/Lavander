@@ -5,7 +5,7 @@ import { useState } from "react";
 import { IndicePedido } from "@/components/IndicePedido";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { Aviso, BotonContorno, BotonPrincipal, Campo, CampoFoto, EnlaceContorno, Fila, Pagina } from "@/components/ui";
-import { cambiarEstado, registrarPeso, useDatos } from "@/lib/datos";
+import { cambiarEstado, diferenciaDe, faltaPagarDiferencia, registrarPeso, useDatos } from "@/lib/datos";
 import { fechaLarga, nombrePrenda, siguientePaso } from "@/lib/estados";
 import { gananciaLavandero, kilos, pesos } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
@@ -89,8 +89,8 @@ export function PantallaPedidoLavandero() {
             Pesa la ropa
           </h2>
           <p className="mt-2 leading-snug">
-            El cliente pidió {kilos(p.kgEstimados)}. Con el peso real ajustamos el precio: si hay más ropa, paga la diferencia al recibirla; si hay
-            menos, se la devolvemos.
+            El cliente pidió {kilos(p.kgEstimados)}. Con el peso real ajustamos el precio: si hay más ropa, el cliente ve la foto y paga la
+            diferencia en la app; si hay menos, se la devolvemos.
           </p>
           <form
             id="form-peso"
@@ -118,6 +118,18 @@ export function PantallaPedidoLavandero() {
             <CampoFoto etiqueta="Foto de la balanza" ayuda="Que se lea el número." valor={foto} onChange={setFoto} error={errorFoto} />
           </form>
         </section>
+      )}
+
+      {p.final && diferenciaDe(p) > 0 && (
+        <div className="mt-6">
+          {faltaPagarDiferencia(p) ? (
+            <Aviso tono="alerta">
+              Le mostramos al cliente la foto de la balanza y la diferencia de {pesos(diferenciaDe(p))}. Aún no la paga.
+            </Aviso>
+          ) : (
+            <Aviso tono="exito">El cliente pagó la diferencia de {pesos(diferenciaDe(p))}.</Aviso>
+          )}
+        </div>
       )}
 
       {p.estado === "rechazado" && (

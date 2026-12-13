@@ -13,7 +13,7 @@ const ROPA: { titulo: string; fondo: string; dibujo: ReactNode }[] = [
 
 const PASOS = [
   { titulo: "Pides y ves el precio", texto: "Eliges un lavandero cerca de ti y sabes cuánto pagas antes de confirmar." },
-  { titulo: "Un lavandero lava tu ropa", texto: "La pesa al recibirla, con foto de la balanza, y te avisa en cada paso." },
+  { titulo: "Un lavandero lava tu ropa", texto: "La pesa al recibirla, con foto de la balanza, y ves cada paso en la app." },
   { titulo: "Vuelve lista para guardar", texto: "Lavada, seca y doblada, en el día y hora que acordaron." },
 ];
 

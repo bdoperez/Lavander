@@ -46,6 +46,8 @@ export type Lavandero = {
   antecedentes?: string;
   estado: EstadoRegistro;
   motivoRechazo?: string;
+  /** Cuándo administración aprobó sus documentos. */
+  revisadoEn?: string;
   disponible: boolean;
   creadoEn: string;
   ejemplo?: boolean;
@@ -94,6 +96,10 @@ export type Pedido = {
   historial: CambioEstado[];
   calificacion?: number;
   resena?: string;
+  /** Última vez que el cliente abrió el pedido: lo que cambió después es una novedad. */
+  vistoCliente?: string;
+  /** Cuándo el cliente pagó la diferencia por peso (solo si pesó más). */
+  diferenciaPagada?: string;
   creadoEn: string;
 };
 

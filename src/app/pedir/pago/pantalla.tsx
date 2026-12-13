@@ -6,7 +6,7 @@ import { Toallas } from "@/components/Ilustraciones";
 import { Aviso, BotonPrincipal, EnlaceContorno, Fila, Pagina } from "@/components/ui";
 import { pagarPedido, useDatos } from "@/lib/datos";
 import { fechaLarga, nombrePrenda } from "@/lib/estados";
-import { kilos, pesos } from "@/lib/precios";
+import { kilos, pesos, precioPorKilo } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
 
 export function PantallaPago() {
@@ -33,6 +33,7 @@ export function PantallaPago() {
 
   const l = d.lavanderos.find((x) => x.id === p.lavanderoId)!;
   const e = p.estimado;
+  const porKilo = precioPorKilo(e.tarifaKg, e.comisionPct ?? d.ajustes.comisionPct);
 
   return (
     <Pagina
@@ -78,7 +79,8 @@ export function PantallaPago() {
       <div className="mt-6 flex flex-col gap-3">
         <Aviso>
           <strong className="font-semibold">Se cobra el peso real.</strong> Al recibir tu ropa, {l.nombre.split(" ")[0]} la pesa
-          y te deja la foto de la balanza. Si pesa más, pagas la diferencia; si pesa menos, te devolvemos la diferencia.
+          y te deja la foto de la balanza. Si pesa 1 kg más, pagas {pesos(porKilo)} más; si pesa 1 kg menos, te devolvemos{" "}
+          {pesos(porKilo)}. Nunca te cobramos la diferencia sin que la veas y la apruebes en la app.
         </Aviso>
         <Aviso tono="alerta">
           <strong className="font-semibold">Pago de prueba.</strong> Mercado Pago todavía no está conectado, así que este botón

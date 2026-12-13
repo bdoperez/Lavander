@@ -1,12 +1,22 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { IndicePedido } from "@/components/IndicePedido";
 import { Lavadora } from "@/components/Ilustraciones";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { Aviso, BotonContorno, BotonPrincipal, Campo, EnlaceContorno, Fila, Opciones, Pagina } from "@/components/ui";
-import { calificar, cambiarEstado, crearReclamo, useDatos } from "@/lib/datos";
+import {
+  calificar,
+  cambiarEstado,
+  crearReclamo,
+  diferenciaDe,
+  faltaPagarDiferencia,
+  marcarVisto,
+  pagarDiferencia,
+  tieneNovedad,
+  useDatos,
+} from "@/lib/datos";
 import { fechaLarga, nombrePrenda } from "@/lib/estados";
 import { kilos, pesos } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
@@ -25,6 +35,13 @@ export function PantallaDetalle() {
   const [confirmando, setConfirmando] = useState(false);
   const [motivo, setMotivo] = useState("");
   const [detalle, setDetalle] = useState("");
+  const [pagando, setPagando] = useState(false);
+
+  // Al abrir el pedido, lo que cambió deja de marcarse como novedad en Mis pedidos.
+  const novedad = p ? tieneNovedad(p) : false;
+  useEffect(() => {
+    if (p && novedad) marcarVisto(p.id);
+  }, [p, novedad]);
 
   if (!p) {
     return (
@@ -37,18 +54,39 @@ export function PantallaDetalle() {
   const l = d.lavanderos.find((x) => x.id === p.lavanderoId)!;
   const nombreL = l.nombre.split(" ")[0];
   const precio = p.final ?? p.estimado;
-  const diferencia = p.final ? p.final.total - p.estimado.total : 0;
+  const diferencia = diferenciaDe(p);
+  const porPagar = faltaPagarDiferencia(p);
+  const difKg = p.kgReales !== undefined ? Math.round((p.kgReales - p.kgEstimados) * 10) / 10 : 0;
   const reclamo = d.reclamos.find((r) => r.pedidoId === p.id);
-  const entregado = p.estado === "entregado" || p.estado === "calificado";
   const verDireccion = p.entrega === "en_casa_del_lavandero" && ["aceptado", "retirado", "lavando", "listo"].includes(p.estado);
 
   return (
     <Pagina
       titulo={`Pedido N.º ${p.numero}`}
-      bajada={nuevo && p.estado === "solicitado" ? `¡Listo! Le avisamos a ${nombreL}. Te escribimos por WhatsApp cuando lo acepte.` : undefined}
+      // Los avisos por WhatsApp aún no están conectados: el estado se revisa aquí.
+      // Cuando se conecten, este texto puede volver a prometer el aviso.
+      bajada={nuevo && p.estado === "solicitado" ? `¡Listo! Le enviamos tu pedido a ${nombreL}. Revisa aquí cuando lo acepte.` : undefined}
       volver={{ href: "/pedidos", texto: "Mis pedidos" }}
       menu={<MenuCuenta />}
       ilustracion={<Lavadora className="h-28 w-28" />}
+      accion={
+        porPagar ? (
+          <BotonPrincipal
+            disabled={pagando}
+            bajada={pagando ? "Procesando el pago de prueba…" : "Pago de prueba: no se cobra nada real"}
+            onClick={() => {
+              setPagando(true);
+              // Mercado Pago aún no está conectado: el pago es simulado.
+              setTimeout(() => {
+                pagarDiferencia(p.id);
+                setPagando(false);
+              }, 700);
+            }}
+          >
+            Pagar la diferencia: {pesos(diferencia)}
+          </BotonPrincipal>
+        ) : undefined
+      }
     >
       <IndicePedido pedido={p} />
 
@@ -61,31 +99,37 @@ export function PantallaDetalle() {
         </div>
       )}
 
-      {p.kgReales !== undefined && (
+      {p.kgReales !== undefined && p.final && (
         <section aria-labelledby="peso" className="mt-8">
           <h2 id="peso" className="font-display text-[1.25rem] leading-tight">
-            Peso real
+            {porPagar ? "Tu ropa pesó más: revisa la diferencia" : "Peso real"}
           </h2>
-          <div className="tarjeta mt-3 flex gap-4 p-3">
-            {p.fotoBalanza && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.fotoBalanza} alt={`Foto de la balanza marcando ${kilos(p.kgReales)}`} className="h-32 w-28 shrink-0 rounded-2xl object-cover" />
+          <div className={`tarjeta mt-3 p-3 ${porPagar ? "ring-2 ring-sol" : ""}`}>
+            <div className="flex gap-4">
+              {p.fotoBalanza && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={p.fotoBalanza} alt={`Foto de la balanza marcando ${kilos(p.kgReales)}`} className="h-32 w-28 shrink-0 rounded-2xl object-cover" />
+              )}
+              <p className="leading-snug">
+                <span className="block font-display text-[2rem] leading-none text-lavanda tabular-nums">{kilos(p.kgReales)}</span>
+                <span className="mt-1 block">Pediste {kilos(p.kgEstimados)}.</span>
+                {diferencia === 0 && <span className="mt-1 block font-semibold">El precio no cambia.</span>}
+                {diferencia > 0 && (
+                  <span className="mt-1 block font-semibold">
+                    {p.diferenciaPagada ? `Pagaste ${pesos(diferencia)} de diferencia.` : `Diferencia por pagar: ${pesos(diferencia)}.`}
+                  </span>
+                )}
+                {diferencia < 0 && <span className="mt-1 block font-semibold">Te devolvemos {pesos(-diferencia)}.</span>}
+              </p>
+            </div>
+            {diferencia !== 0 && (
+              <p className="mt-3 border-t border-dashed border-tinta/15 pt-3 text-[0.9375rem] leading-snug text-tinta-2">
+                {kilos(Math.abs(difKg))} {diferencia > 0 ? "más" : "menos"} que lo estimado: lavado {pesos(Math.abs(p.final.lavado - p.estimado.lavado))}
+                {" + "}servicio {pesos(Math.abs(p.final.servicio - p.estimado.servicio))} = {pesos(Math.abs(diferencia))}. El retiro y despacho no cambia.
+                {diferencia > 0 && !p.diferenciaPagada && " No te cobramos nada hasta que tú lo pagues aquí."}
+                {diferencia < 0 && " Vuelve al mismo medio con que pagaste (en modo prueba no se mueve dinero real)."}
+              </p>
             )}
-            <p className="leading-snug">
-              <span className="block font-display text-[2rem] leading-none text-lavanda tabular-nums">{kilos(p.kgReales)}</span>
-              <span className="mt-1 block">Pediste {kilos(p.kgEstimados)}.</span>
-              {diferencia > 0 && (
-                <span className="mt-1 block font-semibold">
-                  {entregado ? `Pagaste ${pesos(diferencia)} más al recibir.` : `Pagas ${pesos(diferencia)} más al recibir.`}
-                </span>
-              )}
-              {diferencia < 0 && (
-                <span className="mt-1 block font-semibold">
-                  {entregado ? `Te devolvimos ${pesos(-diferencia)}.` : `Te devolvemos ${pesos(-diferencia)}.`}
-                </span>
-              )}
-              {diferencia === 0 && <span className="mt-1 block font-semibold">El precio no cambia.</span>}
-            </p>
           </div>
         </section>
       )}
@@ -144,6 +188,7 @@ export function PantallaDetalle() {
           <Fila etiqueta="Retiro y despacho" valor={precio.traslado ? pesos(precio.traslado) : "Sin costo"} />
           <Fila etiqueta="Servicio Lavander" valor={pesos(precio.servicio)} />
           <Fila etiqueta={p.final ? "Total final" : "Total estimado"} valor={pesos(precio.total)} fuerte />
+          {porPagar && <Fila etiqueta="Ya pagaste" valor={pesos(p.estimado.total)} />}
         </dl>
         {p.notas && <p className="mt-3 text-[0.9375rem] leading-snug text-tinta-2">Tus indicaciones: {p.notas}</p>}
       </section>
@@ -182,7 +227,7 @@ export function PantallaDetalle() {
               {reclamo.resuelto ? (
                 <>Resolvimos tu reclamo: {reclamo.respuesta}</>
               ) : (
-                <>Recibimos tu reclamo ({reclamo.motivo.toLowerCase()}). Te escribimos por WhatsApp para resolverlo con {nombreL}.</>
+                <>Recibimos tu reclamo ({reclamo.motivo.toLowerCase()}). Lo revisamos con {nombreL} y la respuesta aparece aquí.</>
               )}
             </p>
           ) : reclamando ? (
