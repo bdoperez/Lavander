@@ -79,7 +79,7 @@ export function PantallaRevision() {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={f.src} alt={f.alt} className="aspect-[3/4] w-full rounded-lg border border-tinta/10 object-cover" />
             ) : (
-              <div className="grid aspect-[3/4] place-items-center rounded-lg border-2 border-dashed border-tinta/10/40 text-[0.8125rem] text-tinta-2">
+              <div className="grid aspect-[3/4] place-items-center rounded-lg border-2 border-dashed border-tinta/15 text-[0.8125rem] text-tinta-2">
                 Sin foto
               </div>
             )}

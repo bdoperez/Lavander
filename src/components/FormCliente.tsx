@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { registrarCliente } from "@/lib/datos";
 import { correoValido, telefonoValido } from "@/lib/rut";
 import { SECTORES } from "@/lib/sectores";
@@ -29,7 +30,8 @@ export function FormCliente({ alListo }: { alListo?: () => void }) {
       className="flex flex-col gap-5"
       onSubmit={(e) => {
         e.preventDefault();
-        setIntento(true);
+        // flushSync: los errores tienen que estar en pantalla antes de mover el foco.
+        flushSync(() => setIntento(true));
         if (Object.values(errores).some(Boolean)) {
           const primero = e.currentTarget.querySelector<HTMLElement>("[aria-invalid='true']");
           primero?.focus();

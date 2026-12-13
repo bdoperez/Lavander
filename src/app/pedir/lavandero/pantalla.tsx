@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { Check } from "@/components/Check";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { Avatar } from "@/components/Marca";
@@ -19,7 +20,7 @@ export function PantallaLavandero() {
   const l = d.lavanderos.find((x) => x.id === id && x.estado === "aprobado");
   const cliente = d.clientes.find((c) => c.id === d.sesion.clienteId);
 
-  const [kg, setKg] = useState(6);
+  const [kgElegido, setKg] = useState(6);
   const [prendas, setPrendas] = useState<Prenda[]>(["diaria"]);
   const [entrega, setEntrega] = useState<Entrega | null>(null);
   const [fecha, setFecha] = useState("");
@@ -38,6 +39,9 @@ export function PantallaLavandero() {
     );
   }
 
+  // Nunca más kilos de los que este lavandero recibe al día (mínimo 2).
+  const maxKg = Math.max(2, Math.min(20, l.kgPorDia));
+  const kg = Math.min(kgElegido, maxKg);
   const km = distanciaKm(sector(cliente.sectorId), sector(l.sectorId));
   const tramo = tramoTraslado(km, d.ajustes);
   const puedeDomicilio = l.haceRetiro && tramo !== null;
@@ -54,6 +58,10 @@ export function PantallaLavandero() {
     franja: !franja ? "Elige la franja horaria." : null,
   };
   const listo = !Object.values(errores).some(Boolean);
+  const sinHorarios = dias.length === 0 || horarios.length === 0;
+  // Qué falta, en palabras, para la línea bajo el botón.
+  const faltan = [errores.prendas && "tipo de ropa", errores.fecha && "día", errores.franja && "hora"].filter(Boolean) as string[];
+  const falta = faltan.length > 1 ? `${faltan.slice(0, -1).join(", ")} y ${faltan[faltan.length - 1]}` : faltan[0];
 
   return (
     <Pagina
@@ -71,7 +79,7 @@ export function PantallaLavandero() {
           <BotonPrincipal
             type="submit"
             form="form-pedido"
-            bajada={listo ? "Revisas y pagas en el paso siguiente" : "Falta elegir día y hora"}
+            bajada={listo ? "Revisas y pagas en el paso siguiente" : sinHorarios ? "Sin horarios por ahora" : `Falta elegir ${falta}`}
           >
             Pedir a {l.nombre.split(" ")[0]}
           </BotonPrincipal>
@@ -161,7 +169,8 @@ export function PantallaLavandero() {
         className="mt-10 flex flex-col gap-8"
         onSubmit={(e) => {
           e.preventDefault();
-          setIntento(true);
+          // flushSync: los errores tienen que estar en pantalla antes de mover el foco.
+          flushSync(() => setIntento(true));
           if (!listo) {
             e.currentTarget.querySelector<HTMLElement>("[data-error='true'] input, [aria-invalid='true']")?.focus();
             return;
@@ -194,7 +203,7 @@ export function PantallaLavandero() {
               className="presionable boton-contorno h-12 w-12 rounded-full p-0 text-[1.5rem]"
               aria-label="Un kilo menos"
               disabled={kg <= 2}
-              onClick={() => setKg((k) => Math.max(2, k - 1))}
+              onClick={() => setKg(Math.max(2, kg - 1))}
             >
               −
             </button>
@@ -205,8 +214,8 @@ export function PantallaLavandero() {
               type="button"
               className="presionable boton-contorno h-12 w-12 rounded-full p-0 text-[1.5rem]"
               aria-label="Un kilo más"
-              disabled={kg >= Math.min(20, l.kgPorDia)}
-              onClick={() => setKg((k) => Math.min(Math.min(20, l.kgPorDia), k + 1))}
+              disabled={kg >= maxKg}
+              onClick={() => setKg(Math.min(maxKg, kg + 1))}
             >
               +
             </button>
@@ -247,20 +256,30 @@ export function PantallaLavandero() {
           ]}
         />
 
-        <div data-error={intento && Boolean(errores.fecha)}>
-          <Opciones
-            leyenda={entregaFinal === "domicilio" ? "¿Qué día la retira?" : "¿Qué día la llevas?"}
-            valor={fecha}
-            onChange={setFecha}
-            opciones={dias.map((x) => ({ valor: x.valor, titulo: x.titulo }))}
-          />
-          {intento && errores.fecha && <p className="mt-1.5 font-semibold text-error">{errores.fecha}</p>}
-        </div>
+        {sinHorarios && (
+          <Aviso tono="alerta">
+            {l.nombre.split(" ")[0]} no tiene horarios disponibles en los próximos días. Puedes elegir a otro lavandero de la lista.
+          </Aviso>
+        )}
 
-        <div data-error={intento && Boolean(errores.franja)}>
-          <Opciones leyenda="¿A qué hora?" valor={franja} onChange={setFranja} opciones={horarios.map((h) => ({ valor: h, titulo: h }))} />
-          {intento && errores.franja && <p className="mt-1.5 font-semibold text-error">{errores.franja}</p>}
-        </div>
+        {!sinHorarios && (
+          <>
+            <div data-error={intento && Boolean(errores.fecha)}>
+              <Opciones
+                leyenda={entregaFinal === "domicilio" ? "¿Qué día la retira?" : "¿Qué día la llevas?"}
+                valor={fecha}
+                onChange={setFecha}
+                opciones={dias.map((x) => ({ valor: x.valor, titulo: x.titulo }))}
+              />
+              {intento && errores.fecha && <p className="mt-1.5 font-semibold text-error">{errores.fecha}</p>}
+            </div>
+
+            <div data-error={intento && Boolean(errores.franja)}>
+              <Opciones leyenda="¿A qué hora?" valor={franja} onChange={setFranja} opciones={horarios.map((h) => ({ valor: h, titulo: h }))} />
+              {intento && errores.franja && <p className="mt-1.5 font-semibold text-error">{errores.franja}</p>}
+            </div>
+          </>
+        )}
 
         <Campo etiqueta="Indicaciones (opcional)" ayuda="Manchas, prendas que no van a secadora, conserjería…">
           {(p) => <textarea {...p} maxLength={300} value={notas} onChange={(e) => setNotas(e.target.value)} />}
@@ -273,7 +292,7 @@ export function PantallaLavandero() {
           <dl className="tarjeta mt-3 px-4 py-3">
             <Fila etiqueta={`Lavado, secado y doblado (${kilos(kg)} × ${pesos(l.tarifaKg)})`} valor={pesos(precio.lavado)} />
             <Fila etiqueta="Retiro y despacho" valor={precio.traslado ? pesos(precio.traslado) : "Sin costo"} />
-            <Fila etiqueta={`Servicio Lavander (${d.ajustes.comisionPct}%)`} valor={pesos(precio.servicio)} />
+            <Fila etiqueta={`Servicio Lavander (${precio.comisionPct}%)`} valor={pesos(precio.servicio)} />
             <Fila etiqueta="Total estimado" valor={pesos(precio.total)} fuerte />
           </dl>
           <div className="mt-4">

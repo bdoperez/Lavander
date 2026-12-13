@@ -29,6 +29,9 @@ export function PantallaPedidoLavandero() {
 
   const c = d.clientes.find((x) => x.id === p.clienteId);
   const precio = p.final ?? p.estimado;
+  // La dirección y el celular del cliente solo se ven mientras el pedido está en curso o terminado,
+  // nunca si el lavandero no lo aceptó, lo rechazó o el cliente lo canceló.
+  const verContacto = !["solicitado", "rechazado", "cancelado"].includes(p.estado);
   const siguiente = siguientePaso(p);
   const pesando = p.estado === "aceptado";
   const kgN = Number(kg.replace(",", "."));
@@ -137,8 +140,8 @@ export function PantallaPedidoLavandero() {
         </h2>
         <dl className="tarjeta mt-3 px-4 py-3">
           <Fila etiqueta={p.entrega === "domicilio" ? "Retiro" : "Te la trae"} valor={`${fechaLarga(p.fecha)}, ${p.franja}`} />
-          {p.entrega === "domicilio" && c && p.estado !== "solicitado" && <Fila etiqueta="Dirección" valor={c.direccion} />}
-          {c && p.estado !== "solicitado" && <Fila etiqueta="Celular" valor={c.telefono} />}
+          {p.entrega === "domicilio" && c && verContacto && <Fila etiqueta="Dirección" valor={c.direccion} />}
+          {c && verContacto && <Fila etiqueta="Celular" valor={c.telefono} />}
           <Fila etiqueta="Ropa" valor={p.prendas.map(nombrePrenda).join(", ")} />
           <Fila etiqueta={`Lavado (${kilos(precio.kg)} × ${pesos(precio.tarifaKg)})`} valor={pesos(precio.lavado)} />
           <Fila etiqueta="Traslado" valor={precio.traslado ? pesos(precio.traslado) : "No aplica"} />

@@ -71,7 +71,7 @@ export function PantallaPago() {
       <dl className="tarjeta mt-3 px-4 py-3">
         <Fila etiqueta={`Lavado, secado y doblado (${kilos(e.kg)} × ${pesos(e.tarifaKg)})`} valor={pesos(e.lavado)} />
         <Fila etiqueta="Retiro y despacho" valor={e.traslado ? pesos(e.traslado) : "Sin costo"} />
-        <Fila etiqueta={`Servicio Lavander (${d.ajustes.comisionPct}%)`} valor={pesos(e.servicio)} />
+        <Fila etiqueta={`Servicio Lavander (${e.comisionPct ?? d.ajustes.comisionPct}%)`} valor={pesos(e.servicio)} />
         <Fila etiqueta="Total" valor={pesos(e.total)} fuerte />
       </dl>
 

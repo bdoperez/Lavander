@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { Check } from "@/components/Check";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { SelectorDias } from "@/components/SelectorDias";
@@ -8,6 +9,7 @@ import { BotonContorno, BotonPrincipal, Campo, CampoFoto, Opciones, Pagina } fro
 import { registrarLavandero } from "@/lib/datos";
 import { pesos } from "@/lib/precios";
 import { correoValido, formatearRut, rutValido, telefonoValido } from "@/lib/rut";
+import { minutosEntre } from "@/lib/estados";
 import { SECTORES } from "@/lib/sectores";
 import type { Dia } from "@/lib/tipos";
 
@@ -58,7 +60,12 @@ export function Registro() {
       tarifa: !(tarifaN >= 300 && tarifaN <= 5000) ? "Pon una tarifa entre $300 y $5.000 por kilo." : null,
       kgPorDia: !(kgN >= 2 && kgN <= 60) ? "Pon entre 2 y 60 kilos al día." : null,
       dias: dias.length === 0 ? "Elige al menos un día." : null,
-      horario: desde >= hasta ? "La hora de término tiene que ser después de la de inicio." : null,
+      horario:
+        desde >= hasta
+          ? "La hora de término tiene que ser después de la de inicio."
+          : minutosEntre(desde, hasta) < 60
+            ? "Deja al menos una hora entre el inicio y el término, para que los clientes puedan elegir un horario."
+            : null,
     },
     { compromiso: !compromiso ? "Para recibir pedidos tienes que aceptar este compromiso." : null },
   ];
@@ -67,7 +74,8 @@ export function Registro() {
 
   function avanzar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setIntento(true);
+    // flushSync: los errores tienen que estar en pantalla antes de mover el foco.
+    flushSync(() => setIntento(true));
     if (!pasoValido) {
       e.currentTarget.querySelector<HTMLElement>("[aria-invalid='true']")?.focus();
       return;

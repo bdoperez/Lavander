@@ -22,6 +22,7 @@ export function PantallaDetalle() {
   const [estrellas, setEstrellas] = useState(0);
   const [resena, setResena] = useState("");
   const [reclamando, setReclamando] = useState(false);
+  const [confirmando, setConfirmando] = useState(false);
   const [motivo, setMotivo] = useState("");
   const [detalle, setDetalle] = useState("");
 
@@ -153,9 +154,21 @@ export function PantallaDetalle() {
             ¿Te arrepentiste?
           </h2>
           <p className="mt-1 leading-snug">Puedes cancelar mientras {nombreL} no lo acepte. Te devolvemos todo el pago.</p>
-          <BotonContorno className="mt-3" onClick={() => cambiarEstado(p.id, "cancelado")}>
-            Cancelar pedido
-          </BotonContorno>
+          {confirmando ? (
+            <div className="aparece mt-3" role="group" aria-labelledby="confirmar-cancelar">
+              <p id="confirmar-cancelar" className="font-semibold leading-snug">
+                ¿Seguro que quieres cancelarlo? {nombreL} ya no lo verá.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <BotonContorno onClick={() => cambiarEstado(p.id, "cancelado")}>Sí, cancelar</BotonContorno>
+                <BotonContorno onClick={() => setConfirmando(false)}>No, mantenerlo</BotonContorno>
+              </div>
+            </div>
+          ) : (
+            <BotonContorno className="mt-3" onClick={() => setConfirmando(true)}>
+              Cancelar pedido
+            </BotonContorno>
+          )}
         </section>
       )}
 

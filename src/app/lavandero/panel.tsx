@@ -158,7 +158,7 @@ function Lista({ titulo, vacio, pedidos }: { titulo: string; vacio?: string; ped
                     </span>
                   </span>
                   <span className="shrink-0 text-right">
-                    <span className="block font-display text-[1.125rem] leading-none text-menta tabular-nums">{pesos(gananciaLavandero(precio))}</span>
+                    <span className="block font-display text-[1.125rem] leading-none text-menta-oscura tabular-nums">{pesos(gananciaLavandero(precio))}</span>
                     <span className="mt-1 block text-[0.8125rem] text-tinta-3">{kilos(p.kgReales ?? p.kgEstimados)}</span>
                   </span>
                 </Link>

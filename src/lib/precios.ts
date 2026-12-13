@@ -45,13 +45,16 @@ export function calcularPrecio(opciones: {
   entrega: Entrega;
   km: number;
   ajustes: Ajustes;
+  /** Para recalcular un pedido con el % que se le cobró al pedir, aunque el admin lo haya cambiado. */
+  comisionPct?: number;
 }): Precio {
   const { kg, tarifaKg, entrega, km, ajustes } = opciones;
+  const comisionPct = opciones.comisionPct ?? ajustes.comisionPct;
   const lavado = Math.round(kg * tarifaKg);
   const tramo = entrega === "domicilio" ? tramoTraslado(km, ajustes) : null;
   const traslado = tramo ? tramo.precio : 0;
-  const servicio = Math.round((lavado * ajustes.comisionPct) / 100);
-  return { kg, tarifaKg, lavado, traslado, servicio, total: lavado + traslado + servicio };
+  const servicio = Math.round((lavado * comisionPct) / 100);
+  return { kg, tarifaKg, lavado, traslado, servicio, total: lavado + traslado + servicio, comisionPct };
 }
 
 // Lo que recibe el lavandero: el lavado y el traslado (lo hace él).

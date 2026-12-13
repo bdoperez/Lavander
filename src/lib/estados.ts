@@ -92,6 +92,12 @@ export function proximosDias(l: Lavandero, cantidad = 5) {
 }
 
 // Franjas de 3 horas dentro del horario del lavandero.
+/** Minutos entre dos horas "HH:MM" del mismo día. */
+export function minutosEntre(desde: string, hasta: string) {
+  const aMin = (h: string) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5));
+  return aMin(hasta) - aMin(desde);
+}
+
 export function franjas(l: Lavandero) {
   const aMin = (h: string) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5));
   const aHora = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;

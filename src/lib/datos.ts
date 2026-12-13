@@ -317,7 +317,15 @@ export function registrarPeso(id: string, kgReales: number, fotoBalanza: string)
     const cliente = d.clientes.find((c) => c.id === p.clienteId);
     const lav = d.lavanderos.find((l) => l.id === p.lavanderoId)!;
     const km = cliente ? distanciaKm(sector(cliente.sectorId), sector(lav.sectorId)) : 0;
-    const final = calcularPrecio({ kg: kgReales, tarifaKg: p.estimado.tarifaKg, entrega: p.entrega, km, ajustes: d.ajustes });
+    const final = calcularPrecio({
+      kg: kgReales,
+      tarifaKg: p.estimado.tarifaKg,
+      entrega: p.entrega,
+      km,
+      ajustes: d.ajustes,
+      // Se mantiene el % de servicio que vio el cliente al pagar.
+      comisionPct: p.estimado.comisionPct,
+    });
     // El traslado queda como se cobró al pedir.
     final.traslado = p.estimado.traslado;
     final.total = final.lavado + final.traslado + final.servicio;

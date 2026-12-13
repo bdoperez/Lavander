@@ -12,6 +12,8 @@
   --sol: #ffc83d;
   --sol-50: #fff4d3;
   --menta: #14a06d;
+  /* Menta para texto: la menta normal no llega a 4,5:1 sobre blanco. */
+  --menta-oscura: #0b7a52;
   --menta-50: #e0f6ec;
   --cielo: #3d9be9;
   --cielo-50: #e2f1ff;
@@ -21,7 +23,8 @@
   --superficie: #f4f2f8;
   --tinta: #17131f;
   --tinta-2: #5e596a;
-  --tinta-3: #8f8a9b;
+  /* Antes #8f8a9b, que no llegaba a 4,5:1 sobre papel ni superficie. */
+  --tinta-3: #6f6a7b;
   --error: #c9302c;
 
   /* Nombres heredados de la primera versión, apuntando a la nueva marca */
@@ -51,6 +54,7 @@
   --color-sol-50: var(--sol-50);
   --color-menta: var(--menta);
   --color-menta-50: var(--menta-50);
+  --color-menta-oscura: var(--menta-oscura);
   --color-cielo: var(--cielo);
   --color-cielo-50: var(--cielo-50);
   --color-durazno: var(--durazno);

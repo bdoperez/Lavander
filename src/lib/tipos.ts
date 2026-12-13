@@ -68,6 +68,8 @@ export type Precio = {
   traslado: number;
   servicio: number;
   total: number;
+  /** % de servicio con que se calculó. Falta en pedidos guardados antes de que existiera. */
+  comisionPct?: number;
 };
 
 export type CambioEstado = { estado: EstadoPedido; en: string };

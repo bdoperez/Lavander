@@ -10,11 +10,14 @@ colors:
   noche: "#22104F"
   sol: "#FFC83D"
   menta: "#14A06D"
+  menta-oscura: "#0B7A52"
   cielo: "#3D9BE9"
   durazno: "#F2774B"
   papel: "#FAF9FC"
   superficie: "#F4F2F8"
   tinta: "#17131F"
+  tinta-2: "#5E596A"
+  tinta-3: "#6F6A7B"
 typography:
   todo:
     fontFamily: "Figtree"
@@ -38,6 +41,8 @@ Reemplaza la versión "Portada Aguamarina". Fuente de la propuesta: carpeta del 
 - Imágenes: solo dibujos propios (`src/components/Ilustraciones.tsx`) sobre fondos de color claro.
   Nada de fotos inventadas. Sin foto real, el lavandero se muestra con su inicial en un círculo de color (`Avatar`).
 - Amarillo sol para lo que pide atención (paso actual, pedido nuevo, modo prueba). Menta para verificado y ganancias.
+- Contraste: todo texto llega al menos a 4,5:1. Para cifras o texto en menta se usa `menta-oscura`;
+  la menta normal queda para íconos y fondos. Las iniciales del `Avatar` van en noche sobre menta, cielo y durazno.
 - Íconos de trazo 2px, redondeados.
 - Respetar PRODUCT.md: no decir "lavandería", no llamar "vecinos" a los lavanderos, no prometer "garantía",
   no inventar fotos, testimonios ni cifras.

@@ -57,9 +57,10 @@ export function Burbujas({ className, color = "#fff" }: { className?: string; co
 // Inicial del nombre en un círculo de color, mientras no haya foto real.
 const TONOS = [
   ["var(--sol)", "var(--noche)"],
-  ["var(--menta)", "#fff"],
-  ["var(--cielo)", "#fff"],
-  ["var(--durazno)", "#fff"],
+  // Letra noche sobre menta, cielo y durazno: en blanco no llegaba al contraste mínimo.
+  ["var(--menta)", "var(--noche)"],
+  ["var(--cielo)", "var(--noche)"],
+  ["var(--durazno)", "var(--noche)"],
   ["var(--lavanda)", "#fff"],
 ];
 

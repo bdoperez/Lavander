@@ -6,6 +6,7 @@ import { MenuCuenta } from "@/components/MenuCuenta";
 import { SelectorDias } from "@/components/SelectorDias";
 import { BotonPrincipal, Campo, EnlaceContorno, Opciones, Pagina } from "@/components/ui";
 import { editarLavandero, useDatos } from "@/lib/datos";
+import { minutosEntre } from "@/lib/estados";
 import type { Dia, Lavandero } from "@/lib/tipos";
 
 export function PantallaServicio() {
@@ -38,7 +39,12 @@ function Formulario({ l }: { l: Lavandero }) {
     tarifa: !(t >= 300 && t <= 5000) ? "Pon una tarifa entre $300 y $5.000 por kilo." : null,
     kg: !(k >= 2 && k <= 60) ? "Pon entre 2 y 60 kilos al día." : null,
     dias: dias.length === 0 ? "Elige al menos un día." : null,
-    horario: desde >= hasta ? "La hora de término tiene que ser después de la de inicio." : null,
+    horario:
+        desde >= hasta
+          ? "La hora de término tiene que ser después de la de inicio."
+          : minutosEntre(desde, hasta) < 60
+            ? "Deja al menos una hora entre el inicio y el término, para que los clientes puedan elegir un horario."
+            : null,
   };
   const ver = (x: keyof typeof errores) => (intento ? errores[x] : null);
 
