@@ -9,7 +9,7 @@ import { Pagina } from "@/components/ui";
 import { leerRegistroGuardado, useDatos } from "@/lib/datos";
 import { pesos, TARIFA_REFERENCIA } from "@/lib/precios";
 
-const KILOS = [5, 10, 15, 20];
+const KILOS = [20, 30, 40, 50];
 const DIAS_SEMANA = [1, 2, 3, 4, 5, 6];
 
 const DECIDES = [
@@ -29,7 +29,7 @@ const PROTECCION = [
 /** "Gana lavando": lo que gana y cómo funciona, antes de pedirle datos o documentos. */
 export function PresentacionLavandero() {
   const d = useDatos();
-  const [kg, setKg] = useState(10);
+  const [kg, setKg] = useState(20);
   const [dias, setDias] = useState(4);
   // Si dejó el registro a medias, el botón lo invita a seguir donde iba.
   const [aMedias] = useState(() => Boolean(leerRegistroGuardado()));
