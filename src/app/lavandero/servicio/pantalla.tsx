@@ -4,10 +4,10 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { SelectorDias } from "@/components/SelectorDias";
-import { BotonPrincipal, Campo, EnlaceContorno, Opciones, Pagina } from "@/components/ui";
+import { BotonPrincipal, Campo, CampoFoto, EnlaceContorno, Opciones, Pagina } from "@/components/ui";
 import { editarLavandero, useDatos } from "@/lib/datos";
-import { minutosEntre } from "@/lib/estados";
-import type { Dia, Lavandero } from "@/lib/tipos";
+import { minutosEntre, NO_ACEPTA } from "@/lib/estados";
+import type { Dia, Lavandero, NoAcepta } from "@/lib/tipos";
 
 export function PantallaServicio() {
   const d = useDatos();
@@ -31,6 +31,8 @@ function Formulario({ l }: { l: Lavandero }) {
   const [desde, setDesde] = useState(l.horaDesde);
   const [hasta, setHasta] = useState(l.horaHasta);
   const [presentacion, setPresentacion] = useState(l.presentacion);
+  const [noAcepta, setNoAcepta] = useState<NoAcepta[]>(l.noAcepta ?? []);
+  const [fotoPerfil, setFotoPerfil] = useState(l.fotoPerfil);
   const [intento, setIntento] = useState(false);
 
   const t = Number(tarifa);
@@ -76,6 +78,8 @@ function Formulario({ l }: { l: Lavandero }) {
             horaDesde: desde,
             horaHasta: hasta,
             presentacion: presentacion.trim(),
+            noAcepta,
+            fotoPerfil,
           });
           router.push("/lavandero");
         }}
@@ -107,6 +111,20 @@ function Formulario({ l }: { l: Lavandero }) {
             {(p) => <input {...p} type="time" value={hasta} onChange={(e) => setHasta(e.target.value)} />}
           </Campo>
         </div>
+        <Opciones<NoAcepta>
+          multiple
+          leyenda="Ropa que no recibes"
+          valor={noAcepta}
+          onChange={(v) => setNoAcepta((n) => (n.includes(v) ? n.filter((x) => x !== v) : [...n, v]))}
+          opciones={NO_ACEPTA.map((x) => ({ valor: x.valor, titulo: x.titulo }))}
+        />
+        <CampoFoto
+          etiqueta="Foto de perfil"
+          ayuda="Es la que ven los clientes. Si no subes una, mostramos tus iniciales."
+          camara="user"
+          valor={fotoPerfil}
+          onChange={setFotoPerfil}
+        />
         <Campo etiqueta="Presentación">
           {(p) => <textarea {...p} maxLength={200} value={presentacion} onChange={(e) => setPresentacion(e.target.value)} />}
         </Campo>

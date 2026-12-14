@@ -16,6 +16,8 @@ export function PantallaPedidoLavandero() {
   const p = d.pedidos.find((x) => x.id === id && x.lavanderoId === d.sesion.lavanderoId);
   const [kg, setKg] = useState("");
   const [foto, setFoto] = useState<string>();
+  const [fotoRopa, setFotoRopa] = useState<string>();
+  const [danos, setDanos] = useState("");
   const [intento, setIntento] = useState(false);
   const [rechazando, setRechazando] = useState(false);
 
@@ -38,6 +40,7 @@ export function PantallaPedidoLavandero() {
   const kgN = Number(kg.replace(",", "."));
   const errorKg = intento && !(kgN > 0 && kgN <= 40) ? "Escribe el peso que marca la balanza, por ejemplo 6,4." : null;
   const errorFoto = intento && !foto ? "Falta la foto de la balanza: el cliente la ve junto al peso." : null;
+  const errorFotoRopa = intento && !fotoRopa ? "Falta la foto de la ropa: los protege a ti y al cliente si hay un reclamo." : null;
 
   let accion: React.ReactNode = null;
   if (p.estado === "solicitado") {
@@ -108,7 +111,7 @@ export function PantallaPedidoLavandero() {
             Pesa la ropa
           </h2>
           <p className="mt-2 leading-snug">
-            El cliente pidió {kilos(p.kgEstimados)}. Con el peso real ajustamos el precio: si hay más ropa, el cliente ve la foto y paga la
+            Lava esta ropa sola, sin mezclarla con la de otros clientes. El cliente pidió {kilos(p.kgEstimados)}. Con el peso real ajustamos el precio: si hay más ropa, el cliente ve la foto y paga la
             diferencia en la app; si hay menos, se la devolvemos.
           </p>
           <form
@@ -118,8 +121,8 @@ export function PantallaPedidoLavandero() {
             onSubmit={(e) => {
               e.preventDefault();
               setIntento(true);
-              if (!(kgN > 0 && kgN <= 40) || !foto) return;
-              registrarPeso(p.id, Math.round(kgN * 10) / 10, foto);
+              if (!(kgN > 0 && kgN <= 40) || !foto || !fotoRopa) return;
+              registrarPeso(p.id, Math.round(kgN * 10) / 10, foto, fotoRopa, danos.trim());
               setIntento(false);
             }}
           >
@@ -135,7 +138,30 @@ export function PantallaPedidoLavandero() {
               <p className="-mt-2 text-[0.9375rem] text-tinta-2">Ganas {pesos(Math.round(kgN * p.estimado.tarifaKg) + p.estimado.traslado)} con ese peso.</p>
             )}
             <CampoFoto etiqueta="Foto de la balanza" ayuda="Que se lea el número." valor={foto} onChange={setFoto} error={errorFoto} />
+            <CampoFoto
+              etiqueta="Foto de la ropa"
+              ayuda="Toda la ropa junta, antes de lavar. El cliente la ve en su pedido."
+              valor={fotoRopa}
+              onChange={setFotoRopa}
+              error={errorFotoRopa}
+            />
+            <Campo etiqueta="Manchas o daños que ya traía (opcional)" ayuda="Por ejemplo: polera blanca con mancha en la manga. Queda anotado antes de lavar.">
+              {(pr) => <textarea {...pr} maxLength={300} value={danos} onChange={(e) => setDanos(e.target.value)} />}
+            </Campo>
           </form>
+        </section>
+      )}
+
+      {p.fotoRopa && (
+        <section aria-labelledby="recepcion" className="mt-8">
+          <h2 id="recepcion" className="font-display text-[1.25rem] leading-tight">
+            Cómo la recibiste
+          </h2>
+          <div className="tarjeta mt-3 flex gap-4 p-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={p.fotoRopa} alt="Foto de la ropa al recibirla" className="h-32 w-28 shrink-0 rounded-2xl object-cover" />
+            <p className="leading-snug">{p.danosPrevios ? <>Anotaste: “{p.danosPrevios}”</> : "No anotaste manchas ni daños previos."}</p>
+          </div>
         </section>
       )}
 

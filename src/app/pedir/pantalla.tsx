@@ -86,7 +86,7 @@ export function PantallaPedir() {
               return (
                 <li key={l.id}>
                   <Link href={`/pedir/lavandero?id=${l.id}`} className="presionable fila-lavandero tarjeta flex gap-3.5 px-4 py-4">
-                    <Avatar nombre={l.nombre} foto={l.selfie} className="h-14 w-14 text-[1.375rem] ring-4 ring-lavanda-50" />
+                    <Avatar nombre={l.nombre} foto={l.fotoPerfil} className="h-14 w-14 text-[1.375rem] ring-4 ring-lavanda-50" />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-baseline justify-between gap-2">
                         <span className="truncate font-display text-[1.125rem] leading-tight">{l.nombre}</span>

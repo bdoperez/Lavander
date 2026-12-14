@@ -1,48 +1,95 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { Check } from "@/components/Check";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { SelectorDias } from "@/components/SelectorDias";
 import { BotonContorno, BotonPrincipal, Campo, CampoFoto, Opciones, Pagina } from "@/components/ui";
-import { registrarLavandero } from "@/lib/datos";
-import { pesos } from "@/lib/precios";
+import { borrarRegistroGuardado, guardarRegistro, leerRegistroGuardado, registrarLavandero, useDatos } from "@/lib/datos";
+import { calcularPrecio, gananciaLavandero, pesos, TARIFA_REFERENCIA } from "@/lib/precios";
 import { correoValido, formatearRut, rutValido, telefonoValido } from "@/lib/rut";
-import { minutosEntre } from "@/lib/estados";
+import { minutosEntre, NO_ACEPTA } from "@/lib/estados";
 import { SECTORES } from "@/lib/sectores";
-import type { Dia } from "@/lib/tipos";
+import type { Dia, NoAcepta } from "@/lib/tipos";
 
-const PASOS = ["Tus datos", "Identidad", "Tu servicio", "Compromiso"];
+// De menos a más esfuerzo: primero lo que gana, al final los documentos.
+const PASOS = ["Tu servicio", "Tus datos", "Identidad", "Compromiso"];
+
+type Guardado = Partial<{
+  paso: number;
+  nombre: string;
+  rut: string;
+  telefono: string;
+  correo: string;
+  sectorId: string;
+  direccion: string;
+  fotoCedula: string;
+  selfie: string;
+  antecedentes: string;
+  fotoPerfil: string;
+  tarifa: string;
+  kgPorDia: string;
+  haceRetiro: "si" | "no";
+  dias: Dia[];
+  desde: string;
+  hasta: string;
+  presentacion: string;
+  noAcepta: NoAcepta[];
+}>;
 
 export function Registro() {
-  const [paso, setPaso] = useState(0);
+  const d = useDatos();
+  // Lo que dejó a medias la vez anterior, si salió antes de enviar.
+  const [g] = useState<Guardado>(() => leerRegistroGuardado<Guardado>() ?? {});
+  const [paso, setPaso] = useState(() => Math.min(Math.max(g.paso ?? 0, 0), 3));
   const [intento, setIntento] = useState(false);
 
-  const [nombre, setNombre] = useState("");
-  const [rut, setRut] = useState("");
-  const [telefono, setTelefono] = useState("");
-  const [correo, setCorreo] = useState("");
-  const [sectorId, setSectorId] = useState("");
-  const [direccion, setDireccion] = useState("");
+  const [nombre, setNombre] = useState(g.nombre ?? "");
+  const [rut, setRut] = useState(g.rut ?? "");
+  const [telefono, setTelefono] = useState(g.telefono ?? "");
+  const [correo, setCorreo] = useState(g.correo ?? "");
+  const [sectorId, setSectorId] = useState(g.sectorId ?? "");
+  const [direccion, setDireccion] = useState(g.direccion ?? "");
 
-  const [fotoCedula, setFotoCedula] = useState<string>();
-  const [selfie, setSelfie] = useState<string>();
-  const [antecedentes, setAntecedentes] = useState<string>();
+  const [fotoCedula, setFotoCedula] = useState<string | undefined>(g.fotoCedula);
+  const [selfie, setSelfie] = useState<string | undefined>(g.selfie);
+  const [antecedentes, setAntecedentes] = useState<string | undefined>(g.antecedentes);
+  const [fotoPerfil, setFotoPerfil] = useState<string | undefined>(g.fotoPerfil);
 
-  const [tarifa, setTarifa] = useState("1000");
-  const [kgPorDia, setKgPorDia] = useState("10");
-  const [haceRetiro, setHaceRetiro] = useState<"si" | "no">("si");
-  const [dias, setDias] = useState<Dia[]>(["lun", "mar", "mie", "jue", "vie"]);
-  const [desde, setDesde] = useState("09:00");
-  const [hasta, setHasta] = useState("18:00");
-  const [presentacion, setPresentacion] = useState("");
+  const [tarifa, setTarifa] = useState(g.tarifa ?? String(TARIFA_REFERENCIA));
+  const [kgPorDia, setKgPorDia] = useState(g.kgPorDia ?? "10");
+  const [haceRetiro, setHaceRetiro] = useState<"si" | "no">(g.haceRetiro ?? "si");
+  const [dias, setDias] = useState<Dia[]>(g.dias ?? ["lun", "mar", "mie", "jue", "vie"]);
+  const [desde, setDesde] = useState(g.desde ?? "09:00");
+  const [hasta, setHasta] = useState(g.hasta ?? "18:00");
+  const [presentacion, setPresentacion] = useState(g.presentacion ?? "");
+  const [noAcepta, setNoAcepta] = useState<NoAcepta[]>(g.noAcepta ?? []);
 
   const [compromiso, setCompromiso] = useState(false);
+
+  // Cada cambio queda guardado en este teléfono hasta que envíe el registro.
+  useEffect(() => {
+    guardarRegistro({
+      paso, nombre, rut, telefono, correo, sectorId, direccion, fotoCedula, selfie, antecedentes, fotoPerfil,
+      tarifa, kgPorDia, haceRetiro, dias, desde, hasta, presentacion, noAcepta,
+    } satisfies Guardado);
+  }, [paso, nombre, rut, telefono, correo, sectorId, direccion, fotoCedula, selfie, antecedentes, fotoPerfil, tarifa, kgPorDia, haceRetiro, dias, desde, hasta, presentacion, noAcepta]);
 
   const tarifaN = Number(tarifa);
   const kgN = Number(kgPorDia);
   const errores: Record<string, string | null>[] = [
+    {
+      tarifa: !(tarifaN >= 300 && tarifaN <= 5000) ? "Pon una tarifa entre $300 y $5.000 por kilo." : null,
+      kgPorDia: !(kgN >= 2 && kgN <= 60) ? "Pon entre 2 y 60 kilos al día." : null,
+      dias: dias.length === 0 ? "Elige al menos un día." : null,
+      horario:
+        desde >= hasta
+          ? "La hora de término tiene que ser después de la de inicio."
+          : minutosEntre(desde, hasta) < 60
+            ? "Deja al menos una hora entre el inicio y el término, para que los clientes puedan elegir un horario."
+            : null,
+    },
     {
       nombre: nombre.trim().split(/\s+/).length < 2 ? "Escribe tu nombre y apellido, como en tu cédula." : null,
       rut: !rutValido(rut) ? "Ese RUT no es válido. Revisa los números y el dígito verificador." : null,
@@ -55,17 +102,6 @@ export function Registro() {
       fotoCedula: !fotoCedula ? "Falta la foto del frente de tu cédula." : null,
       selfie: !selfie ? "Falta tu selfie." : null,
       antecedentes: !antecedentes ? "Falta tu certificado de antecedentes." : null,
-    },
-    {
-      tarifa: !(tarifaN >= 300 && tarifaN <= 5000) ? "Pon una tarifa entre $300 y $5.000 por kilo." : null,
-      kgPorDia: !(kgN >= 2 && kgN <= 60) ? "Pon entre 2 y 60 kilos al día." : null,
-      dias: dias.length === 0 ? "Elige al menos un día." : null,
-      horario:
-        desde >= hasta
-          ? "La hora de término tiene que ser después de la de inicio."
-          : minutosEntre(desde, hasta) < 60
-            ? "Deja al menos una hora entre el inicio y el término, para que los clientes puedan elegir un horario."
-            : null,
     },
     { compromiso: !compromiso ? "Para recibir pedidos tienes que aceptar este compromiso." : null },
   ];
@@ -103,15 +139,18 @@ export function Registro() {
       fotoCedula,
       selfie,
       antecedentes,
+      fotoPerfil,
+      noAcepta,
     });
+    borrarRegistroGuardado();
     window.scrollTo({ top: 0 });
   }
 
   return (
     <Pagina tono="noche"
       titulo="Ganar lavando"
-      bajada={paso === 0 ? "Lavas desde tu casa, fijas tu tarifa por kilo y eliges tus días. Te registras en 4 pasos." : undefined}
-      volver={{ href: "/", texto: "Portada" }}
+      bajada={paso === 0 ? "Te registras en 4 pasos. Tu avance queda guardado en este teléfono: puedes salir y seguir después." : undefined}
+      volver={{ href: "/lavandero", texto: "Cómo funciona" }}
       menu={<MenuCuenta />}
       accion={
         <div className="flex gap-3">
@@ -144,6 +183,54 @@ export function Registro() {
         </h2>
 
         {paso === 0 && (
+          <>
+            <Campo
+              etiqueta="Tu tarifa por kilo"
+              ayuda="Incluye lavar, secar y doblar. La eliges tú y la puedes cambiar cuando quieras."
+              error={ver("tarifa")}
+            >
+              {(p) => (
+                <div className="flex items-center gap-2">
+                  <span className="font-display text-[1.5rem]">$</span>
+                  <input {...p} type="number" inputMode="numeric" min={300} max={5000} step={50} value={tarifa} onChange={(e) => setTarifa(e.target.value)} />
+                </div>
+              )}
+            </Campo>
+            {tarifaN >= 300 && tarifaN <= 5000 && <Ejemplo6kg tarifa={tarifaN} retiro={haceRetiro === "si"} ajustes={d.ajustes} />}
+            <Campo etiqueta="¿Cuántos kilos puedes lavar al día?" error={ver("kgPorDia")}>
+              {(p) => <input {...p} type="number" inputMode="numeric" min={2} max={60} value={kgPorDia} onChange={(e) => setKgPorDia(e.target.value)} />}
+            </Campo>
+            <Opciones<"si" | "no">
+              leyenda="¿Retiras y devuelves la ropa?"
+              valor={haceRetiro}
+              onChange={setHaceRetiro}
+              opciones={[
+                { valor: "si", titulo: "Sí, retiro y despacho", detalle: "El retiro y despacho se cobra por distancia y es para ti." },
+                { valor: "no", titulo: "No, la traen y la retiran", detalle: "El cliente va a tu casa." },
+              ]}
+            />
+            <SelectorDias leyenda="¿Qué días lavas?" valor={dias} onChange={setDias} error={ver("dias")} />
+            <div className="grid grid-cols-2 gap-3">
+              <Campo etiqueta="Desde">{(p) => <input {...p} type="time" value={desde} onChange={(e) => setDesde(e.target.value)} />}</Campo>
+              <Campo etiqueta="Hasta" error={ver("horario")}>
+                {(p) => <input {...p} type="time" value={hasta} onChange={(e) => setHasta(e.target.value)} />}
+              </Campo>
+            </div>
+            <Opciones<NoAcepta>
+              multiple
+              leyenda="¿Qué ropa no recibes? (opcional)"
+              valor={noAcepta}
+              onChange={(v) => setNoAcepta((n) => (n.includes(v) ? n.filter((x) => x !== v) : [...n, v]))}
+              opciones={NO_ACEPTA.map((x) => ({ valor: x.valor, titulo: x.titulo }))}
+            />
+            <p className="-mt-3 text-[0.9375rem] leading-snug text-tinta-2">Los clientes lo ven en tu perfil antes de pedir.</p>
+            <Campo etiqueta="Preséntate (opcional)" ayuda="Qué equipo tienes y en qué eres buena o bueno.">
+              {(p) => <textarea {...p} maxLength={200} value={presentacion} onChange={(e) => setPresentacion(e.target.value)} />}
+            </Campo>
+          </>
+        )}
+
+        {paso === 1 && (
           <>
             <Campo etiqueta="Nombre y apellido" error={ver("nombre")}>
               {(p) => <input {...p} autoComplete="name" value={nombre} onChange={(e) => setNombre(e.target.value)} />}
@@ -179,64 +266,28 @@ export function Registro() {
           </>
         )}
 
-        {paso === 1 && (
+        {paso === 2 && (
           <>
             <p className="leading-snug">
-              Con esto los clientes saben que dejan su ropa con alguien verificado. Revisamos cada registro antes de que recibas pedidos.
+              Los clientes le entregan su ropa a alguien que no conocen. Con estos documentos saben que eres quien dices ser. Solo los ve
+              administración, nunca los clientes.
             </p>
             <CampoFoto etiqueta="Frente de tu cédula" ayuda="Que se lean tu nombre, RUT y foto." valor={fotoCedula} onChange={setFotoCedula} error={ver("fotoCedula")} />
             <CampoFoto etiqueta="Selfie" ayuda="De frente y con buena luz: la comparamos con la foto de tu cédula." camara="user" valor={selfie} onChange={setSelfie} error={ver("selfie")} />
             <CampoFoto
               etiqueta="Certificado de antecedentes"
-              ayuda="Foto del certificado vigente del Registro Civil."
+              ayuda="Foto del certificado vigente. Se pide en línea en el sitio del Registro Civil; si aún no lo tienes, sal y vuelve cuando lo tengas: tu avance queda guardado."
               valor={antecedentes}
               onChange={setAntecedentes}
               error={ver("antecedentes")}
             />
-          </>
-        )}
-
-        {paso === 2 && (
-          <>
-            <Campo
-              etiqueta="Tu tarifa por kilo"
-              ayuda="Incluye lavar, secar y doblar. En la encuesta del piloto, la mayoría espera pagar $8.000 o menos por 6 a 8 kg con retiro."
-              error={ver("tarifa")}
-            >
-              {(p) => (
-                <div className="flex items-center gap-2">
-                  <span className="font-display text-[1.5rem]">$</span>
-                  <input {...p} type="number" inputMode="numeric" min={300} max={5000} step={50} value={tarifa} onChange={(e) => setTarifa(e.target.value)} />
-                </div>
-              )}
-            </Campo>
-            {tarifaN >= 300 && (
-              <p className="-mt-2 text-[0.9375rem] text-tinta-2">
-                6 kg te dan {pesos(tarifaN * 6)}, más el retiro y despacho si lo haces.
-              </p>
-            )}
-            <Campo etiqueta="¿Cuántos kilos puedes lavar al día?" error={ver("kgPorDia")}>
-              {(p) => <input {...p} type="number" inputMode="numeric" min={2} max={60} value={kgPorDia} onChange={(e) => setKgPorDia(e.target.value)} />}
-            </Campo>
-            <Opciones<"si" | "no">
-              leyenda="¿Retiras y devuelves la ropa?"
-              valor={haceRetiro}
-              onChange={setHaceRetiro}
-              opciones={[
-                { valor: "si", titulo: "Sí, retiro y despacho", detalle: "El retiro y despacho se cobra por distancia y es para ti." },
-                { valor: "no", titulo: "No, la traen y la retiran", detalle: "El cliente va a tu casa." },
-              ]}
+            <CampoFoto
+              etiqueta="Foto de perfil (opcional)"
+              ayuda="Es la que ven los clientes en tu perfil. Si no subes una, mostramos tus iniciales."
+              camara="user"
+              valor={fotoPerfil}
+              onChange={setFotoPerfil}
             />
-            <SelectorDias leyenda="¿Qué días lavas?" valor={dias} onChange={setDias} error={ver("dias")} />
-            <div className="grid grid-cols-2 gap-3">
-              <Campo etiqueta="Desde">{(p) => <input {...p} type="time" value={desde} onChange={(e) => setDesde(e.target.value)} />}</Campo>
-              <Campo etiqueta="Hasta" error={ver("horario")}>
-                {(p) => <input {...p} type="time" value={hasta} onChange={(e) => setHasta(e.target.value)} />}
-              </Campo>
-            </div>
-            <Campo etiqueta="Preséntate (opcional)" ayuda="Qué equipo tienes y en qué eres buena o bueno.">
-              {(p) => <textarea {...p} maxLength={200} value={presentacion} onChange={(e) => setPresentacion(e.target.value)} />}
-            </Campo>
           </>
         )}
 
@@ -244,7 +295,8 @@ export function Registro() {
           <>
             <ul className="tarjeta px-4 py-1">
               {[
-                ["Peso la ropa al recibirla", "y subo la foto de la balanza antes de lavar."],
+                ["Peso y fotografío la ropa al recibirla,", "con la foto de la balanza, y anoto las manchas o daños que ya traía."],
+                ["Lavo la ropa de cada cliente por separado,", "nunca mezclada con la de otros."],
                 ["Respondo por la ropa que recibo", "si algo se daña o se pierde."],
                 ["Entrego lavado, seco y doblado", "el día y la hora acordados."],
               ].map(([a, b]) => (
@@ -256,6 +308,14 @@ export function Registro() {
                 </li>
               ))}
             </ul>
+            <div className="rounded-2xl bg-lavanda-50 px-4 py-3.5 leading-snug">
+              <strong className="block font-bold">Cómo te proteges</strong>
+              <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 text-[0.9375rem]">
+                <li>Lo que la ropa ya traía queda anotado y con foto antes de lavar, así nadie te culpa por eso.</li>
+                <li>Tú eliges qué ropa no recibes, y puedes rechazar un pedido si no te acomoda.</li>
+                <li>Si hay un reclamo, Lavander lo revisa con las fotos y escucha a ambas partes antes de resolver.</li>
+              </ul>
+            </div>
             <label className="opcion flex cursor-pointer items-start gap-3 rounded-2xl border border-tinta/10 p-3">
               <input type="checkbox" className="peer sr-only" aria-invalid={Boolean(ver("compromiso"))} checked={compromiso} onChange={(e) => setCompromiso(e.target.checked)} />
               <span aria-hidden="true" className={`marca-opcion mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-[7px] border-2 ${compromiso ? "border-lavanda bg-lavanda text-white" : "border-tinta/20 bg-white"}`}>
@@ -268,5 +328,25 @@ export function Registro() {
         )}
       </form>
     </Pagina>
+  );
+}
+
+// Lo que paga el cliente y lo que recibe el lavandero por un pedido típico, mientras elige su tarifa.
+function Ejemplo6kg({ tarifa, retiro, ajustes }: { tarifa: number; retiro: boolean; ajustes: Parameters<typeof calcularPrecio>[0]["ajustes"] }) {
+  const p = calcularPrecio({ kg: 6, tarifaKg: tarifa, entrega: retiro ? "domicilio" : "en_casa_del_lavandero", km: 0, ajustes });
+  return (
+    <div className="-mt-2 grid grid-cols-2 gap-2.5">
+      <p className="rounded-2xl bg-superficie px-3.5 py-3 leading-snug">
+        <span className="block text-[0.8125rem] font-semibold text-tinta-2">Por 6 kg{retiro ? " con retiro" : ""}, el cliente paga</span>
+        <span className="mt-1 block font-display text-[1.25rem] tabular-nums">{pesos(p.total)}</span>
+      </p>
+      <p className="rounded-2xl bg-menta-50 px-3.5 py-3 leading-snug">
+        <span className="block text-[0.8125rem] font-semibold text-tinta-2">Y tú recibes</span>
+        <span className="mt-1 block font-display text-[1.25rem] text-menta-oscura tabular-nums">{pesos(gananciaLavandero(p))}</span>
+      </p>
+      <p className="col-span-2 text-[0.875rem] leading-snug text-tinta-2">
+        Te quedas con todo lo que cobras por kilo{retiro ? " y por el retiro" : ""}. La parte de Lavander ({p.comisionPct}%) la paga el cliente.
+      </p>
+    </div>
   );
 }

@@ -142,6 +142,20 @@ function ReclamoAbierto({ reclamo: r }: { reclamo: Reclamo }) {
         {c?.nombre} ({c?.telefono}) con {l?.nombre}
       </p>
       {r.detalle && <p className="mt-2 leading-snug">“{r.detalle}”</p>}
+      {(p?.fotoRopa || p?.fotoBalanza) && (
+        <div className="mt-3 flex gap-2.5">
+          {/* Las fotos de la recepción, para revisar el reclamo con la misma prueba que ven ambas partes. */}
+          {p.fotoRopa && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={p.fotoRopa} alt="Ropa al recibirla" className="h-24 w-20 rounded-2xl object-cover" />
+          )}
+          {p.fotoBalanza && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={p.fotoBalanza} alt={`Balanza: ${p.kgReales ?? ""} kg`} className="h-24 w-20 rounded-2xl object-cover" />
+          )}
+        </div>
+      )}
+      {p?.danosPrevios && <p className="mt-2 text-[0.9375rem] leading-snug text-tinta-2">Al recibirla anotó: “{p.danosPrevios}”</p>}
       <form
         className="mt-3 flex flex-col gap-3"
         onSubmit={(e) => {

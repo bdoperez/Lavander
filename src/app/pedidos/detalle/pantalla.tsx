@@ -238,6 +238,19 @@ export function PantallaDetalle() {
               </p>
             )}
           </div>
+          {p.fotoRopa && (
+            <div className="tarjeta mt-3 flex gap-4 p-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.fotoRopa} alt="Foto de tu ropa al recibirla" className="h-32 w-28 shrink-0 rounded-2xl object-cover" />
+              <p className="leading-snug">
+                <strong className="block font-semibold">Así la recibió {nombreL}</strong>
+                <span className="mt-1 block text-[0.9375rem] text-tinta-2">
+                  {p.danosPrevios ? <>Anotó lo que ya traía: “{p.danosPrevios}”</> : "No anotó manchas ni daños previos."}
+                </span>
+                <span className="mt-1 block text-[0.9375rem] text-tinta-2">Se lava sola, sin mezclarla con ropa de otros clientes.</span>
+              </p>
+            </div>
+          )}
         </section>
       )}
 

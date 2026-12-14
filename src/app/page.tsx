@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Check } from "@/components/Check";
 import { Abrigo, Canasto, Lavadora, Polera, Toallas } from "@/components/Ilustraciones";
 import { Burbujas, Logo } from "@/components/Marca";
+import { PrecioDesde } from "@/components/PrecioDesde";
 import { MarcaPrueba } from "@/components/ui";
 
 const ROPA: { titulo: string; fondo: string; dibujo: ReactNode }[] = [
@@ -13,7 +14,7 @@ const ROPA: { titulo: string; fondo: string; dibujo: ReactNode }[] = [
 
 const PASOS = [
   { titulo: "Pides y ves el precio", texto: "Eliges un lavandero cerca de ti y sabes cuánto pagas antes de confirmar." },
-  { titulo: "Un lavandero lava tu ropa", texto: "La pesa al recibirla, con foto de la balanza, y ves cada paso en la app." },
+  { titulo: "Un lavandero lava tu ropa", texto: "La pesa y fotografía al recibirla, la lava sola, y ves cada paso en la app." },
   { titulo: "Vuelve lista para guardar", texto: "Lavada, seca y doblada, en el día y hora que acordaron." },
 ];
 
@@ -47,10 +48,11 @@ export default function Bienvenida() {
 
           <div className="mt-8 flex items-end gap-2">
             <div className="min-w-0 flex-1">
-              <h1 className="font-display text-[2.375rem] leading-[1.02] text-balance">Tu ropa lavada, seca y doblada</h1>
+              <h1 className="font-display text-[2.375rem] leading-[1.02] text-balance">Olvídate de lavar y doblar</h1>
               <p className="mt-3 max-w-[30ch] text-[1.0625rem] leading-snug text-white/85">
-                Un lavandero verificado de Vitacura la lava en su casa. Ves el precio total antes de confirmar.
+                Un lavandero verificado de Vitacura lava, seca y dobla tu ropa en su casa, y te la devuelve lista para guardar.
               </p>
+              <PrecioDesde />
             </div>
             <Canasto className="-mr-2 h-24 w-24 shrink-0 min-[380px]:h-32 min-[380px]:w-32" />
           </div>
@@ -111,10 +113,15 @@ export default function Bienvenida() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 rounded-2xl bg-lavanda-50 px-4 py-3 text-[0.9375rem] leading-snug">
-            <strong className="font-bold">El lavandero responde por tu ropa.</strong> La pesa y fotografía al recibirla, y se hace cargo si algo
-            se daña o se pierde.
-          </p>
+          <div className="mt-3 flex flex-col gap-2.5 rounded-2xl bg-lavanda-50 px-4 py-3 text-[0.9375rem] leading-snug">
+            <p>
+              <strong className="font-bold">Tu ropa se lava sola.</strong> Nunca se mezcla con la de otros clientes.
+            </p>
+            <p>
+              <strong className="font-bold">El lavandero responde por tu ropa.</strong> La pesa y fotografía al recibirla, anota cualquier mancha o
+              daño que ya traía, y se hace cargo si algo se daña o se pierde.
+            </p>
+          </div>
         </section>
 
         <section aria-labelledby="ganar" className="relative mt-10 overflow-hidden rounded-[24px] bg-noche px-5 pt-5 pb-5 text-white">
@@ -124,7 +131,9 @@ export default function Bienvenida() {
               <h2 id="ganar" className="font-display text-[1.5rem] leading-tight">
                 ¿Quieres ganar lavando?
               </h2>
-              <p className="mt-1.5 text-[0.9375rem] leading-snug text-white/80">Lava desde tu casa y fija tu tarifa por kilo.</p>
+              <p className="mt-1.5 text-[0.9375rem] leading-snug text-white/80">
+                Lava desde tu casa, en tus horarios. Fijas tu tarifa y te quedas con todo lo que cobras por kilo.
+              </p>
             </div>
             <Lavadora className="-mt-2 -mr-3 h-24 w-24 shrink-0" />
           </div>
@@ -132,7 +141,7 @@ export default function Bienvenida() {
             href="/lavandero"
             className="presionable relative mt-4 flex min-h-12 items-center justify-center rounded-2xl bg-sol px-4 font-bold text-noche"
           >
-            Quiero ser lavandero
+            Ver cuánto puedo ganar
           </Link>
         </section>
 

@@ -222,6 +222,7 @@ export function salir() {
 }
 
 export function reiniciarPrueba() {
+  borrarRegistroGuardado();
   escribir(datosIniciales());
 }
 
@@ -272,6 +273,43 @@ export function revisarLavandero(id: string, aprobado: boolean, motivo?: string,
       ? { estado: "aprobado", motivoRechazo: undefined, documentosRechazados: undefined, revisadoEn: ahora() }
       : { estado: "rechazado", motivoRechazo: motivo, documentosRechazados: documentos?.length ? documentos : undefined, revisadoEn: undefined },
   );
+}
+
+// ---------- Registro a medias ----------
+// El registro del lavandero se guarda mientras avanza, para seguir después
+// (conseguir el certificado de antecedentes puede tomar tiempo).
+
+const CLAVE_REGISTRO = "lavander:registro";
+
+export function leerRegistroGuardado<T>(): T | null {
+  try {
+    const crudo = localStorage.getItem(CLAVE_REGISTRO);
+    return crudo ? (JSON.parse(crudo) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function guardarRegistro(valor: unknown) {
+  try {
+    localStorage.setItem(CLAVE_REGISTRO, JSON.stringify(valor));
+  } catch {
+    // Sin espacio por las fotos: se intenta guardar sin ellas.
+    try {
+      const sinFotos = { ...(valor as Record<string, unknown>), fotoCedula: undefined, selfie: undefined, antecedentes: undefined, fotoPerfil: undefined };
+      localStorage.setItem(CLAVE_REGISTRO, JSON.stringify(sinFotos));
+    } catch {
+      // Nada que hacer: el registro sigue en pantalla.
+    }
+  }
+}
+
+export function borrarRegistroGuardado() {
+  try {
+    localStorage.removeItem(CLAVE_REGISTRO);
+  } catch {
+    // Sin acceso al almacenamiento.
+  }
 }
 
 /** El lavandero rechazado reemplaza solo los documentos que fallaron y vuelve a revisión. */
@@ -343,7 +381,7 @@ export function cambiarEstado(id: string, estado: EstadoPedido) {
   editarPedido(id, (p) => ({ ...p, estado, historial: [...p.historial, { estado, en: ahora() }] }));
 }
 
-export function registrarPeso(id: string, kgReales: number, fotoBalanza: string) {
+export function registrarPeso(id: string, kgReales: number, fotoBalanza: string, fotoRopa: string, danosPrevios: string) {
   const d = leer();
   editarPedido(id, (p) => {
     const cliente = d.clientes.find((c) => c.id === p.clienteId);
@@ -365,6 +403,8 @@ export function registrarPeso(id: string, kgReales: number, fotoBalanza: string)
       ...p,
       kgReales,
       fotoBalanza,
+      fotoRopa,
+      danosPrevios: danosPrevios || undefined,
       final,
       estado: "retirado",
       historial: [...p.historial, { estado: "retirado", en: ahora() }],

@@ -9,6 +9,9 @@ export const AJUSTES_INICIALES: Ajustes = {
   kmMaximo: 5,
 };
 
+/** Tarifa por kilo con que se muestran las ganancias de referencia a quien piensa registrarse (decisión de Bernardo, 14 dic 2026). */
+export const TARIFA_REFERENCIA = 2000;
+
 const clp = new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 });
 
 export function pesos(n: number) {
@@ -65,4 +68,9 @@ export function precioPorKilo(tarifaKg: number, comisionPct: number) {
 // Lo que recibe el lavandero: el lavado y el traslado (lo hace él).
 export function gananciaLavandero(p: Precio) {
   return p.lavado + p.traslado;
+}
+
+/** Precio de 6 kg con retiro y despacho en el tramo cercano: la referencia de la portada. */
+export function precioReferencia(tarifaKg: number, ajustes: Ajustes, kg = 6) {
+  return calcularPrecio({ kg, tarifaKg, entrega: "domicilio", km: 0, ajustes });
 }

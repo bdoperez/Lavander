@@ -1,4 +1,4 @@
-import type { Dia, Entrega, EstadoPedido, Lavandero, Pedido, Prenda } from "./tipos";
+import type { Dia, Entrega, EstadoPedido, Lavandero, NoAcepta, Pedido, Prenda } from "./tipos";
 
 export const PASOS: EstadoPedido[] = ["solicitado", "aceptado", "retirado", "lavando", "listo", "entregado"];
 
@@ -57,6 +57,17 @@ export const PRENDAS: { valor: Prenda; titulo: string; detalle: string }[] = [
 
 export function nombrePrenda(p: Prenda) {
   return PRENDAS.find((x) => x.valor === p)?.titulo ?? p;
+}
+
+export const NO_ACEPTA: { valor: NoAcepta; titulo: string }[] = [
+  { valor: "cuero", titulo: "Cuero y gamuza" },
+  { valor: "seda_lana", titulo: "Seda y lana delicada" },
+  { valor: "lavado_en_seco", titulo: "Prendas que dicen \"solo lavado en seco\"" },
+  { valor: "plumon", titulo: "Plumones y cubrecamas grandes" },
+];
+
+export function nombreNoAcepta(n: NoAcepta) {
+  return NO_ACEPTA.find((x) => x.valor === n)?.titulo ?? n;
 }
 
 export const DIAS: { valor: Dia; corto: string; largo: string }[] = [

@@ -19,6 +19,9 @@ export type Prenda = "diaria" | "sabanas_toallas" | "abrigos_delicadas";
 
 export type Documento = "fotoCedula" | "selfie" | "antecedentes";
 
+/** Ropa que un lavandero puede decidir no recibir. */
+export type NoAcepta = "cuero" | "seda_lana" | "lavado_en_seco" | "plumon";
+
 export type Dia = "lun" | "mar" | "mie" | "jue" | "vie" | "sab" | "dom";
 
 export type Sector = {
@@ -46,6 +49,10 @@ export type Lavandero = {
   fotoCedula?: string;
   selfie?: string;
   antecedentes?: string;
+  /** Foto que ven los clientes. La selfie de verificación la ve solo administración. */
+  fotoPerfil?: string;
+  /** Ropa que no recibe. */
+  noAcepta?: NoAcepta[];
   estado: EstadoRegistro;
   motivoRechazo?: string;
   /** Documentos que tiene que volver a subir tras un rechazo. */
@@ -95,6 +102,10 @@ export type Pedido = {
   final?: Precio;
   kgReales?: number;
   fotoBalanza?: string;
+  /** Foto de la ropa al recibirla, para que cliente y lavandero tengan la misma prueba. */
+  fotoRopa?: string;
+  /** Manchas o daños que la ropa ya traía, anotados por el lavandero al recibirla. */
+  danosPrevios?: string;
   pagado: boolean;
   estado: EstadoPedido;
   historial: CambioEstado[];

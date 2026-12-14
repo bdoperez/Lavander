@@ -10,7 +10,7 @@ import { MenuCuenta } from "@/components/MenuCuenta";
 import { Avatar } from "@/components/Marca";
 import { Aviso, BotonPrincipal, Campo, EnlaceContorno, Estrellas, IndicadorPasos, Opciones, Pagina } from "@/components/ui";
 import { borradorDe, guardarBorrador, promedio, resenasDe, useDatos } from "@/lib/datos";
-import { DIAS, PRENDAS, fechaLarga, franjas, nombrePrenda, proximosDias } from "@/lib/estados";
+import { DIAS, PRENDAS, fechaLarga, franjas, nombreNoAcepta, nombrePrenda, proximosDias } from "@/lib/estados";
 import { calcularPrecio, distanciaKm, kilos, pesos, tramoTraslado } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
 import type { Entrega, Lavandero, Prenda } from "@/lib/tipos";
@@ -56,6 +56,16 @@ function Verificaciones({ l }: { l: Lavandero }) {
         tono: "ok",
       });
   }
+  items.push({
+    titulo: "Tu ropa se lava sola",
+    detalle: `${nombre} lava la ropa de cada cliente por separado, nunca mezclada con la de otros.`,
+    tono: "ok",
+  });
+  items.push({
+    titulo: "Pesa y fotografía tu ropa al recibirla",
+    detalle: "Ves la foto de la ropa, la de la balanza y cualquier mancha o daño que ya traía, antes de que la lave.",
+    tono: "ok",
+  });
   items.push({
     titulo: "Responde por tu ropa si algo se daña o se pierde",
     detalle: `Si pasa algo, lo reportas en el pedido y ${nombre} se hace cargo.`,
@@ -215,7 +225,7 @@ export function PantallaLavandero() {
         {/* Perfil */}
         <section aria-label="Perfil del lavandero" className="tarjeta relative -mt-1 overflow-hidden px-4 pt-4 pb-4">
           <div className="flex items-center gap-4">
-            <Avatar nombre={l.nombre} foto={l.selfie} className="h-[4.5rem] w-[4.5rem] text-[1.75rem] ring-4 ring-sol-50" />
+            <Avatar nombre={l.nombre} foto={l.fotoPerfil} className="h-[4.5rem] w-[4.5rem] text-[1.75rem] ring-4 ring-sol-50" />
             <div className="min-w-0">
               <p className="font-display text-[1.75rem] leading-none text-lavanda tabular-nums">
                 {pesos(l.tarifaKg)}
@@ -261,6 +271,11 @@ export function PantallaLavandero() {
             })}
           </ul>
           {l.presentacion && <p className="mt-4 leading-snug text-tinta-2">“{l.presentacion}”</p>}
+          {l.noAcepta && l.noAcepta.length > 0 && (
+            <p className="mt-3 rounded-2xl bg-durazno-50 px-3.5 py-2.5 text-[0.9375rem] leading-snug">
+              <strong className="font-semibold">No recibe:</strong> {l.noAcepta.map(nombreNoAcepta).join(", ").toLowerCase()}.
+            </p>
+          )}
         </section>
 
         <Verificaciones l={l} />
@@ -283,7 +298,7 @@ export function PantallaLavandero() {
 
       {paso === 2 && (
         <div className="tarjeta -mt-1 flex items-center gap-3 px-4 py-3">
-          <Avatar nombre={l.nombre} foto={l.selfie} className="h-12 w-12 text-[1.25rem] ring-4 ring-sol-50" />
+          <Avatar nombre={l.nombre} foto={l.fotoPerfil} className="h-12 w-12 text-[1.25rem] ring-4 ring-sol-50" />
           <p className="min-w-0 flex-1 leading-snug">
             <span className="block font-bold">{kilos(kg)} con {nombre}</span>
             <span className="block text-[0.9375rem] text-tinta-2">{prendas.map(nombrePrenda).join(", ")}</span>
