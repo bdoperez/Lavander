@@ -1,5 +1,13 @@
-import { Pronto } from "@/components/Pronto";
+import type { Metadata } from "next";
+import { SoloNavegador } from "@/components/ui";
+import { PantallaPedir } from "./pantalla";
+
+export const metadata: Metadata = { title: "Pedir lavado · Lavander" };
 
 export default function Pedir() {
-  return <Pronto titulo="Pedir lavado" texto="Muy pronto podrás elegir un lavandero en Vitacura y pedir tu lavado aquí." />;
+  return (
+    <SoloNavegador>
+      <PantallaPedir />
+    </SoloNavegador>
+  );
 }
