@@ -1,4 +1,4 @@
-import type { Dia, Entrega, EstadoPedido, Lavandero, NoAcepta, Pedido, Prenda } from "./tipos";
+import type { Dia, Entrega, Equipo, EstadoPedido, Lavandero, NoAcepta, Pedido, Preferencia, Prenda } from "./tipos";
 
 export const PASOS: EstadoPedido[] = ["solicitado", "aceptado", "retirado", "lavando", "listo", "entregado"];
 
@@ -68,6 +68,28 @@ export const NO_ACEPTA: { valor: NoAcepta; titulo: string }[] = [
 
 export function nombreNoAcepta(n: NoAcepta) {
   return NO_ACEPTA.find((x) => x.valor === n)?.titulo ?? n;
+}
+
+export const EQUIPO: { valor: Equipo; titulo: string }[] = [
+  { valor: "lavadora", titulo: "Lavadora" },
+  { valor: "secadora", titulo: "Secadora" },
+  { valor: "tendedero", titulo: "Tendedero o lugar para secar" },
+  { valor: "plancha", titulo: "Plancha" },
+];
+
+export function nombreEquipo(e: Equipo) {
+  return EQUIPO.find((x) => x.valor === e)?.titulo ?? e;
+}
+
+export const PREFERENCIAS: { valor: Preferencia; titulo: string }[] = [
+  { valor: "sin_perfume", titulo: "Detergente sin perfume" },
+  { valor: "sin_suavizante", titulo: "Sin suavizante" },
+  { valor: "sin_secadora_delicadas", titulo: "Las delicadas sin secadora" },
+  { valor: "doblado_por_persona", titulo: "Doblar por persona de la casa" },
+];
+
+export function nombrePreferencia(p: Preferencia) {
+  return PREFERENCIAS.find((x) => x.valor === p)?.titulo ?? p;
 }
 
 export const DIAS: { valor: Dia; corto: string; largo: string }[] = [

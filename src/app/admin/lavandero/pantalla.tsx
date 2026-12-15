@@ -13,12 +13,21 @@ const MOTIVOS: { texto: string; documento: Documento }[] = [
   { texto: "La foto de la cédula no se lee.", documento: "fotoCedula" },
   { texto: "La selfie no coincide con la foto de la cédula.", documento: "selfie" },
   { texto: "El certificado de antecedentes no está vigente.", documento: "antecedentes" },
+  { texto: "La foto de perfil no muestra bien tu cara o no eres tú.", documento: "fotoPerfil" },
+];
+
+// La aprobación exige marcar cada control: así la revisión de identidad se hace de verdad, no de pasada.
+const CONTROLES = [
+  "La selfie y la foto de perfil son de la misma persona que la foto de la cédula.",
+  "El nombre y el RUT coinciden en la cédula, el certificado y el registro.",
+  "El certificado de antecedentes está vigente y lo revisé completo.",
 ];
 
 const DOCUMENTOS: { id: Documento; nombre: string }[] = [
   { id: "fotoCedula", nombre: "Foto de la cédula" },
   { id: "selfie", nombre: "Selfie" },
   { id: "antecedentes", nombre: "Certificado de antecedentes" },
+  { id: "fotoPerfil", nombre: "Foto de perfil" },
 ];
 
 export function PantallaRevision() {
@@ -30,6 +39,8 @@ export function PantallaRevision() {
   const [motivo, setMotivo] = useState("");
   const [corregir, setCorregir] = useState<Documento[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [revisado, setRevisado] = useState<number[]>([]);
+  const todoRevisado = revisado.length === CONTROLES.length;
 
   if (!d.sesion.admin || !l) {
     return (
@@ -43,6 +54,7 @@ export function PantallaRevision() {
     { src: l.fotoCedula, alt: `Cédula de ${l.nombre}`, titulo: "Cédula" },
     { src: l.selfie, alt: `Selfie de ${l.nombre}`, titulo: "Selfie" },
     { src: l.antecedentes, alt: `Certificado de antecedentes de ${l.nombre}`, titulo: "Antecedentes" },
+    { src: l.fotoPerfil, alt: `Foto de perfil de ${l.nombre}`, titulo: "Foto de perfil" },
   ];
 
   return (
@@ -68,7 +80,10 @@ export function PantallaRevision() {
             </BotonContorno>
             <BotonPrincipal
               type="button"
+              disabled={!todoRevisado}
+              bajada={todoRevisado ? undefined : "Marca los 3 controles para aprobar"}
               onClick={() => {
+                if (!todoRevisado) return;
                 revisarLavandero(l.id, true);
                 router.push("/admin");
               }}
@@ -79,8 +94,11 @@ export function PantallaRevision() {
         ))
       }
     >
-      <p className="leading-snug">Compara la selfie con la foto de la cédula y revisa que el nombre y el RUT coincidan con el certificado.</p>
-      <div className="mt-4 grid grid-cols-3 gap-3">
+      <p className="leading-snug">
+        Compara la selfie y la foto de perfil con la foto de la cédula, y revisa que el nombre y el RUT coincidan con el certificado. La
+        foto de perfil es la única que ven los clientes.
+      </p>
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {fotos.map((f) => (
           <figure key={f.titulo}>
             {f.src ? (
@@ -95,6 +113,28 @@ export function PantallaRevision() {
           </figure>
         ))}
       </div>
+
+      {l.estado === "en_revision" && (
+        <fieldset className="tarjeta mt-6 px-4 py-3">
+          <legend className="sr-only">Controles de identidad</legend>
+          <p className="font-bold">Antes de aprobar, confirma:</p>
+          <ul className="mt-2 flex flex-col">
+            {CONTROLES.map((c, i) => (
+              <li key={c}>
+                <label className="flex min-h-12 cursor-pointer items-start gap-3 py-2 leading-snug">
+                  <input
+                    type="checkbox"
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-lavanda"
+                    checked={revisado.includes(i)}
+                    onChange={() => setRevisado((r) => (r.includes(i) ? r.filter((x) => x !== i) : [...r, i]))}
+                  />
+                  <span>{c}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
+      )}
 
       <dl className="mt-6">
         <Fila etiqueta="Celular" valor={l.telefono || "—"} />

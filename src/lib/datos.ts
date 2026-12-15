@@ -50,6 +50,7 @@ function lavanderosDeEjemplo(): Lavandero[] {
     {
       ...base,
       id: "lav_carmen",
+      equipo: ["lavadora", "secadora", "tendedero"],
       nombre: "Carmen R.",
       sectorId: "santa-maria",
       presentacion: "Lavo en casa con lavadora y secadora de carga frontal. Doblo todo por tipo de prenda.",
@@ -64,6 +65,7 @@ function lavanderosDeEjemplo(): Lavandero[] {
     {
       ...base,
       id: "lav_jorge",
+      equipo: ["lavadora", "tendedero", "plancha"],
       nombre: "Jorge M.",
       sectorId: "vitacura-centro",
       presentacion: "Jubilado, con tiempo y mucho cuidado. Especialista en sábanas y toallas.",
@@ -78,6 +80,7 @@ function lavanderosDeEjemplo(): Lavandero[] {
     {
       ...base,
       id: "lav_francisca",
+      equipo: ["lavadora", "secadora"],
       nombre: "Francisca T.",
       sectorId: "lo-curro",
       presentacion: "Estoy en postnatal y lavo desde casa. Puedes dejar y retirar tu ropa aquí.",
@@ -92,6 +95,7 @@ function lavanderosDeEjemplo(): Lavandero[] {
     {
       ...base,
       id: "lav_patricio",
+      equipo: ["lavadora", "secadora", "plancha"],
       nombre: "Patricio A.",
       sectorId: "las-hualtatas",
       presentacion: "Abrigos y prendas delicadas con programa suave. Plancho camisas sin costo extra.",
@@ -163,6 +167,18 @@ function datosIniciales(): Datos {
   };
 }
 
+/** Datos guardados antes de un cambio: los lavanderos de ejemplo reciben los campos nuevos (como su equipo). */
+function completarEjemplos(d: Datos): Datos {
+  const base = lavanderosDeEjemplo();
+  return {
+    ...d,
+    lavanderos: d.lavanderos.map((l) => {
+      const ejemplo = l.ejemplo ? base.find((b) => b.id === l.id) : undefined;
+      return ejemplo && !l.equipo ? { ...l, equipo: ejemplo.equipo } : l;
+    }),
+  };
+}
+
 let cache: Datos | null = null;
 const oyentes = new Set<() => void>();
 
@@ -171,7 +187,7 @@ function leer(): Datos {
   try {
     const crudo = localStorage.getItem(CLAVE);
     const parsed = crudo ? (JSON.parse(crudo) as Datos) : null;
-    cache = parsed && parsed.version === VERSION ? parsed : datosIniciales();
+    cache = parsed && parsed.version === VERSION ? completarEjemplos(parsed) : datosIniciales();
   } catch {
     cache = datosIniciales();
   }
@@ -319,7 +335,8 @@ export function reenviarRegistro(id: string, nuevos: Partial<Pick<Lavandero, Doc
 
 // ---------- Pedidos ----------
 
-type DatosPedido = Pick<Pedido, "clienteId" | "lavanderoId" | "prendas" | "kgEstimados" | "entrega" | "fecha" | "franja" | "notas">;
+type DatosPedido = Pick<Pedido, "clienteId" | "lavanderoId" | "prendas" | "kgEstimados" | "entrega" | "fecha" | "franja" | "notas"> &
+  Partial<Pick<Pedido, "preferencias">>;
 
 function estimar(d: Datos, datos: DatosPedido) {
   const cliente = d.clientes.find((c) => c.id === datos.clienteId)!;
@@ -434,7 +451,7 @@ export function calificar(id: string, calificacion: number, resena: string) {
 }
 
 /** Deja listo un pedido igual al anterior (mismo lavandero, kilos, ropa y entrega) para elegir el día y pagar. */
-export function repetirPedido(id: string) {
+export function repetirPedido(id: string, fecha = "") {
   const p = leer().pedidos.find((x) => x.id === id);
   if (!p) return null;
   const borrador = borradorDe(leer(), p.clienteId, p.lavanderoId);
@@ -444,10 +461,46 @@ export function repetirPedido(id: string) {
     prendas: p.prendas,
     kgEstimados: p.kgReales ? Math.max(2, Math.round(p.kgReales)) : p.kgEstimados,
     entrega: p.entrega,
-    fecha: "",
+    fecha,
     franja: p.franja,
     notas: p.notas,
+    preferencias: p.preferencias,
   }, borrador?.id);
+}
+
+// ---------- Pago al lavandero ----------
+
+/** Horas que esperamos la confirmación del cliente antes de liberar el pago solo. */
+export const HORAS_CONFIRMAR = 48;
+
+/** El cliente confirma que recibió su ropa y está todo bien: el pago de ese lavado se libera al lavandero. */
+export function confirmarRecepcion(id: string) {
+  editarPedido(id, (p) => ({ ...p, recibidoConforme: p.recibidoConforme ?? ahora() }));
+}
+
+/** Cuándo se entregó la ropa (o el último cambio, en pedidos antiguos sin ese paso). */
+export function entregadoEn(p: Pedido) {
+  return p.historial.find((h) => h.estado === "entregado")?.en ?? p.historial[p.historial.length - 1]?.en ?? p.creadoEn;
+}
+
+export type EstadoPago = "retenido" | "en_reclamo" | "liberado";
+
+/**
+ * El pago queda retenido desde que el cliente paga. Se libera al lavandero, por cada lavado, cuando el cliente
+ * confirma que recibió todo bien, o solo si pasan 48 horas desde la entrega sin confirmación ni reclamo.
+ * Un reclamo abierto lo deja retenido hasta que administración lo cierra.
+ */
+export function estadoPago(d: Datos, p: Pedido, ahoraMs = Date.now()): EstadoPago {
+  const reclamo = d.reclamos.find((r) => r.pedidoId === p.id);
+  if (reclamo && !reclamo.resuelto) return "en_reclamo";
+  if (!["entregado", "calificado"].includes(p.estado)) return "retenido";
+  if (p.recibidoConforme || reclamo?.resuelto) return "liberado";
+  return ahoraMs - new Date(entregadoEn(p)).getTime() >= HORAS_CONFIRMAR * 3_600_000 ? "liberado" : "retenido";
+}
+
+/** Hasta cuándo esperamos la confirmación del cliente antes de liberar el pago. */
+export function liberacionAutomatica(p: Pedido) {
+  return new Date(new Date(entregadoEn(p)).getTime() + HORAS_CONFIRMAR * 3_600_000);
 }
 
 // ---------- Reclamos ----------

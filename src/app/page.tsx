@@ -15,11 +15,18 @@ const ROPA: { titulo: string; fondo: string; dibujo: ReactNode }[] = [
 const PASOS = [
   { titulo: "Pides y ves el precio", texto: "Eliges un lavandero cerca de ti y sabes cuánto pagas antes de confirmar." },
   { titulo: "Un lavandero lava tu ropa", texto: "La pesa y fotografía al recibirla, la lava sola, y ves cada paso en la app." },
-  { titulo: "Vuelve lista para guardar", texto: "Lavada, seca y doblada, en el día y hora que acordaron." },
+  { titulo: "Vuelve lista para guardar", texto: "Lavada, seca y doblada. Confirmas que llegó bien y recién ahí le pagamos al lavandero." },
+];
+
+const SI_ALGO_SALE_MAL = [
+  "Lo reportas desde el pedido, en la app.",
+  "Revisamos las fotos que el lavandero tomó al recibir tu ropa y lo vemos con él o ella.",
+  "Mientras lo resolvemos, tu pago queda retenido.",
+  "Si una prenda se dañó o se perdió en el lavado, el lavandero responde por ella.",
 ];
 
 const CONTROLES = [
-  { titulo: "Cédula y selfie", texto: "Comparamos su cara con la foto de su cédula." },
+  { titulo: "Identidad comprobada", texto: "Comparamos su selfie y su foto de perfil con su cédula." },
   { titulo: "Antecedentes al día", texto: "Nos entrega su certificado de antecedentes vigente." },
   { titulo: "Aprobación uno a uno", texto: "Revisamos cada registro antes de que reciba pedidos." },
   { titulo: "Reseñas de clientes", texto: "Solo opinan quienes ya le dejaron su ropa." },
@@ -115,6 +122,10 @@ export default function Bienvenida() {
           </ul>
           <div className="mt-3 flex flex-col gap-2.5 rounded-2xl bg-lavanda-50 px-4 py-3 text-[0.9375rem] leading-snug">
             <p>
+              <strong className="font-bold">Tu pago queda protegido.</strong> Se lo entregamos al lavandero solo cuando confirmas que
+              recibiste tu ropa y está todo bien.
+            </p>
+            <p>
               <strong className="font-bold">Tu ropa se lava sola.</strong> Nunca se mezcla con la de otros clientes.
             </p>
             <p>
@@ -122,6 +133,22 @@ export default function Bienvenida() {
               daño que ya traía, y se hace cargo si algo se daña o se pierde.
             </p>
           </div>
+        </section>
+
+        <section aria-labelledby="si-algo-sale-mal" className="mt-10">
+          <h2 id="si-algo-sale-mal" className="font-display text-[1.375rem] leading-tight">
+            Si algo sale mal
+          </h2>
+          <ol className="tarjeta mt-3 px-4 py-1">
+            {SI_ALGO_SALE_MAL.map((t, i) => (
+              <li key={t} className="flex gap-3 border-b border-tinta/6 py-3 leading-snug last:border-b-0">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-durazno-50 text-[0.875rem] font-extrabold tabular-nums">
+                  {i + 1}
+                </span>
+                <span className="pt-0.5 text-[0.9375rem]">{t}</span>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section aria-labelledby="ganar" className="relative mt-10 overflow-hidden rounded-[24px] bg-noche px-5 pt-5 pb-5 text-white">
@@ -132,7 +159,7 @@ export default function Bienvenida() {
                 ¿Quieres ganar lavando?
               </h2>
               <p className="mt-1.5 text-[0.9375rem] leading-snug text-white/80">
-                Lava desde tu casa, en tus horarios. Fijas tu tarifa y te quedas con todo lo que cobras por kilo.
+                Un ingreso desde tu casa, en tus horarios. Fijas tu tarifa, te quedas con todo lo que cobras por kilo y te pagamos cada lavado.
               </p>
             </div>
             <Lavadora className="-mt-2 -mr-3 h-24 w-24 shrink-0" />

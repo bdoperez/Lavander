@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { BotonContorno, BotonPrincipal, Campo, Pagina } from "@/components/ui";
-import { cambiarSesion, guardarAjustes, resolverReclamo, useDatos } from "@/lib/datos";
+import { cambiarSesion, estadoPago, guardarAjustes, resolverReclamo, useDatos } from "@/lib/datos";
 import { nombreEstado } from "@/lib/estados";
-import { pesos } from "@/lib/precios";
+import { gananciaLavandero, pesos } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
 import type { Ajustes, Reclamo } from "@/lib/tipos";
 
@@ -28,6 +28,10 @@ export function PantallaAdmin() {
   const pagados = d.pedidos.filter((p) => p.pagado && !["rechazado", "cancelado"].includes(p.estado));
   const total = pagados.reduce((s, p) => s + (p.final ?? p.estimado).total, 0);
   const servicio = pagados.reduce((s, p) => s + (p.final ?? p.estimado).servicio, 0);
+  // Lo que corresponde a los lavanderos: retenido hasta que el cliente confirma, o liberado.
+  const aLavanderos = pagados.map((p) => ({ monto: gananciaLavandero(p.final ?? p.estimado), estado: estadoPago(d, p) }));
+  const retenido = aLavanderos.filter((x) => x.estado !== "liberado").reduce((s, x) => s + x.monto, 0);
+  const liberado = aLavanderos.filter((x) => x.estado === "liberado").reduce((s, x) => s + x.monto, 0);
   const recientes = d.pedidos
     .filter((p) => p.pagado)
     .sort((a, b) => b.creadoEn.localeCompare(a.creadoEn))
@@ -40,6 +44,10 @@ export function PantallaAdmin() {
         <Cifra valor={pesos(total)} etiqueta="Pagado por clientes" borde chico />
         <Cifra valor={pesos(servicio)} etiqueta="Servicio Lavander" borde chico />
       </div>
+      <p className="mt-3 text-[0.9375rem] leading-snug text-tinta-2">
+        Pagos a lavanderos: <strong className="font-semibold text-tinta">{pesos(retenido)}</strong> retenidos hasta que el cliente confirme
+        y <strong className="font-semibold text-tinta">{pesos(liberado)}</strong> liberados.
+      </p>
 
       <section aria-labelledby="por-aprobar" className="mt-8">
         <h2 id="por-aprobar" className="font-display text-[1.25rem] leading-tight">
@@ -167,6 +175,7 @@ function ReclamoAbierto({ reclamo: r }: { reclamo: Reclamo }) {
         <Campo etiqueta="Cómo se resolvió" error={error}>
           {(pr) => <textarea {...pr} rows={2} value={respuesta} onChange={(e) => setRespuesta(e.target.value)} />}
         </Campo>
+        <p className="text-[0.875rem] leading-snug text-tinta-2">Mientras esté abierto, el pago al lavandero queda retenido. Al marcarlo resuelto, se libera.</p>
         <BotonContorno type="submit" className="self-start">
           Marcar resuelto
         </BotonContorno>

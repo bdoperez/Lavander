@@ -10,10 +10,10 @@ import { MenuCuenta } from "@/components/MenuCuenta";
 import { Avatar } from "@/components/Marca";
 import { Aviso, BotonPrincipal, Campo, EnlaceContorno, Estrellas, IndicadorPasos, Opciones, Pagina } from "@/components/ui";
 import { borradorDe, guardarBorrador, promedio, resenasDe, useDatos } from "@/lib/datos";
-import { DIAS, PRENDAS, fechaLarga, franjas, nombreNoAcepta, nombrePrenda, proximosDias } from "@/lib/estados";
+import { DIAS, PREFERENCIAS, PRENDAS, fechaLarga, franjas, nombreEquipo, nombreNoAcepta, nombrePrenda, proximosDias } from "@/lib/estados";
 import { calcularPrecio, distanciaKm, kilos, pesos, tramoTraslado } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
-import type { Entrega, Lavandero, Prenda } from "@/lib/tipos";
+import type { Entrega, Lavandero, Preferencia, Prenda } from "@/lib/tipos";
 
 // Cantidades que la gente reconoce sin saber cuánto pesa su ropa.
 const CANTIDADES = [
@@ -56,6 +56,11 @@ function Verificaciones({ l }: { l: Lavandero }) {
         tono: "ok",
       });
   }
+  items.push({
+    titulo: "Tu pago queda protegido",
+    detalle: `Le entregamos el pago a ${nombre} cuando confirmas que recibiste tu ropa y está todo bien. Si hay un problema, lo reportas y el pago espera.`,
+    tono: "ok",
+  });
   items.push({
     titulo: "Tu ropa se lava sola",
     detalle: `${nombre} lava la ropa de cada cliente por separado, nunca mezclada con la de otros.`,
@@ -113,6 +118,7 @@ export function PantallaLavandero() {
   const [fecha, setFecha] = useState(() => borrador?.fecha ?? "");
   const [franja, setFranja] = useState(() => borrador?.franja ?? "");
   const [notas, setNotas] = useState(() => borrador?.notas ?? "");
+  const [preferencias, setPreferencias] = useState<Preferencia[]>(() => borrador?.preferencias ?? []);
   const [intento, setIntento] = useState(false);
 
   if (!l || !cliente) {
@@ -142,6 +148,9 @@ export function PantallaLavandero() {
   const franjaOk = horarios.includes(franja) ? franja : "";
   const resenas = resenasDe(d, l.id);
   const prom = promedio(d, l.id);
+  const entregados = d.pedidos.filter((p) => p.lavanderoId === l.id && ["entregado", "calificado"].includes(p.estado)).length;
+  // Primera vez: le sugerimos partir con poco, para probar sin arriesgar mucha ropa.
+  const primeraVez = !d.pedidos.some((p) => p.clienteId === cliente?.id && p.pagado);
 
   const errores = {
     prendas: prendas.length === 0 ? "Elige al menos un tipo de ropa." : null,
@@ -185,6 +194,7 @@ export function PantallaLavandero() {
         fecha: fechaOk,
         franja: franjaOk,
         notas: notas.trim(),
+        preferencias,
       },
       borrador?.id,
     );
@@ -248,7 +258,7 @@ export function PantallaLavandero() {
           <div className="mt-4 grid grid-cols-3 gap-2 text-center">
             {[
               ["Sector", sector(l.sectorId).nombre],
-              ["Al día", `hasta ${l.kgPorDia} kg`],
+              ["Entregados", entregados === 1 ? "1 pedido" : `${entregados} pedidos`],
               ["Horario", `${l.horaDesde} a ${l.horaHasta}`],
             ].map(([t, v]) => (
               <div key={t} className="rounded-2xl bg-superficie px-2 py-2.5">
@@ -271,6 +281,14 @@ export function PantallaLavandero() {
             })}
           </ul>
           {l.presentacion && <p className="mt-4 leading-snug text-tinta-2">“{l.presentacion}”</p>}
+          <p className="mt-3 text-[0.9375rem] leading-snug">
+            {l.equipo && l.equipo.length > 0 && (
+              <>
+                <strong className="font-semibold">Lava con:</strong> {l.equipo.map(nombreEquipo).join(", ").toLowerCase()}.{" "}
+              </>
+            )}
+            Recibe hasta {l.kgPorDia} kg al día.
+          </p>
           {l.noAcepta && l.noAcepta.length > 0 && (
             <p className="mt-3 rounded-2xl bg-durazno-50 px-3.5 py-2.5 text-[0.9375rem] leading-snug">
               <strong className="font-semibold">No recibe:</strong> {l.noAcepta.map(nombreNoAcepta).join(", ").toLowerCase()}.
@@ -316,7 +334,7 @@ export function PantallaLavandero() {
           <h2 className="mt-2 font-display text-[1.375rem] leading-tight">{paso === 1 ? "¿Qué lavas?" : "¿Cuándo?"}</h2>
           {borrador && (
             <p className="mt-2 rounded-2xl bg-lavanda-50 px-4 py-3 text-[0.9375rem] leading-snug">
-              {borrador.fecha
+              {borrador.fecha && params.get("repetir") !== "1"
                 ? "Seguimos con el pedido que dejaste sin pagar. Cambia lo que quieras y lo actualizamos."
                 : "Copiamos tu pedido anterior. Revisa el día y la hora, y pagas en el paso siguiente."}
             </p>
@@ -328,6 +346,11 @@ export function PantallaLavandero() {
             <fieldset>
               <legend className="font-bold">¿Cuánta ropa, más o menos?</legend>
               <p className="mt-0.5 text-[0.9375rem] leading-snug text-tinta-2">Elige lo que se parece más. No tiene que ser exacto: se cobra el peso real, con foto de la balanza.</p>
+              {primeraVez && (
+                <p className="mt-2 rounded-2xl bg-sol-50 px-3.5 py-2.5 text-[0.9375rem] leading-snug">
+                  <strong className="font-semibold">¿Primera vez?</strong> Puedes partir con una bolsa chica para conocer a {nombre} antes de mandarle más ropa.
+                </p>
+              )}
               <div className="mt-3 grid grid-cols-3 gap-2">
                 {CANTIDADES.map((c) => {
                   const elegida = kg === c.kg;
@@ -401,6 +424,14 @@ export function PantallaLavandero() {
               />
               {intento && errores.prendas && <p className="mt-1.5 font-semibold text-error">{errores.prendas}</p>}
             </div>
+
+            <Opciones<Preferencia>
+              leyenda="¿Algún cuidado especial? (opcional)"
+              multiple
+              valor={preferencias}
+              opciones={PREFERENCIAS}
+              onChange={(v) => setPreferencias((ps) => (ps.includes(v) ? ps.filter((x) => x !== v) : [...ps, v]))}
+            />
 
           </>
         )}

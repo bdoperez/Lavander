@@ -20,6 +20,12 @@ const DECIDES = [
 
 const NECESITAS = ["Lavadora", "Un lugar para secar la ropa", "Una balanza para pesarla", "Un celular con cámara"];
 
+const PAGO = [
+  ["Te pagamos cada lavado,", "no a fin de mes."],
+  ["El cliente paga al pedir.", "Ese pago queda guardado y no depende de que te pague a ti."],
+  ["Se libera cuando el cliente confirma", "que recibió todo bien, o solo a las 48 horas de la entrega si no responde ni reporta un problema."],
+];
+
 const PROTECCION = [
   ["Fotos al recibir la ropa.", "Pesas y fotografías la ropa, y anotas las manchas o daños que ya traía. Así nadie te culpa por eso."],
   ["Eliges qué ropa no recibes,", "como cuero o prendas que solo se lavan en seco."],
@@ -40,7 +46,7 @@ export function PresentacionLavandero() {
     <Pagina
       tono="noche"
       titulo="Gana lavando desde tu casa"
-      bajada="Un ingreso en tus horarios: lavas, secas y doblas ropa de personas de Vitacura."
+      bajada="Un ingreso desde tu casa, en tus horarios: lavas, secas y doblas ropa de personas de Vitacura."
       volver={{ href: "/", texto: "Portada" }}
       menu={<MenuCuenta />}
       ilustracion={<Lavadora className="h-24 w-24" />}
@@ -81,6 +87,7 @@ export function PresentacionLavandero() {
         {d.ajustes.comisionPct}%) la paga el cliente, aparte.
       </p>
 
+      <Lista titulo="Cómo y cuándo te pagamos" items={PAGO} />
       <Lista titulo="Tú decides" items={DECIDES} />
       <Lista titulo="Cómo te proteges" items={PROTECCION} />
 
@@ -97,10 +104,15 @@ export function PresentacionLavandero() {
           ))}
         </ul>
         <p className="mt-3 text-[0.9375rem] leading-snug text-tinta-2">
-          Para registrarte te pedimos tu cédula, una selfie y tu certificado de antecedentes. Los ve solo administración, y revisamos cada
-          registro antes de que recibas pedidos.
+          Para registrarte te pedimos tu cédula, una selfie, tu certificado de antecedentes y una foto de perfil. Los documentos los ve
+          solo administración; tus clientes ven tu nombre y tu foto. Revisamos cada registro antes de que recibas pedidos.
         </p>
       </section>
+
+      <p className="mt-8 leading-snug text-tinta-2">
+        Lavander es para quien quiere sumar un ingreso sin salir de casa: si cuidas a tus hijos, estás en postnatal, te jubilaste o
+        quieres usar mejor tu tiempo. Tú pones el cuidado; nosotros te traemos los clientes y el pago.
+      </p>
     </Pagina>
   );
 }

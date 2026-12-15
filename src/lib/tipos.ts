@@ -17,10 +17,16 @@ export type Entrega = "domicilio" | "en_casa_del_lavandero";
 
 export type Prenda = "diaria" | "sabanas_toallas" | "abrigos_delicadas";
 
-export type Documento = "fotoCedula" | "selfie" | "antecedentes";
+export type Documento = "fotoCedula" | "selfie" | "antecedentes" | "fotoPerfil";
 
 /** Ropa que un lavandero puede decidir no recibir. */
 export type NoAcepta = "cuero" | "seda_lana" | "lavado_en_seco" | "plumon";
+
+/** Lo que el lavandero tiene para lavar en su casa. */
+export type Equipo = "lavadora" | "secadora" | "plancha" | "tendedero";
+
+/** Cuidados que el cliente puede pedir en cada pedido. */
+export type Preferencia = "sin_perfume" | "sin_suavizante" | "sin_secadora_delicadas" | "doblado_por_persona";
 
 export type Dia = "lun" | "mar" | "mie" | "jue" | "vie" | "sab" | "dom";
 
@@ -53,6 +59,10 @@ export type Lavandero = {
   fotoPerfil?: string;
   /** Ropa que no recibe. */
   noAcepta?: NoAcepta[];
+  /** Lo que tiene para lavar; se muestra en su perfil. */
+  equipo?: Equipo[];
+  /** Meta de ganancia semanal que eligió, para ver su avance en el panel. */
+  metaSemanal?: number;
   estado: EstadoRegistro;
   motivoRechazo?: string;
   /** Documentos que tiene que volver a subir tras un rechazo. */
@@ -98,6 +108,8 @@ export type Pedido = {
   fecha: string;
   franja: string;
   notas: string;
+  /** Cuidados que pidió el cliente. */
+  preferencias?: Preferencia[];
   estimado: Precio;
   final?: Precio;
   kgReales?: number;
@@ -115,6 +127,8 @@ export type Pedido = {
   vistoCliente?: string;
   /** Cuándo el cliente pagó la diferencia por peso (solo si pesó más). */
   diferenciaPagada?: string;
+  /** Cuándo el cliente confirmó que recibió su ropa y está todo bien: libera el pago al lavandero. */
+  recibidoConforme?: string;
   creadoEn: string;
 };
 

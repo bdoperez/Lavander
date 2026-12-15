@@ -5,8 +5,8 @@ import { useState } from "react";
 import { IndicePedido } from "@/components/IndicePedido";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { Aviso, BotonContorno, BotonPrincipal, Campo, CampoFoto, EnlaceContorno, Fila, Pagina } from "@/components/ui";
-import { cambiarEstado, diferenciaDe, faltaPagarDiferencia, registrarPeso, useDatos } from "@/lib/datos";
-import { cuando, fechaLarga, listaEstimada, nombrePrenda, plazoAceptar, plazoVencido, siguientePaso } from "@/lib/estados";
+import { cambiarEstado, diferenciaDe, estadoPago, faltaPagarDiferencia, liberacionAutomatica, registrarPeso, useDatos } from "@/lib/datos";
+import { cuando, fechaLarga, listaEstimada, nombrePreferencia, nombrePrenda, plazoAceptar, plazoVencido, siguientePaso } from "@/lib/estados";
 import { gananciaLavandero, kilos, pesos } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
 
@@ -183,6 +183,25 @@ export function PantallaPedidoLavandero() {
         </div>
       )}
 
+      {["entregado", "calificado"].includes(p.estado) && (
+        <div className="mt-6">
+          {(() => {
+            const pago = estadoPago(d, p);
+            const monto = pesos(gananciaLavandero(precio));
+            if (pago === "liberado")
+              return <Aviso tono="exito">Tu pago de {monto} por este lavado está liberado{p.recibidoConforme ? ": el cliente confirmó que recibió todo bien" : ""}.</Aviso>;
+            if (pago === "en_reclamo")
+              return <Aviso tono="alerta">El cliente reportó un problema. Tu pago de {monto} espera mientras lo revisamos contigo, con las fotos que tomaste al recibir la ropa.</Aviso>;
+            return (
+              <Aviso>
+                Tu pago de {monto} se libera cuando el cliente confirme que recibió todo bien, o {cuando(liberacionAutomatica(p))} si no responde
+                ni reporta un problema.
+              </Aviso>
+            );
+          })()}
+        </div>
+      )}
+
       {p.calificacion && (
         <div className="mt-6">
           <Aviso tono="exito">
@@ -200,6 +219,7 @@ export function PantallaPedidoLavandero() {
           {p.entrega === "domicilio" && c && verContacto && <Fila etiqueta="Dirección" valor={c.direccion} />}
           {c && verContacto && <Fila etiqueta="Celular" valor={c.telefono} />}
           <Fila etiqueta="Ropa" valor={p.prendas.map(nombrePrenda).join(", ")} />
+          {p.preferencias && p.preferencias.length > 0 && <Fila etiqueta="Cuidados" valor={p.preferencias.map(nombrePreferencia).join(", ")} />}
           <Fila etiqueta={`Lavado (${kilos(precio.kg)} × ${pesos(precio.tarifaKg)})`} valor={pesos(precio.lavado)} />
           <Fila etiqueta="Retiro y despacho" valor={precio.traslado ? pesos(precio.traslado) : "No aplica"} />
           <Fila etiqueta={p.final ? "Ganas" : "Ganas (estimado)"} valor={pesos(gananciaLavandero(precio))} fuerte />

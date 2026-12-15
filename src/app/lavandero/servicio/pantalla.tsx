@@ -6,8 +6,8 @@ import { MenuCuenta } from "@/components/MenuCuenta";
 import { SelectorDias } from "@/components/SelectorDias";
 import { BotonPrincipal, Campo, CampoFoto, EnlaceContorno, Opciones, Pagina } from "@/components/ui";
 import { editarLavandero, useDatos } from "@/lib/datos";
-import { minutosEntre, NO_ACEPTA } from "@/lib/estados";
-import type { Dia, Lavandero, NoAcepta } from "@/lib/tipos";
+import { EQUIPO, minutosEntre, NO_ACEPTA } from "@/lib/estados";
+import type { Dia, Equipo, Lavandero, NoAcepta } from "@/lib/tipos";
 
 export function PantallaServicio() {
   const d = useDatos();
@@ -33,6 +33,7 @@ function Formulario({ l }: { l: Lavandero }) {
   const [presentacion, setPresentacion] = useState(l.presentacion);
   const [noAcepta, setNoAcepta] = useState<NoAcepta[]>(l.noAcepta ?? []);
   const [fotoPerfil, setFotoPerfil] = useState(l.fotoPerfil);
+  const [equipo, setEquipo] = useState<Equipo[]>(l.equipo ?? []);
   const [intento, setIntento] = useState(false);
 
   const t = Number(tarifa);
@@ -80,6 +81,7 @@ function Formulario({ l }: { l: Lavandero }) {
             presentacion: presentacion.trim(),
             noAcepta,
             fotoPerfil,
+            equipo,
           });
           router.push("/lavandero");
         }}
@@ -118,9 +120,16 @@ function Formulario({ l }: { l: Lavandero }) {
           onChange={(v) => setNoAcepta((n) => (n.includes(v) ? n.filter((x) => x !== v) : [...n, v]))}
           opciones={NO_ACEPTA.map((x) => ({ valor: x.valor, titulo: x.titulo }))}
         />
+        <Opciones<Equipo>
+          multiple
+          leyenda="¿Con qué lavas?"
+          valor={equipo}
+          onChange={(v) => setEquipo((n) => (n.includes(v) ? n.filter((x) => x !== v) : [...n, v]))}
+          opciones={EQUIPO}
+        />
         <CampoFoto
           etiqueta="Foto de perfil"
-          ayuda="Es la que ven los clientes. Si no subes una, mostramos tus iniciales."
+          ayuda="La ven tus clientes junto a tu nombre, para saber quién lava su ropa. De frente y con buena luz."
           camara="user"
           valor={fotoPerfil}
           onChange={setFotoPerfil}

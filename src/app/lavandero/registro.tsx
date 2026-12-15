@@ -9,9 +9,9 @@ import { BotonContorno, BotonPrincipal, Campo, CampoFoto, Opciones, Pagina } fro
 import { borrarRegistroGuardado, guardarRegistro, leerRegistroGuardado, registrarLavandero, useDatos } from "@/lib/datos";
 import { calcularPrecio, gananciaLavandero, pesos, TARIFA_REFERENCIA } from "@/lib/precios";
 import { correoValido, formatearRut, rutValido, telefonoValido } from "@/lib/rut";
-import { minutosEntre, NO_ACEPTA } from "@/lib/estados";
+import { EQUIPO, minutosEntre, NO_ACEPTA } from "@/lib/estados";
 import { SECTORES } from "@/lib/sectores";
-import type { Dia, NoAcepta } from "@/lib/tipos";
+import type { Dia, Equipo, NoAcepta } from "@/lib/tipos";
 
 // De menos a más esfuerzo: primero lo que gana, al final los documentos.
 const PASOS = ["Tu servicio", "Tus datos", "Identidad", "Compromiso"];
@@ -36,6 +36,7 @@ type Guardado = Partial<{
   hasta: string;
   presentacion: string;
   noAcepta: NoAcepta[];
+  equipo: Equipo[];
 }>;
 
 export function Registro() {
@@ -65,6 +66,7 @@ export function Registro() {
   const [hasta, setHasta] = useState(g.hasta ?? "18:00");
   const [presentacion, setPresentacion] = useState(g.presentacion ?? "");
   const [noAcepta, setNoAcepta] = useState<NoAcepta[]>(g.noAcepta ?? []);
+  const [equipo, setEquipo] = useState<Equipo[]>(g.equipo ?? ["lavadora"]);
 
   const [compromiso, setCompromiso] = useState(false);
 
@@ -72,9 +74,9 @@ export function Registro() {
   useEffect(() => {
     guardarRegistro({
       paso, nombre, rut, telefono, correo, sectorId, direccion, fotoCedula, selfie, antecedentes, fotoPerfil,
-      tarifa, kgPorDia, haceRetiro, dias, desde, hasta, presentacion, noAcepta,
+      tarifa, kgPorDia, haceRetiro, dias, desde, hasta, presentacion, noAcepta, equipo,
     } satisfies Guardado);
-  }, [paso, nombre, rut, telefono, correo, sectorId, direccion, fotoCedula, selfie, antecedentes, fotoPerfil, tarifa, kgPorDia, haceRetiro, dias, desde, hasta, presentacion, noAcepta]);
+  }, [paso, nombre, rut, telefono, correo, sectorId, direccion, fotoCedula, selfie, antecedentes, fotoPerfil, tarifa, kgPorDia, haceRetiro, dias, desde, hasta, presentacion, noAcepta, equipo]);
 
   const tarifaN = Number(tarifa);
   const kgN = Number(kgPorDia);
@@ -102,6 +104,7 @@ export function Registro() {
       fotoCedula: !fotoCedula ? "Falta la foto del frente de tu cédula." : null,
       selfie: !selfie ? "Falta tu selfie." : null,
       antecedentes: !antecedentes ? "Falta tu certificado de antecedentes." : null,
+      fotoPerfil: !fotoPerfil ? "Falta tu foto de perfil: los clientes quieren ver quién lava su ropa." : null,
     },
     { compromiso: !compromiso ? "Para recibir pedidos tienes que aceptar este compromiso." : null },
   ];
@@ -141,6 +144,7 @@ export function Registro() {
       antecedentes,
       fotoPerfil,
       noAcepta,
+      equipo,
     });
     borrarRegistroGuardado();
     window.scrollTo({ top: 0 });
@@ -224,7 +228,14 @@ export function Registro() {
               opciones={NO_ACEPTA.map((x) => ({ valor: x.valor, titulo: x.titulo }))}
             />
             <p className="-mt-3 text-[0.9375rem] leading-snug text-tinta-2">Los clientes lo ven en tu perfil antes de pedir.</p>
-            <Campo etiqueta="Preséntate (opcional)" ayuda="Qué equipo tienes y en qué eres buena o bueno.">
+            <Opciones<Equipo>
+              multiple
+              leyenda="¿Con qué lavas?"
+              valor={equipo}
+              onChange={(v) => setEquipo((n) => (n.includes(v) ? n.filter((x) => x !== v) : [...n, v]))}
+              opciones={EQUIPO}
+            />
+            <Campo etiqueta="Preséntate (opcional)" ayuda="Cómo lavas, qué cuidas y en qué eres buena o bueno.">
               {(p) => <textarea {...p} maxLength={200} value={presentacion} onChange={(e) => setPresentacion(e.target.value)} />}
             </Campo>
           </>
@@ -269,8 +280,8 @@ export function Registro() {
         {paso === 2 && (
           <>
             <p className="leading-snug">
-              Los clientes le entregan su ropa a alguien que no conocen. Con estos documentos saben que eres quien dices ser. Solo los ve
-              administración, nunca los clientes.
+              Los clientes le entregan su ropa a alguien que no conocen. Con estos documentos comprobamos que eres quien dices ser. La
+              cédula, la selfie y el certificado los ve solo administración. Tu foto de perfil y tu nombre los ven tus clientes.
             </p>
             <CampoFoto etiqueta="Frente de tu cédula" ayuda="Que se lean tu nombre, RUT y foto." valor={fotoCedula} onChange={setFotoCedula} error={ver("fotoCedula")} />
             <CampoFoto etiqueta="Selfie" ayuda="De frente y con buena luz: la comparamos con la foto de tu cédula." camara="user" valor={selfie} onChange={setSelfie} error={ver("selfie")} />
@@ -282,11 +293,12 @@ export function Registro() {
               error={ver("antecedentes")}
             />
             <CampoFoto
-              etiqueta="Foto de perfil (opcional)"
-              ayuda="Es la que ven los clientes en tu perfil. Si no subes una, mostramos tus iniciales."
+              etiqueta="Foto de perfil"
+              ayuda="La ven tus clientes junto a tu nombre, para saber quién lava su ropa. De frente, con buena luz y solo tú. Revisamos que seas la misma persona de tu cédula."
               camara="user"
               valor={fotoPerfil}
               onChange={setFotoPerfil}
+              error={ver("fotoPerfil")}
             />
           </>
         )}

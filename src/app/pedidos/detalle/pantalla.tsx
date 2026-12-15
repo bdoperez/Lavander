@@ -9,16 +9,19 @@ import { Aviso, BotonContorno, BotonPrincipal, Campo, EnlaceContorno, Fila, Opci
 import {
   calificar,
   cambiarEstado,
+  confirmarRecepcion,
   crearReclamo,
   diferenciaDe,
+  estadoPago,
   faltaPagarDiferencia,
+  liberacionAutomatica,
   marcarVisto,
   pagarDiferencia,
   repetirPedido,
   tieneNovedad,
   useDatos,
 } from "@/lib/datos";
-import { cuando, fechaLarga, listaEstimada, nombrePrenda, plazoAceptar, plazoVencido } from "@/lib/estados";
+import { cuando, fechaLarga, listaEstimada, nombrePreferencia, nombrePrenda, plazoAceptar, plazoVencido, proximosDias } from "@/lib/estados";
 import { kilos, pesos } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
 
@@ -59,6 +62,9 @@ export function PantallaDetalle() {
   const porPagar = faltaPagarDiferencia(p);
   const difKg = p.kgReales !== undefined ? Math.round((p.kgReales - p.kgEstimados) * 10) / 10 : 0;
   const reclamo = d.reclamos.find((r) => r.pedidoId === p.id);
+  // Para repetir: el mismo día de la semana en que pidió, si el lavandero trabaja ese día en los próximos 7 días.
+  const diaSemana = new Date(`${p.fecha}T12:00:00`).getDay();
+  const mismoDia = proximosDias(l, 7).find((x) => new Date(`${x.valor}T12:00:00`).getDay() === diaSemana);
   const verDireccion = p.entrega === "en_casa_del_lavandero" && ["aceptado", "retirado", "lavando", "listo"].includes(p.estado);
 
   return (
@@ -96,6 +102,34 @@ export function PantallaDetalle() {
             ¡Tu ropa está lista para guardar!
           </h2>
           <p className="mt-1 leading-snug">Gracias por confiar en {nombreL}.</p>
+
+          {/* El pago al lavandero se libera con esta confirmación: por eso va antes de las estrellas. */}
+          {!p.recibidoConforme && !reclamo && estadoPago(d, p) === "retenido" && (
+            <div className="mt-4 rounded-2xl bg-white px-4 py-4">
+              <p className="font-bold">¿Recibiste tu ropa y está todo bien?</p>
+              <p className="mt-1 text-[0.9375rem] leading-snug text-tinta-2">
+                Al confirmar, le entregamos el pago a {nombreL}. Si no confirmas ni reportas un problema, se lo entregamos{" "}
+                {cuando(liberacionAutomatica(p))}.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <BotonContorno className="bg-white" onClick={() => confirmarRecepcion(p.id)}>
+                  Sí, recibí todo bien
+                </BotonContorno>
+                <BotonContorno
+                  className="bg-white"
+                  onClick={() => {
+                    setReclamando(true);
+                    document.getElementById("problema")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  }}
+                >
+                  Hay un problema
+                </BotonContorno>
+              </div>
+            </div>
+          )}
+          {p.recibidoConforme && (
+            <p className="mt-3 text-[0.9375rem] leading-snug">Confirmaste que recibiste todo bien. Le entregamos el pago a {nombreL}.</p>
+          )}
 
           {/* Un toque en una estrella ya guarda la nota; la reseña es opcional. */}
           <fieldset className="mt-4">
@@ -158,14 +192,15 @@ export function PantallaDetalle() {
 
           {l.estado === "aprobado" && l.disponible && (
             <div className="mt-5 border-t border-dashed border-tinta/15 pt-4">
-              <p className="font-bold">¿Repetir este pedido?</p>
+              <p className="font-bold">{mismoDia ? `¿Lo repetimos el ${mismoDia.titulo.toLowerCase()}?` : "¿Repetir este pedido?"}</p>
               <p className="mt-0.5 text-[0.9375rem] leading-snug text-tinta-2">
-                Con {nombreL}, {kilos(p.kgReales ? Math.max(2, Math.round(p.kgReales)) : p.kgEstimados)} y la misma ropa. Solo eliges el día y pagas.
+                Con {nombreL}, {kilos(p.kgReales ? Math.max(2, Math.round(p.kgReales)) : p.kgEstimados)}, la misma ropa y la misma hora.
+                Revisas y pagas; nunca te cobramos solo.
               </p>
               <BotonContorno
                 className="mt-3 bg-white"
                 onClick={() => {
-                  if (repetirPedido(p.id)) router.push(`/pedir/lavandero?id=${l.id}&paso=2`);
+                  if (repetirPedido(p.id, mismoDia?.valor)) router.push(`/pedir/lavandero?id=${l.id}&paso=2&repetir=1`);
                 }}
               >
                 Repetir con {nombreL}
@@ -268,7 +303,15 @@ export function PantallaDetalle() {
           <Fila etiqueta={p.final ? "Total final" : "Total estimado"} valor={pesos(precio.total)} fuerte />
           {porPagar && <Fila etiqueta="Ya pagaste" valor={pesos(p.estimado.total)} />}
         </dl>
+        {p.preferencias && p.preferencias.length > 0 && (
+          <p className="mt-3 text-[0.9375rem] leading-snug text-tinta-2">Cuidados que pediste: {p.preferencias.map(nombrePreferencia).join(", ").toLowerCase()}.</p>
+        )}
         {p.notas && <p className="mt-3 text-[0.9375rem] leading-snug text-tinta-2">Tus indicaciones: {p.notas}</p>}
+        {["solicitado", "aceptado", "retirado", "lavando", "listo"].includes(p.estado) && (
+          <p className="mt-3 text-[0.9375rem] leading-snug text-tinta-2">
+            Tu pago queda protegido: {nombreL} lo recibe cuando confirmas que te llegó todo bien.
+          </p>
+        )}
       </section>
 
       {p.estado === "solicitado" && (
@@ -305,7 +348,10 @@ export function PantallaDetalle() {
               {reclamo.resuelto ? (
                 <>Resolvimos tu reclamo: {reclamo.respuesta}</>
               ) : (
-                <>Recibimos tu reclamo ({reclamo.motivo.toLowerCase()}). Lo revisamos con {nombreL} y la respuesta aparece aquí.</>
+                <>
+                  Recibimos tu reclamo ({reclamo.motivo.toLowerCase()}). Revisamos las fotos del pedido y lo vemos con {nombreL}; la
+                  respuesta aparece aquí. Mientras tanto, el pago queda retenido.
+                </>
               )}
             </p>
           ) : reclamando ? (
@@ -333,7 +379,10 @@ export function PantallaDetalle() {
             </form>
           ) : (
             <>
-              <p className="mt-1 leading-snug">{nombreL} responde por tu ropa si algo se daña o se pierde.</p>
+              <p className="mt-1 leading-snug">
+                {nombreL} responde por tu ropa si algo se daña o se pierde. Si lo reportas, revisamos las fotos que tomó al recibirla,
+                lo vemos con {nombreL} y el pago queda retenido hasta resolverlo.
+              </p>
               <BotonContorno className="mt-3" onClick={() => setReclamando(true)}>
                 Reportar un problema
               </BotonContorno>
