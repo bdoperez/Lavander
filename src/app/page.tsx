@@ -48,6 +48,9 @@ export default function Bienvenida() {
             </span>
             <div className="flex items-center gap-2">
               <MarcaPrueba claro />
+              <Link href="/lavandero" className="presionable pildora min-h-8 bg-white/15 px-3 text-[0.875rem] text-white ring-1 ring-white/40">
+                Gana lavando
+              </Link>
               <Link href="/ingresar" className="presionable pildora min-h-8 bg-white px-3 text-[0.875rem] text-lavanda-oscura">
                 Ingresar
               </Link>
@@ -83,6 +86,17 @@ export default function Bienvenida() {
             <span className="mt-0.5 block text-[0.8125rem] font-medium opacity-80">Eliges lavandero y ves el total antes de pagar</span>
           </Link>
         </div>
+
+        <Link href="/lavandero" className="presionable tarjeta mt-3 flex items-center gap-3 px-3.5 py-3">
+          <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sol-50">
+            <Lavadora className="h-11 w-11" />
+          </span>
+          <span className="min-w-0 flex-1 leading-snug">
+            <strong className="block font-bold">¿Tienes lavadora? Gana lavando</strong>
+            <span className="block text-[0.875rem] text-tinta-2">Un ingreso desde tu casa, en tus horarios. Mira cuánto podrías ganar.</span>
+          </span>
+          <span aria-hidden="true" className="text-[1.5rem] leading-none text-lavanda">›</span>
+        </Link>
 
         <TiempoAhorrado />
 
