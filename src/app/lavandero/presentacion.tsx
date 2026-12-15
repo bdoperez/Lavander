@@ -23,7 +23,7 @@ const NECESITAS = ["Lavadora", "Un lugar para secar la ropa", "Una balanza para 
 const PAGO = [
   ["Te pagamos cada lavado,", "no a fin de mes."],
   ["El cliente paga al pedir.", "Ese pago queda guardado y no depende de que te pague a ti."],
-  ["Se libera cuando el cliente confirma", "que recibió todo bien, o solo a las 48 horas de la entrega si no responde ni reporta un problema."],
+  ["Se libera cuando el cliente confirma", "que recibió todo bien, o solo a las 24 horas de la entrega si no responde ni reporta un problema."],
 ];
 
 const PROTECCION = [

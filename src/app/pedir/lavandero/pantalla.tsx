@@ -8,8 +8,9 @@ import { Check } from "@/components/Check";
 import { Bolsa, Canasto } from "@/components/Ilustraciones";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { Avatar } from "@/components/Marca";
+import { SelloVerificado } from "@/components/Verificado";
 import { Aviso, BotonPrincipal, Campo, EnlaceContorno, Estrellas, IndicadorPasos, Opciones, Pagina } from "@/components/ui";
-import { borradorDe, guardarBorrador, promedio, resenasDe, useDatos } from "@/lib/datos";
+import { borradorDe, entregadosDe, guardarBorrador, promedio, resenasDe, useDatos } from "@/lib/datos";
 import { DIAS, PREFERENCIAS, PRENDAS, fechaLarga, franjas, nombreEquipo, nombreNoAcepta, nombrePrenda, proximosDias } from "@/lib/estados";
 import { calcularPrecio, distanciaKm, kilos, pesos, tramoTraslado } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
@@ -148,7 +149,7 @@ export function PantallaLavandero() {
   const franjaOk = horarios.includes(franja) ? franja : "";
   const resenas = resenasDe(d, l.id);
   const prom = promedio(d, l.id);
-  const entregados = d.pedidos.filter((p) => p.lavanderoId === l.id && ["entregado", "calificado"].includes(p.estado)).length;
+  const entregados = entregadosDe(d, l.id);
   // Primera vez: le sugerimos partir con poco, para probar sin arriesgar mucha ropa.
   const primeraVez = !d.pedidos.some((p) => p.clienteId === cliente?.id && p.pagado);
 
@@ -251,6 +252,7 @@ export function PantallaLavandero() {
                 ) : (
                   <span className="pildora bg-lavanda-50 text-lavanda-oscura">Nuevo en Lavander, sin reseñas aún</span>
                 )}
+                <SelloVerificado lavandero={l} />
                 {l.ejemplo && <span className="pildora bg-sol-50 text-noche">Ejemplo</span>}
               </p>
             </div>

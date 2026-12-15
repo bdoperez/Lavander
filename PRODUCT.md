@@ -36,7 +36,7 @@ Un marketplace de personas, no una lavandería: cada lavandero es una persona ve
 
 - MVP: registro de clientes y lavanderos, verificación de lavanderos (RUT, foto y foto de la cédula, confirmados por Bernardo; selfie y foto de perfil comparadas con la cédula y certificado de antecedentes, confirmados por Bernardo el 15-12-2026: se revisan de verdad y la aprobación exige marcar cada control; la selfie la ve solo administración y los clientes ven nombre y foto de perfil), tarifa por kg, zona y horarios, pedido con precio estimado, estados, pago en la app con Mercado Pago desde el día uno, reseñas y reclamos. Sin garantía de la plataforma: el lavandero responde por daño o pérdida (decisión de Bernardo, para evitar estafas a la app).
 - Piloto en Vitacura con 5 a 10 lavanderos.
-- Pago al lavandero (Bernardo, 15-12-2026): el pago del cliente queda retenido hasta que confirma que recibió su ropa y está todo bien; se le paga al lavandero por cada lavado. Si el cliente no confirma ni reclama, se libera a las 48 horas de la entrega (plazo por defecto, ajustable). Un reclamo abierto lo deja retenido hasta resolverlo.
+- Pago al lavandero (Bernardo, 15-12-2026): el pago del cliente queda retenido hasta que confirma que recibió su ropa y está todo bien; se le paga al lavandero por cada lavado. Si el cliente no confirma ni reclama, se libera a las 24 horas de la entrega (Bernardo, 15-12-2026). Un reclamo abierto lo deja retenido hasta resolverlo.
 - Sin decidir: plazo para responder un reclamo, monto máximo de responsabilidad del lavandero, ofertas que cuesten plata, cómo se hace efectiva la responsabilidad del lavandero, si Mercado Pago permite retener y dividir el pago entre lavandero y plataforma.
 
 ## Brand Commitments

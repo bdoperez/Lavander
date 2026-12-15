@@ -471,7 +471,7 @@ export function repetirPedido(id: string, fecha = "") {
 // ---------- Pago al lavandero ----------
 
 /** Horas que esperamos la confirmación del cliente antes de liberar el pago solo. */
-export const HORAS_CONFIRMAR = 48;
+export const HORAS_CONFIRMAR = 24;
 
 /** El cliente confirma que recibió su ropa y está todo bien: el pago de ese lavado se libera al lavandero. */
 export function confirmarRecepcion(id: string) {
@@ -487,7 +487,7 @@ export type EstadoPago = "retenido" | "en_reclamo" | "liberado";
 
 /**
  * El pago queda retenido desde que el cliente paga. Se libera al lavandero, por cada lavado, cuando el cliente
- * confirma que recibió todo bien, o solo si pasan 48 horas desde la entrega sin confirmación ni reclamo.
+ * confirma que recibió todo bien, o solo si pasan 24 horas desde la entrega sin confirmación ni reclamo.
  * Un reclamo abierto lo deja retenido hasta que administración lo cierra.
  */
 export function estadoPago(d: Datos, p: Pedido, ahoraMs = Date.now()): EstadoPago {
@@ -539,6 +539,11 @@ export function diferenciaDe(p: Pedido) {
 /** Hay una diferencia por pagar que el cliente todavía no paga. */
 export function faltaPagarDiferencia(p: Pedido) {
   return diferenciaDe(p) > 0 && !p.diferenciaPagada && !["rechazado", "cancelado"].includes(p.estado);
+}
+
+/** Pedidos que el lavandero ya entregó. */
+export function entregadosDe(d: Datos, lavanderoId: string) {
+  return d.pedidos.filter((p) => p.lavanderoId === lavanderoId && ["entregado", "calificado"].includes(p.estado)).length;
 }
 
 export function resenasDe(d: Datos, lavanderoId: string) {

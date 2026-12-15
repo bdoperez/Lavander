@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { IndicePedido } from "@/components/IndicePedido";
+import { SeguimientoPedido } from "@/components/SeguimientoPedido";
 import { Lavadora } from "@/components/Ilustraciones";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { Aviso, BotonContorno, BotonPrincipal, Campo, EnlaceContorno, Fila, Opciones, Pagina } from "@/components/ui";
@@ -17,11 +18,12 @@ import {
   liberacionAutomatica,
   marcarVisto,
   pagarDiferencia,
+  promedio,
   repetirPedido,
   tieneNovedad,
   useDatos,
 } from "@/lib/datos";
-import { cuando, fechaLarga, listaEstimada, nombrePreferencia, nombrePrenda, plazoAceptar, plazoVencido, proximosDias } from "@/lib/estados";
+import { cuando, fechaLarga, nombrePreferencia, nombrePrenda, plazoAceptar, plazoVencido, proximosDias } from "@/lib/estados";
 import { kilos, pesos } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
 
@@ -96,6 +98,8 @@ export function PantallaDetalle() {
         ) : undefined
       }
     >
+      <SeguimientoPedido pedido={p} lavandero={l} nota={promedio(d, l.id)} />
+
       {(p.estado === "entregado" || p.estado === "calificado") && (
         <section aria-labelledby="final" className="relative mb-6 overflow-hidden rounded-[24px] bg-sol-50 px-4 pt-4 pb-5">
           <h2 id="final" className="font-display text-[1.5rem] leading-tight">
@@ -213,7 +217,7 @@ export function PantallaDetalle() {
       <IndicePedido pedido={p} />
 
       {/* Cuándo: saber cuánto falta tranquiliza más que saber en qué paso va. */}
-      {["solicitado", "aceptado", "retirado", "lavando"].includes(p.estado) && (
+      {p.estado === "solicitado" && (
         <div className="mt-4 flex flex-col gap-2">
           {p.estado === "solicitado" &&
             (!plazoVencido(p) ? (
@@ -226,9 +230,6 @@ export function PantallaDetalle() {
                 {nombreL} no respondió a tiempo. Puedes cancelarlo abajo y te devolvemos todo, o seguir esperando.
               </Aviso>
             ))}
-          <Aviso>
-            Tu ropa estaría lista aprox. <strong className="font-semibold">{cuando(listaEstimada(p, l), false)} en la tarde</strong>.
-          </Aviso>
         </div>
       )}
 
@@ -311,6 +312,11 @@ export function PantallaDetalle() {
           <p className="mt-3 text-[0.9375rem] leading-snug text-tinta-2">
             Tu pago queda protegido: {nombreL} lo recibe cuando confirmas que te llegó todo bien.
           </p>
+        )}
+        {p.pagado && (
+          <EnlaceContorno href={`/pedidos/comprobante?id=${p.id}`} className="mt-4">
+            Ver comprobante
+          </EnlaceContorno>
         )}
       </section>
 

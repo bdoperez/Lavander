@@ -50,7 +50,7 @@ export function PantallaPago() {
             // Mercado Pago aún no está conectado: el pago es simulado.
             setTimeout(() => {
               pagarPedido(p.id);
-              router.push(`/pedidos/detalle?id=${p.id}&nuevo=1`);
+              router.push(`/pedir/confirmado?id=${p.id}`);
             }, 700);
           }}
         >

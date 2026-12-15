@@ -4,8 +4,9 @@ import Link from "next/link";
 import { FormCliente } from "@/components/FormCliente";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { Avatar } from "@/components/Marca";
+import { SelloVerificado } from "@/components/Verificado";
 import { Estrellas, Pagina, Seccion } from "@/components/ui";
-import { faltaPagarDiferencia, promedio, resenasDe, tieneNovedad, useDatos } from "@/lib/datos";
+import { entregadosDe, faltaPagarDiferencia, promedio, resenasDe, tieneNovedad, useDatos } from "@/lib/datos";
 import { distanciaKm, pesos, tramoTraslado } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
 
@@ -105,7 +106,9 @@ export function PantallaPedir() {
                         ) : (
                           <span className="pildora bg-lavanda-50 text-lavanda-oscura">Nuevo en Lavander</span>
                         )}
+                        <SelloVerificado lavandero={l} />
                         {l.ejemplo && <span className="pildora bg-sol-50 text-noche">Ejemplo</span>}
+                        {entregadosDe(d, l.id) > 0 && <span className="text-tinta-3">· {entregadosDe(d, l.id)} pedidos</span>}
                       </span>
                       <span className="mt-1.5 block text-[0.875rem] leading-snug text-tinta-2">
                         {sector(l.sectorId).nombre} · {km < 0.5 ? "en tu sector" : `a ${km.toLocaleString("es-CL", { maximumFractionDigits: 1 })} km`}
