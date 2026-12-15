@@ -4,6 +4,7 @@ import { Check } from "@/components/Check";
 import { Abrigo, Canasto, Lavadora, Polera, Toallas } from "@/components/Ilustraciones";
 import { Burbujas, Logo } from "@/components/Marca";
 import { PrecioDesde } from "@/components/PrecioDesde";
+import { TiempoAhorrado } from "@/components/TiempoAhorrado";
 import { MarcaPrueba } from "@/components/ui";
 
 const ROPA: { titulo: string; fondo: string; dibujo: ReactNode }[] = [
@@ -82,6 +83,8 @@ export default function Bienvenida() {
             <span className="mt-0.5 block text-[0.8125rem] font-medium opacity-80">Eliges lavandero y ves el total antes de pagar</span>
           </Link>
         </div>
+
+        <TiempoAhorrado />
 
         <section aria-labelledby="como-funciona" className="mt-10">
           <h2 id="como-funciona" className="font-display text-[1.375rem] leading-tight">
