@@ -22,10 +22,11 @@ export function TiempoAhorrado() {
   return (
     <section aria-labelledby="tiempo" className="mt-10 rounded-[24px] bg-lavanda-50 px-4 pt-4 pb-4">
       <h2 id="tiempo" className="font-display text-[1.375rem] leading-tight">
-        Recupera tu fin de semana
+        Tu fin de semana no es para lavar
       </h2>
-      <p className="mt-1 leading-snug text-tinta-2">Lavar, colgar y doblar la ropa de la casa se come horas que podrías usar en otra cosa.</p>
-      <fieldset className="mt-4">
+      <p className="mt-1 leading-snug text-tinta-2">Un lavandero verificado lava, seca y dobla tu ropa. Tú recuperas horas cada semana.</p>
+      <h3 className="mt-5 font-display text-[1.125rem] leading-tight">¿Cuánto tiempo recuperas?</h3>
+      <fieldset className="mt-3">
         <legend className="font-bold">¿Cuántas personas viven en tu casa?</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {PERSONAS.map((n) => (
