@@ -2,8 +2,8 @@
 
 import { useId, useState } from "react";
 
-/** Horas de trabajo a la mano por persona a la semana: separar, cargar, colgar, doblar y guardar. Sin contar la espera de la máquina. */
-const HORAS_POR_PERSONA = 1.5;
+/** Horas por persona a la semana entre lavar, secar, doblar y guardar, contando el ciclo de la máquina (Bernardo, 15-12-2026). */
+const HORAS_POR_PERSONA = 3;
 const PERSONAS = [1, 2, 3, 4, 5];
 
 function horas(n: number) {
@@ -24,8 +24,6 @@ export function TiempoAhorrado() {
       <h2 id="tiempo" className="font-display text-[1.375rem] leading-tight">
         Tu fin de semana no es para lavar
       </h2>
-      <p className="mt-1 leading-snug text-tinta-2">Un lavandero verificado lava, seca y dobla tu ropa. Tú recuperas horas cada semana.</p>
-      <h3 className="mt-5 font-display text-[1.125rem] leading-tight">¿Cuánto tiempo recuperas?</h3>
       <fieldset className="mt-3">
         <legend className="font-bold">¿Cuántas personas viven en tu casa?</legend>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -54,8 +52,8 @@ export function TiempoAhorrado() {
         ))}
       </div>
       <p className="mt-3 text-[0.875rem] leading-snug text-tinta-2">
-        Estimado con 1,5 horas de trabajo por persona a la semana para separar, colgar, doblar y guardar, sin contar la espera de la lavadora. En un año
-        son unas {Math.round(anio / 8)} jornadas de 8 horas.
+        Estimado con 3 horas por persona a la semana entre lavar, secar, doblar y guardar. En un año son unas {Math.round(anio / 8)} jornadas de 8
+        horas.
       </p>
     </section>
   );
