@@ -1,5 +1,13 @@
-import { Pronto } from "@/components/Pronto";
+import type { Metadata } from "next";
+import { SoloNavegador } from "@/components/ui";
+import { PantallaCuenta } from "./pantalla";
+
+export const metadata: Metadata = { title: "Cuenta · Lavander" };
 
 export default function Ingresar() {
-  return <Pronto titulo="Ingresar" texto="Muy pronto podrás ingresar con tu correo o tu cuenta de Google." />;
+  return (
+    <SoloNavegador>
+      <PantallaCuenta />
+    </SoloNavegador>
+  );
 }

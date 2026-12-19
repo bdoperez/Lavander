@@ -1,5 +1,13 @@
-import { Pronto } from "@/components/Pronto";
+import type { Metadata } from "next";
+import { SoloNavegador } from "@/components/ui";
+import { PantallaLavanderoInicio } from "./pantalla";
+
+export const metadata: Metadata = { title: "Ganar lavando · Lavander" };
 
 export default function Lavandero() {
-  return <Pronto titulo="Ganar lavando" texto="Muy pronto podrás registrarte como lavandero, fijar tu tarifa por kilo y recibir pedidos de clientes cerca de ti." />;
+  return (
+    <SoloNavegador>
+      <PantallaLavanderoInicio />
+    </SoloNavegador>
+  );
 }
