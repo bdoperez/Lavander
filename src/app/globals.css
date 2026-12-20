@@ -39,7 +39,7 @@
 
   --sombra-tarjeta: 0 0 0 1px rgb(23 19 31 / 0.07), 0 10px 28px -14px rgb(34 16 79 / 0.22);
   --sombra-boton: 0 8px 20px -8px rgb(106 63 240 / 0.7);
-  --degradado-lavanda: linear-gradient(170deg, #7b55ff 0%, #6a3ff0 55%, #5a2fe6 100%);
+  --degradado-lavanda: linear-gradient(170deg, #6c45f4 0%, #6a3ff0 55%, #5a2fe6 100%);
   /* Curvas de movimiento (Emil Kowalski): salida fuerte para lo que entra o responde,
      in-out para lo que se mueve en pantalla y la de iOS para hojas. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -90,6 +90,11 @@ html {
 
 body {
   background: var(--papel);
+}
+
+/* Párrafos sin palabras sueltas en la última línea. */
+p {
+  text-wrap: pretty;
 }
 
 ::selection {

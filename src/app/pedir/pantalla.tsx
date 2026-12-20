@@ -65,7 +65,7 @@ export function PantallaPedir() {
                   ? "Tienes un pedido en curso"
                   : `Tienes ${activos.length} pedidos en curso`}
             </span>
-            <span className="block text-[0.875rem] text-white/75">{conNovedad.length > 0 ? "Ver qué cambió" : "Ver cómo va"}</span>
+            <span className="block text-[0.875rem] text-white/90">{conNovedad.length > 0 ? "Ver qué cambió" : "Ver cómo va"}</span>
           </span>
           <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0 text-sol" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 5l7 7-7 7" />

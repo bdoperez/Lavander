@@ -34,7 +34,7 @@ export function Cargando() {
 
 export function MarcaPrueba({ claro }: { claro?: boolean }) {
   return (
-    <span className={`pildora ${claro ? "bg-white/18 text-white" : "bg-sol-50 text-noche"}`}>
+    <span className={`pildora ${claro ? "bg-noche/35 text-white" : "bg-sol-50 text-noche"}`}>
       <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sol" />
       Modo prueba
     </span>
@@ -86,7 +86,7 @@ export function Pagina({
           {volver && (
             <Link
               href={volver.href}
-              className="enlace-volver mt-5 -ml-1 inline-flex items-center gap-1 rounded-full py-1 pr-2 pl-1 text-[0.9375rem] font-semibold text-white/85"
+              className="enlace-volver mt-5 -ml-1 inline-flex items-center gap-1 rounded-full py-1 pr-2 pl-1 text-[0.9375rem] font-semibold text-white/95"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M15 5l-7 7 7 7" />
@@ -97,7 +97,7 @@ export function Pagina({
           <div className={`flex items-end justify-between gap-3 ${volver ? "mt-2" : "mt-6"}`}>
             <div className="min-w-0">
               <h1 className="font-display text-[2rem] leading-[1.05] text-balance">{titulo}</h1>
-              {bajada && <div className="mt-2 max-w-[34ch] text-[1rem] leading-snug text-white/85">{bajada}</div>}
+              {bajada && <div className="mt-2 max-w-[34ch] text-[1rem] leading-snug text-white/95">{bajada}</div>}
             </div>
             {ilustracion && <div className="ilustracion-cabecera -mb-6 shrink-0">{ilustracion}</div>}
           </div>
@@ -158,7 +158,7 @@ export function BotonPrincipal({
   return (
     <button {...props} className={`presionable boton-principal w-full ${props.className ?? ""}`}>
       <span className="block text-[1.0625rem] font-bold leading-tight">{children}</span>
-      {bajada && <span className="mt-0.5 block text-[0.8125rem] font-medium opacity-80">{bajada}</span>}
+      {bajada && <span className="mt-0.5 block text-[0.8125rem] font-medium opacity-90">{bajada}</span>}
     </button>
   );
 }
@@ -167,7 +167,7 @@ export function EnlacePrincipal({ href, children, bajada }: { href: string; chil
   return (
     <Link href={href} className="presionable boton-principal w-full">
       <span className="block text-[1.0625rem] font-bold leading-tight">{children}</span>
-      {bajada && <span className="mt-0.5 block text-[0.8125rem] font-medium opacity-80">{bajada}</span>}
+      {bajada && <span className="mt-0.5 block text-[0.8125rem] font-medium opacity-90">{bajada}</span>}
     </Link>
   );
 }

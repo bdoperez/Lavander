@@ -81,7 +81,7 @@ export default function Bienvenida() {
           <div className="mt-9 flex items-end gap-2">
             <div className="min-w-0 flex-1">
               <h1 className="entra font-display text-[2.5rem] leading-[1.02] text-balance">Olvídate de lavar y doblar</h1>
-              <p className="entra mt-3 max-w-[28ch] text-[1.0625rem] leading-snug text-white/85" style={{ "--retraso": "70ms" } as React.CSSProperties}>Un lavandero verificado cerca de ti lava, seca y dobla tu ropa.</p>
+              <p className="entra mt-3 max-w-[28ch] text-[1.0625rem] leading-snug text-white/95" style={{ "--retraso": "70ms" } as React.CSSProperties}>Un lavandero verificado cerca de ti lava, seca y dobla tu ropa.</p>
             </div>
             <Canasto className="entra -mr-2 h-24 w-24 shrink-0 min-[380px]:h-28 min-[380px]:w-28" />
           </div>
@@ -178,7 +178,7 @@ export default function Bienvenida() {
           <Burbujas className="absolute right-1 bottom-1 h-32 w-32 opacity-[0.12]" />
           <div className="relative flex items-start gap-2">
             <div className="min-w-0 flex-1">
-              <h2 id="ganar" className="font-display text-[1.5rem] leading-tight">
+              <h2 id="ganar" className="font-display text-[1.5rem] leading-tight text-balance">
                 Gana lavando desde tu casa
               </h2>
               <p className="mt-1.5 text-[0.9375rem] leading-snug text-white/80">Tú pones la tarifa y los horarios. Te pagamos cada lavado.</p>
@@ -195,7 +195,7 @@ export default function Bienvenida() {
 
         <Link href="/pedir" className="presionable boton-principal mt-10 w-full">
           <span className="block text-[1.125rem] font-bold leading-tight">Pedir lavado</span>
-          <span className="mt-0.5 block text-[0.8125rem] font-medium opacity-80">Ves el total antes de pagar</span>
+          <span className="mt-0.5 block text-[0.8125rem] font-medium opacity-90">Ves el total antes de pagar</span>
         </Link>
         <p className="mt-5 text-center text-[0.9375rem] text-tinta-2">
           ¿Ya tienes cuenta?{" "}

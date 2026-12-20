@@ -25,10 +25,10 @@ function Interno() {
   const menor = Math.min(...base.map((l) => l.tarifaKg));
   const total = precioReferencia(menor, d.ajustes).total;
   return (
-    <p className="inline-flex flex-wrap items-baseline gap-x-1.5 rounded-full bg-white/15 px-3.5 py-1.5 text-[0.9375rem] leading-snug">
+    <p className="inline-flex flex-wrap items-baseline gap-x-1.5 rounded-full bg-noche/25 px-3.5 py-1.5 text-[0.9375rem] leading-snug">
       <span>6 kg con retiro, desde</span>
       <strong className="font-display text-[1.125rem] tabular-nums">{pesos(total)}</strong>
-      {!reales.length && <span className="text-white/75">(lavanderos de ejemplo)</span>}
+      {!reales.length && <span className="text-white/90">(lavanderos de ejemplo)</span>}
     </p>
   );
 }

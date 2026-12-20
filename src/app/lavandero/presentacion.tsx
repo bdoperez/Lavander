@@ -53,7 +53,7 @@ export function PresentacionLavandero() {
       accion={
         <Link href="/lavandero?registro=1" className="presionable boton-principal w-full">
           <span className="block text-[1.125rem] font-bold leading-tight">{aMedias ? "Seguir mi registro" : "Quiero registrarme"}</span>
-          <span className="mt-0.5 block text-[0.8125rem] font-medium opacity-80">
+          <span className="mt-0.5 block text-[0.8125rem] font-medium opacity-90">
             {aMedias ? "Tu avance quedó guardado" : "4 pasos, y tu avance queda guardado"}
           </span>
         </Link>
