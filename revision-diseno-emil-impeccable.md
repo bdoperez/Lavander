@@ -68,3 +68,23 @@ Después de los arreglos, el detector ya no marca problemas de contraste en `/`,
 1. `/impeccable document` para regenerar el mapa de DESIGN.md con la marca Burbuja.
 2. `/review-animations` en la rama, como pide CLAUDE.md.
 3. Probar en el celular de Bernardo: portada, calculadora, interruptor del lavandero y pedido confirmado.
+
+---
+
+## Segunda ronda: que no parezca un diseño genérico
+
+Se mantiene Burbuja (lavanda, amarillo, azul noche, Figtree). Cada cambio toma algo de la referencia que trae el mismo problema resuelto, sin copiar su aspecto.
+
+| # | Cambio | De dónde viene la idea | Archivos |
+|---|---|---|---|
+| L1 | Símbolos de cuidado (tina a 40°, a 60°, lavado a mano; sin secadora, gota, doblado) en "Qué lavamos" y en el pedido | Las etiquetas de la ropa: el idioma propio del lavado, que ninguna plantilla trae | `SimbolosLavado.tsx`, `page.tsx`, `pedir/lavandero/pantalla.tsx`, `ui.tsx` |
+| L2 | Comprobante y resumen del pedido como ticket con borde dentado | Uber y Rappi: el recibo se ve como recibo | `globals.css` (`.ticket`), `comprobante`, `detalle` |
+| L3 | Peso real como lectura de balanza (fondo noche, cifra amarilla) | Rinse y Poplin, que muestran el pesaje como un momento | `detalle/pantalla.tsx` |
+| L4 | Los pasos del pedido quedan plegados bajo la barra de etapas | Uber: lo de ahora arriba, el historial a pedido | `detalle/pantalla.tsx`, `IndicePedido.tsx` |
+| L5 | Cada tarjeta muestra cuánto costarían 6 kg y hay un solo aviso de "ejemplo" sobre la lista | Airbnb: el precio total desde la lista, sin esperar a la ficha | `pedir/pantalla.tsx` |
+| L6 | Burbujas que suben desde el sello de pedido confirmado (se ocultan con movimiento reducido) | El sello de Cash App, en el idioma del jabón | `confirmado/pantalla.tsx`, `globals.css` |
+| L7 | "Ver reseñas" como desplegable con chevron, igual que los demás | Coherencia con las fichas de verificación | `pedir/lavandero/pantalla.tsx` |
+
+Se comprobó con capturas a 390 px: portada, lista, ficha, detalle con peso real, comprobante y confirmado. `lint`, `typecheck` y `build` en verde. El detector de Impeccable marca solo "tarjeta dentro de tarjeta" en la portada, que ya se había aceptado.
+
+Queda pendiente: el distintivo "Ejemplo" sigue en la ficha individual del lavandero. Se deja porque ahí no hay un aviso de lista que lo reemplace.
