@@ -42,8 +42,8 @@ export function PantallaConfirmado() {
       bajada={`Pedido N.º ${p.numero}. Lo puedes seguir paso a paso en Mis pedidos.`}
       menu={<MenuCuenta />}
       ilustracion={
-        <span className="grid h-20 w-20 place-items-center rounded-full bg-white text-menta shadow-[var(--sombra-tarjeta)]">
-          <Check className="h-10 w-10" />
+        <span className="sello-confirmado grid h-20 w-20 place-items-center rounded-full bg-white text-menta shadow-[var(--sombra-tarjeta)]">
+          <Check className="h-10 w-10" medir />
         </span>
       }
       accion={

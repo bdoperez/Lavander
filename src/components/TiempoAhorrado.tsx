@@ -30,9 +30,7 @@ export function TiempoAhorrado() {
           {PERSONAS.map((n) => (
             <label key={n} className="cursor-pointer">
               <input type="radio" name={nombre} className="peer sr-only" checked={personas === n} onChange={() => setPersonas(n)} />
-              <span
-                className={`grid h-12 min-w-12 place-items-center rounded-full px-3 font-bold tabular-nums transition-colors peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lavanda ${personas === n ? "bg-noche text-white" : "bg-white text-tinta-2 shadow-[var(--sombra-tarjeta)]"}`}
-              >
+              <span className="ficha" data-on={personas === n}>
                 {n === 5 ? "5 o más" : n}
               </span>
             </label>
@@ -47,7 +45,11 @@ export function TiempoAhorrado() {
         ].map(([t, v], i) => (
           <p key={t} className="tarjeta px-3 py-3">
             <span className="block text-[0.8125rem] font-semibold text-tinta-2">{t}</span>
-            <span className={`mt-1 block font-display text-[1.375rem] leading-none tabular-nums ${i === 2 ? "text-lavanda-oscura" : ""}`}>{v}</span>
+            <span className={`mt-1 block font-display text-[1.375rem] leading-none tabular-nums ${i === 2 ? "text-lavanda-oscura" : ""}`}>
+              <span key={v} className="cifra-cambia">
+                {v}
+              </span>
+            </span>
           </p>
         ))}
       </div>

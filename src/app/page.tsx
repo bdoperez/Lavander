@@ -8,9 +8,9 @@ import { TiempoAhorrado } from "@/components/TiempoAhorrado";
 import { MarcaPrueba } from "@/components/ui";
 
 const PASOS: { titulo: string; texto: string; fondo: string; dibujo: ReactNode }[] = [
-  { titulo: "Pides", texto: "Eliges lavandero y ves el total antes de pagar.", fondo: "bg-lavanda-50", dibujo: <Bolsa className="h-14 w-14" /> },
-  { titulo: "Lo lava", texto: "Tu ropa sola, sin mezclar. Sigues cada paso.", fondo: "bg-cielo-50", dibujo: <Lavadora className="h-14 w-14" /> },
-  { titulo: "Vuelve lista", texto: "Seca y doblada, lista para guardar.", fondo: "bg-sol-50", dibujo: <Canasto className="h-14 w-14" /> },
+  { titulo: "Pides", texto: "Eliges lavandero y ves el total antes de pagar.", fondo: "bg-lavanda-50", dibujo: <Bolsa className="h-12 w-12" /> },
+  { titulo: "Lo lava", texto: "Tu ropa sola, sin mezclar. Sigues cada paso.", fondo: "bg-cielo-50", dibujo: <Lavadora className="h-12 w-12" /> },
+  { titulo: "Vuelve lista", texto: "Seca y doblada, lista para guardar.", fondo: "bg-sol-50", dibujo: <Canasto className="h-12 w-12" /> },
 ];
 
 const ROPA: { titulo: string; fondo: string; dibujo: ReactNode }[] = [
@@ -21,10 +21,40 @@ const ROPA: { titulo: string; fondo: string; dibujo: ReactNode }[] = [
 
 const CONTROLES = ["Identidad comprobada con su cédula", "Certificado de antecedentes vigente", "Registro aprobado uno a uno", "Reseñas solo de clientes reales"];
 
-const GARANTIAS = [
-  { titulo: "Pago protegido", texto: "El lavandero recibe tu pago cuando confirmas que llegó todo bien." },
-  { titulo: "Responde por tu ropa", texto: "La pesa al recibirla y se hace cargo si algo se daña o se pierde." },
-  { titulo: "Ayuda si algo sale mal", texto: "Lo reportas en el pedido y tu pago queda retenido hasta resolverlo." },
+const GARANTIAS: { titulo: string; texto: string; fondo: string; icono: ReactNode }[] = [
+  {
+    titulo: "Pago protegido",
+    texto: "El lavandero recibe tu pago cuando confirmas que llegó todo bien.",
+    fondo: "bg-menta-50 text-menta-oscura",
+    icono: (
+      <>
+        <rect x="4" y="10" width="16" height="10" rx="3" />
+        <path d="M8 10V7.5a4 4 0 0 1 8 0V10" />
+      </>
+    ),
+  },
+  {
+    titulo: "Responde por tu ropa",
+    texto: "La pesa al recibirla y se hace cargo si algo se daña o se pierde.",
+    fondo: "bg-cielo-50 text-[#1f6fb5]",
+    icono: (
+      <>
+        <path d="M12 4v16M6 20h12" />
+        <path d="M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0L5 8zM19 8l-2.5 6a3 3 0 0 0 5 0L19 8z" />
+      </>
+    ),
+  },
+  {
+    titulo: "Ayuda si algo sale mal",
+    texto: "Lo reportas en el pedido y tu pago queda retenido hasta resolverlo.",
+    fondo: "bg-durazno-50 text-[#b4471f]",
+    icono: (
+      <>
+        <circle cx="12" cy="12" r="8" />
+        <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 16.5v.01" />
+      </>
+    ),
+  },
 ];
 
 export default function Bienvenida() {
@@ -50,15 +80,16 @@ export default function Bienvenida() {
 
           <div className="mt-9 flex items-end gap-2">
             <div className="min-w-0 flex-1">
-              <h1 className="font-display text-[2.5rem] leading-[1.02] text-balance">Olvídate de lavar y doblar</h1>
-              <p className="mt-3 max-w-[28ch] text-[1.0625rem] leading-snug text-white/85">Un lavandero verificado cerca de ti lava, seca y dobla tu ropa.</p>
+              <h1 className="entra font-display text-[2.5rem] leading-[1.02] text-balance">Olvídate de lavar y doblar</h1>
+              <p className="entra mt-3 max-w-[28ch] text-[1.0625rem] leading-snug text-white/85" style={{ "--retraso": "70ms" } as React.CSSProperties}>Un lavandero verificado cerca de ti lava, seca y dobla tu ropa.</p>
             </div>
-            <Canasto className="-mr-2 h-24 w-24 shrink-0 min-[380px]:h-28 min-[380px]:w-28" />
+            <Canasto className="entra -mr-2 h-24 w-24 shrink-0 min-[380px]:h-28 min-[380px]:w-28" />
           </div>
 
           <Link
             href="/pedir"
-            className="presionable mt-6 flex min-h-14 w-full flex-col items-center justify-center rounded-2xl bg-sol px-4 text-noche shadow-[0_10px_24px_-12px_rgb(18_8_46/0.6)]"
+            style={{ "--retraso": "130ms" } as React.CSSProperties}
+            className="entra presionable mt-6 flex min-h-14 w-full flex-col items-center justify-center rounded-2xl bg-sol px-4 text-noche shadow-[0_10px_24px_-12px_rgb(18_8_46/0.6)]"
           >
             <span className="text-[1.125rem] font-bold leading-tight">Pedir lavado</span>
           </Link>
@@ -76,17 +107,21 @@ export default function Bienvenida() {
           <h2 id="como-funciona" className="font-display text-[1.375rem] leading-tight">
             Así de simple
           </h2>
-          <ol className="mt-3 grid grid-cols-3 gap-2.5">
+          {/* Una fila por paso, unidas por una línea: se lee de arriba abajo, como el seguimiento del pedido. */}
+          <ol className="tarjeta mt-3 px-4 py-2">
             {PASOS.map((p, i) => (
-              <li key={p.titulo} className="tarjeta flex flex-col items-center px-2 pt-2.5 pb-3 text-center">
-                <span className={`relative grid w-full place-items-center rounded-2xl py-1.5 ${p.fondo}`}>
-                  <span className="absolute top-1.5 left-1.5 grid h-6 w-6 place-items-center rounded-full bg-white text-[0.75rem] font-extrabold text-lavanda tabular-nums">
+              <li key={p.titulo} className="relative flex items-center gap-4 py-3">
+                {i < PASOS.length - 1 && <span aria-hidden="true" className="absolute top-[4.25rem] bottom-[-0.75rem] left-8 w-0.5 rounded-full bg-lavanda-100" />}
+                <span className={`relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl ${p.fondo}`}>
+                  {p.dibujo}
+                  <span className="absolute -top-1.5 -left-1.5 grid h-6 w-6 place-items-center rounded-full bg-lavanda text-[0.75rem] font-extrabold text-white tabular-nums ring-[3px] ring-white">
                     {i + 1}
                   </span>
-                  {p.dibujo}
                 </span>
-                <strong className="mt-2 block font-bold leading-tight">{p.titulo}</strong>
-                <span className="mt-1 block text-[0.8125rem] leading-snug text-tinta-2">{p.texto}</span>
+                <span className="min-w-0">
+                  <strong className="block text-[1.0625rem] font-bold leading-tight">{p.titulo}</strong>
+                  <span className="mt-0.5 block text-[0.9375rem] leading-snug text-tinta-2">{p.texto}</span>
+                </span>
               </li>
             ))}
           </ol>
@@ -122,11 +157,18 @@ export default function Bienvenida() {
               </li>
             ))}
           </ul>
-          <ul className="mt-3 flex flex-col gap-2.5">
+          <ul className="tarjeta mt-3 px-4 py-1">
             {GARANTIAS.map((g) => (
-              <li key={g.titulo} className="rounded-2xl bg-lavanda-50 px-4 py-3 leading-snug">
-                <strong className="block font-bold">{g.titulo}</strong>
-                <span className="text-[0.9375rem] text-tinta-2">{g.texto}</span>
+              <li key={g.titulo} className="flex items-start gap-3.5 border-b border-tinta/6 py-3.5 leading-snug last:border-b-0">
+                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${g.fondo}`}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    {g.icono}
+                  </svg>
+                </span>
+                <span>
+                  <strong className="block font-bold">{g.titulo}</strong>
+                  <span className="text-[0.9375rem] text-tinta-2">{g.texto}</span>
+                </span>
               </li>
             ))}
           </ul>

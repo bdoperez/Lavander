@@ -141,9 +141,9 @@ export function Panel({ lavandero: l }: { lavandero: Lavandero }) {
         />
         <span
           aria-hidden="true"
-          className={`interruptor relative h-8 w-14 shrink-0 rounded-full transition-colors ${l.disponible ? "bg-menta" : "bg-tinta/15"}`}
+          className={`interruptor relative h-8 w-14 shrink-0 rounded-full transition-colors duration-200 ${l.disponible ? "bg-menta" : "bg-tinta/15"}`}
         >
-          <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-[left] ${l.disponible ? "left-7" : "left-1"}`} />
+          <span className="perilla absolute top-1 left-1 h-6 w-6 rounded-full bg-white shadow" />
         </span>
       </label>
 
@@ -233,7 +233,7 @@ function Meta({ lavandero: l, ganado }: { lavandero: Lavandero; ganado: number }
         aria-label={`Llevas el ${avance}% de tu meta semanal`}
         className="mt-3 h-3 overflow-hidden rounded-full bg-superficie"
       >
-        <div className="h-full rounded-full bg-menta transition-[width]" style={{ width: `${avance}%` }} />
+        <div className="avance h-full rounded-full bg-menta" style={{ transform: `scaleX(${avance / 100})` }} />
       </div>
       <p className="mt-2 flex items-baseline justify-between gap-3 text-[0.9375rem] text-tinta-2">
         <span>{ganado >= meta ? "¡Cumpliste tu meta!" : `Te faltan ${pesos(meta - ganado)} para tu meta de ${pesos(meta)}`}</span>

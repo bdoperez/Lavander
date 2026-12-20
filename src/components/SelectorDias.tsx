@@ -13,9 +13,7 @@ export function SelectorDias({ valor, onChange, error, leyenda = "¿Qué días l
           return (
             <label key={x.valor} className="cursor-pointer">
               <input type="checkbox" className="peer sr-only" checked={on} onChange={() => onChange(on ? valor.filter((y) => y !== x.valor) : [...valor, x.valor])} />
-              <span
-                className={`grid h-12 min-w-12 place-items-center rounded-full px-3 font-bold transition-colors peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lavanda ${on ? "bg-lavanda text-white" : "bg-white text-tinta-2 shadow-[var(--sombra-tarjeta)]"}`}
-              >
+              <span className="ficha" data-on={on} data-tono="lavanda">
                 <span className="sr-only">{x.largo}</span>
                 <span aria-hidden="true">{x.corto}</span>
               </span>

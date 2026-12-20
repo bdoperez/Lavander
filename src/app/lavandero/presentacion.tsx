@@ -68,11 +68,19 @@ export function PresentacionLavandero() {
         <div className="mt-4 grid grid-cols-2 gap-2.5" aria-live="polite">
           <p className="tarjeta px-3.5 py-3">
             <span className="block text-[0.8125rem] font-semibold text-tinta-2">A la semana</span>
-            <span className="mt-1 block font-display text-[1.375rem] leading-none tabular-nums">{pesos(porSemana)}</span>
+            <span className="mt-1 block font-display text-[1.375rem] leading-none tabular-nums">
+              <span key={porSemana} className="cifra-cambia">
+                {pesos(porSemana)}
+              </span>
+            </span>
           </p>
           <p className="tarjeta px-3.5 py-3">
             <span className="block text-[0.8125rem] font-semibold text-tinta-2">Al mes</span>
-            <span className="mt-1 block font-display text-[1.375rem] leading-none text-menta-oscura tabular-nums">{pesos(porMes)}</span>
+            <span className="mt-1 block font-display text-[1.375rem] leading-none text-menta-oscura tabular-nums">
+              <span key={porMes} className="cifra-cambia">
+                {pesos(porMes)}
+              </span>
+            </span>
           </p>
         </div>
         <p className="mt-3 text-[0.875rem] leading-snug text-tinta-2">
@@ -156,9 +164,7 @@ function Chips({
         {valores.map((n) => (
           <label key={n} className="cursor-pointer">
             <input type="radio" name={nombre} className="peer sr-only" checked={valor === n} onChange={() => onChange(n)} />
-            <span
-              className={`grid h-12 min-w-12 place-items-center rounded-full px-3 font-bold tabular-nums transition-colors peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lavanda ${valor === n ? "bg-noche text-white" : "bg-white text-tinta-2 shadow-[var(--sombra-tarjeta)]"}`}
-            >
+            <span className="ficha" data-on={valor === n}>
               {texto(n)}
             </span>
           </label>

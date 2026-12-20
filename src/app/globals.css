@@ -40,7 +40,11 @@
   --sombra-tarjeta: 0 0 0 1px rgb(23 19 31 / 0.07), 0 10px 28px -14px rgb(34 16 79 / 0.22);
   --sombra-boton: 0 8px 20px -8px rgb(106 63 240 / 0.7);
   --degradado-lavanda: linear-gradient(170deg, #7b55ff 0%, #6a3ff0 55%, #5a2fe6 100%);
+  /* Curvas de movimiento (Emil Kowalski): salida fuerte para lo que entra o responde,
+     in-out para lo que se mueve en pantalla y la de iOS para hojas. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @theme inline {
@@ -127,15 +131,138 @@ body {
   border-radius: 28px 28px 0 0;
 }
 
-/* Respuesta al toque */
+/* Respuesta al toque: se encoge un poco al apretar y vuelve rápido al soltar. */
 .presionable {
   transition:
     transform 160ms var(--ease-out),
     background-color 160ms ease,
+    color 160ms ease,
     box-shadow 160ms ease;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
 }
 .presionable:active {
   transform: scale(0.97);
+}
+
+/* Fichas redondas para elegir (personas, kilos, días): más chicas, así que se aprietan más. */
+.ficha {
+  display: grid;
+  height: 3rem;
+  min-width: 3rem;
+  place-items: center;
+  border-radius: 999px;
+  padding: 0 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: #fff;
+  color: var(--tinta-2);
+  box-shadow: var(--sombra-tarjeta);
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+label:active > .ficha {
+  transform: scale(0.94);
+}
+.ficha[data-on="true"] {
+  background: var(--noche);
+  color: #fff;
+  box-shadow: 0 6px 14px -8px rgb(34 16 79 / 0.7);
+}
+.ficha[data-on="true"][data-tono="lavanda"] {
+  background: var(--lavanda);
+  box-shadow: var(--sombra-boton);
+}
+input:focus-visible + .ficha {
+  outline: 3px solid var(--lavanda);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  label:hover > .ficha:not([data-on="true"]) {
+    color: var(--tinta);
+    box-shadow:
+      0 0 0 2px var(--lavanda-200),
+      0 10px 28px -14px rgb(34 16 79 / 0.22);
+  }
+}
+
+/* Cifras que cambian al elegir: el número nuevo aparece con un desenfoque corto,
+   para que se note el cambio sin mover nada de lugar. */
+.cifra-cambia {
+  display: inline-block;
+  animation: cifra 240ms var(--ease-out);
+}
+@keyframes cifra {
+  from {
+    opacity: 0.35;
+    filter: blur(3px);
+    transform: translateY(3px);
+  }
+}
+
+/* Interruptor (pausar o recibir pedidos): la perilla se desliza con transform, no con left. */
+.interruptor .perilla {
+  transition: transform 220ms var(--ease-out);
+}
+input:checked + .interruptor .perilla {
+  transform: translateX(1.5rem);
+}
+label:active > .interruptor .perilla {
+  transform: scaleX(1.15);
+  transform-origin: left center;
+}
+label:active > input:checked + .interruptor .perilla {
+  transform: translateX(1.5rem) scaleX(1.15);
+  transform-origin: right center;
+}
+input:focus-visible + .interruptor {
+  outline: 3px solid var(--lavanda);
+  outline-offset: 2px;
+}
+
+/* Barra de avance: crece con scaleX desde la izquierda. */
+.avance {
+  transform-origin: left center;
+  transition: transform 600ms var(--ease-out);
+}
+
+/* Pedido confirmado: el círculo aparece y el check se dibuja. Pasa una vez por pedido. */
+.sello-confirmado {
+  animation: sello 360ms var(--ease-out) both;
+}
+.sello-confirmado path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: dibuja 420ms var(--ease-out) 200ms forwards;
+}
+@keyframes sello {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+@keyframes dibuja {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Entrada de la portada: título, bajada y botón, uno tras otro y en menos de medio segundo. */
+.entra {
+  animation: entra 420ms var(--ease-out) both;
+  animation-delay: var(--retraso, 0ms);
+}
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }
 
 /* Etiquetas en forma de píldora */
@@ -279,6 +406,23 @@ body {
 .verificacion[open] .flecha {
   transform: rotate(180deg);
 }
+/* El detalle se despliega en vez de aparecer de golpe (donde el navegador lo permite). */
+.verificacion {
+  interpolate-size: allow-keywords;
+}
+.verificacion::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    block-size 260ms var(--ease-out),
+    opacity 200ms ease,
+    content-visibility 260ms allow-discrete;
+}
+.verificacion[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
 
 /* Punto de novedad en un pedido */
 .punto-novedad {
@@ -329,11 +473,35 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .presionable:active,
   .boton-principal:active,
-  .boton-contorno:active {
+  .boton-contorno:active,
+  label:active > .ficha {
     transform: none;
   }
-  .verificacion .flecha {
+  .verificacion .flecha,
+  .verificacion::details-content,
+  .avance {
     transition: none;
+  }
+  .interruptor .perilla {
+    transition: none;
+  }
+  label:active > .interruptor .perilla {
+    transform: none;
+  }
+  label:active > input:checked + .interruptor .perilla {
+    transform: translateX(1.5rem);
+  }
+  /* Sin movimiento: solo el cambio de opacidad, que sí ayuda a notar el cambio. */
+  .cifra-cambia,
+  .entra {
+    animation-name: aparece-suave;
+  }
+  .sello-confirmado {
+    animation-name: aparece-suave;
+  }
+  .sello-confirmado path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
   .aparece,
   .sube {
@@ -341,5 +509,11 @@ body {
     @starting-style {
       transform: none;
     }
+  }
+}
+
+@keyframes aparece-suave {
+  from {
+    opacity: 0;
   }
 }
