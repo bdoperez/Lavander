@@ -130,6 +130,54 @@ p {
   box-shadow: var(--sombra-tarjeta);
 }
 
+/* Ticket de lavandería: el papelito que se engrapa a la bolsa. Bordes troquelados arriba y abajo,
+   y la sombra va en un envoltorio porque la máscara recortaría la sombra. */
+.ticket-sombra {
+  filter: drop-shadow(0 1px 0 rgb(23 19 31 / 0.06)) drop-shadow(0 10px 18px rgb(34 16 79 / 0.12));
+}
+.ticket {
+  position: relative;
+  background: #fff;
+  --diente: 7px;
+  -webkit-mask:
+    radial-gradient(circle var(--diente) at 50% 0, #0000 97%, #000) top / 18px 51% repeat-x,
+    radial-gradient(circle var(--diente) at 50% 100%, #0000 97%, #000) bottom / 18px 51% repeat-x;
+  mask:
+    radial-gradient(circle var(--diente) at 50% 0, #0000 97%, #000) top / 18px 51% repeat-x,
+    radial-gradient(circle var(--diente) at 50% 100%, #0000 97%, #000) bottom / 18px 51% repeat-x;
+}
+.ticket-numero {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Peso real como lectura de balanza digital. */
+.balanza {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  border-radius: 14px;
+  background: var(--noche);
+  padding: 0.5rem 0.875rem 0.625rem;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 -8px 16px rgb(0 0 0 / 0.25);
+}
+.balanza-etiqueta {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.7);
+}
+.balanza-cifra {
+  font-size: 2.125rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--sol);
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: 0.01em;
+}
+
 /* Hoja blanca que sube sobre la banda de color */
 .hoja {
   background: var(--papel);
@@ -281,6 +329,37 @@ input:focus-visible + .interruptor {
 @keyframes dibuja {
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+/* Pedido confirmado: unas burbujas suben desde el sello una sola vez. */
+.burbujas-suben {
+  position: absolute;
+  inset: -1.5rem -1rem 0;
+  pointer-events: none;
+}
+.burbujas-suben span {
+  position: absolute;
+  bottom: 30%;
+  left: var(--x);
+  width: var(--t);
+  height: var(--t);
+  border-radius: 999px;
+  border: 2px solid rgb(255 255 255 / 0.85);
+  opacity: 0;
+  animation: burbuja 1100ms var(--ease-out) var(--d) forwards;
+}
+@keyframes burbuja {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-70px) scale(1);
   }
 }
 
@@ -536,6 +615,9 @@ input:focus-visible + .interruptor {
   .etapa-actual {
     animation: none;
     background: rgb(255 200 61 / 0.35);
+  }
+  .burbujas-suben {
+    display: none;
   }
   .sello-confirmado path {
     animation: none;

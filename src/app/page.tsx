@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Check } from "@/components/Check";
 import { Abrigo, Bolsa, Canasto, Lavadora, Polera, Toallas } from "@/components/Ilustraciones";
 import { Burbujas, Logo } from "@/components/Marca";
+import { SimboloLavado } from "@/components/SimbolosLavado";
 import { PrecioDesde } from "@/components/PrecioDesde";
 import { TiempoAhorrado } from "@/components/TiempoAhorrado";
 import { MarcaPrueba } from "@/components/ui";
@@ -13,10 +14,10 @@ const PASOS: { titulo: string; texto: string; fondo: string; dibujo: ReactNode }
   { titulo: "Vuelve lista", texto: "Seca y doblada, lista para guardar.", fondo: "bg-sol-50", dibujo: <Canasto className="h-12 w-12" /> },
 ];
 
-const ROPA: { titulo: string; fondo: string; dibujo: ReactNode }[] = [
-  { titulo: "Uso diario", fondo: "bg-cielo-50", dibujo: <Polera className="h-12 w-12" /> },
-  { titulo: "Sábanas y toallas", fondo: "bg-sol-50", dibujo: <Toallas className="h-12 w-12" /> },
-  { titulo: "Abrigos y delicadas", fondo: "bg-durazno-50", dibujo: <Abrigo className="h-12 w-12" /> },
+const ROPA: { titulo: string; fondo: string; dibujo: ReactNode; cuidado: ReactNode; cuidadoTexto: string }[] = [
+  { titulo: "Uso diario", fondo: "bg-cielo-50", dibujo: <Polera className="h-12 w-12" />, cuidado: <SimboloLavado tipo="tina40" className="h-5 w-5" />, cuidadoTexto: "a 40°" },
+  { titulo: "Sábanas y toallas", fondo: "bg-sol-50", dibujo: <Toallas className="h-12 w-12" />, cuidado: <SimboloLavado tipo="tina60" className="h-5 w-5" />, cuidadoTexto: "a 60°" },
+  { titulo: "Abrigos y delicadas", fondo: "bg-durazno-50", dibujo: <Abrigo className="h-12 w-12" />, cuidado: <SimboloLavado tipo="mano" className="h-5 w-5" />, cuidadoTexto: "a mano" },
 ];
 
 const CONTROLES = ["Identidad comprobada con su cédula", "Certificado de antecedentes vigente", "Registro aprobado uno a uno", "Reseñas solo de clientes reales"];
@@ -135,6 +136,10 @@ export default function Bienvenida() {
                 <Link href="/pedir" className="presionable tarjeta flex h-full flex-col items-center gap-1.5 px-2 pt-2.5 pb-3 text-center">
                   <span className={`grid w-full place-items-center rounded-2xl py-1 ${r.fondo}`}>{r.dibujo}</span>
                   <span className="text-[0.8125rem] font-bold leading-tight">{r.titulo}</span>
+                  <span className="mt-auto inline-flex items-center gap-1 text-[0.75rem] font-semibold text-tinta-2">
+                    {r.cuidado}
+                    {r.cuidadoTexto}
+                  </span>
                 </Link>
               </li>
             ))}

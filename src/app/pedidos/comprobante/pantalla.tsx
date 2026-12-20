@@ -32,13 +32,14 @@ export function PantallaComprobante() {
 
   return (
     <Pagina titulo="Comprobante" bajada={`Pedido N.º ${p.numero}`} volver={{ href: `/pedidos/detalle?id=${p.id}`, texto: "Tu pedido" }} menu={<MenuCuenta />}>
-      <article className="tarjeta -mt-1 px-5 pt-5 pb-4" aria-label={`Comprobante del pedido N.º ${p.numero}`}>
+      <div className="ticket-sombra -mt-1">
+      <article className="ticket px-5 pt-7 pb-7" aria-label={`Comprobante del pedido N.º ${p.numero}`}>
         <div className="flex items-start justify-between gap-3">
           <span className="text-[1.375rem]">
             <Logo />
           </span>
           <span className="text-right text-[0.875rem] leading-snug text-tinta-2">
-            <span className="block font-bold text-tinta">N.º {p.numero}</span>
+            <span className="ticket-numero block text-[1.75rem] leading-none text-tinta">N.º {p.numero}</span>
             {new Date(pagadoEn).toLocaleString("es-CL", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })}
           </span>
         </div>
@@ -79,6 +80,7 @@ export function PantallaComprobante() {
           Pago de prueba: Mercado Pago aún no está conectado y no se cobró dinero real. Este comprobante no reemplaza una boleta.
         </p>
       </article>
+      </div>
 
       <BotonContorno className="mt-5 print:hidden" onClick={() => window.print()}>
         Guardar o imprimir

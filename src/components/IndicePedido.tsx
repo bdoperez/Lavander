@@ -3,7 +3,7 @@ import { PASOS, detalleEstado, horaCorta, nombreEstado } from "@/lib/estados";
 import type { Pedido } from "@/lib/tipos";
 
 // Seguimiento del pedido: línea de tiempo con el paso actual marcado en lavanda.
-export function IndicePedido({ pedido }: { pedido: Pedido }) {
+export function IndicePedido({ pedido, plano }: { pedido: Pedido; plano?: boolean }) {
   if (pedido.estado === "rechazado" || pedido.estado === "cancelado") {
     return (
       <div className="tarjeta px-4 py-4">
@@ -14,7 +14,7 @@ export function IndicePedido({ pedido }: { pedido: Pedido }) {
   }
   const actual = pedido.estado === "calificado" ? PASOS.length - 1 : PASOS.indexOf(pedido.estado);
   return (
-    <ol className="tarjeta px-4 py-2">
+    <ol className={plano ? "-mx-0 pb-2" : "tarjeta px-4 py-2"}>
       {PASOS.map((paso, i) => {
         const hecho = i < actual || (i === actual && paso === "entregado");
         const ahora = i === actual && !hecho;

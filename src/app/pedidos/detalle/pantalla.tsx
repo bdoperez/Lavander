@@ -214,7 +214,20 @@ export function PantallaDetalle() {
         </section>
       )}
 
-      <IndicePedido pedido={p} />
+      {/* Como en Uber: la tarjeta de arriba ya dice en qué va; la lista completa se abre si la quieres. */}
+      {["rechazado", "cancelado"].includes(p.estado) ? (
+        <IndicePedido pedido={p} />
+      ) : (
+        <details className="verificacion tarjeta px-4">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 py-3 font-bold">
+            <span className="flex-1">Ver todos los pasos</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="flecha h-4 w-4 shrink-0 text-tinta-2" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </summary>
+          <IndicePedido pedido={p} plano />
+        </details>
+      )}
 
       {/* Cuándo: saber cuánto falta tranquiliza más que saber en qué paso va. */}
       {p.estado === "solicitado" && (
@@ -254,7 +267,10 @@ export function PantallaDetalle() {
                 <img src={p.fotoBalanza} alt={`Foto de la balanza marcando ${kilos(p.kgReales)}`} className="h-32 w-28 shrink-0 rounded-2xl object-cover" />
               )}
               <p className="leading-snug">
-                <span className="block font-display text-[2rem] leading-none text-lavanda tabular-nums">{kilos(p.kgReales)}</span>
+                <span className="balanza" role="img" aria-label={`La balanza marca ${kilos(p.kgReales)}`}>
+                  <span className="balanza-etiqueta" aria-hidden="true">Balanza</span>
+                  <span className="balanza-cifra" aria-hidden="true">{kilos(p.kgReales)}</span>
+                </span>
                 <span className="mt-1 block">Pediste {kilos(p.kgEstimados)}.</span>
                 {diferencia === 0 && <span className="mt-1 block font-semibold">El precio no cambia.</span>}
                 {diferencia > 0 && (
@@ -294,7 +310,8 @@ export function PantallaDetalle() {
         <h2 id="resumen" className="font-display text-[1.25rem] leading-tight">
           Resumen
         </h2>
-        <dl className="tarjeta mt-3 px-4 py-3">
+        <div className="ticket-sombra mt-3">
+        <dl className="ticket px-4 pt-5 pb-5">
           <Fila etiqueta="Lavandero" valor={l.nombre} />
           <Fila etiqueta="Ropa" valor={p.prendas.map(nombrePrenda).join(", ")} />
           <Fila etiqueta={p.entrega === "domicilio" ? "Retiro" : "La llevas"} valor={`${fechaLarga(p.fecha)}, ${p.franja}`} />
@@ -304,6 +321,7 @@ export function PantallaDetalle() {
           <Fila etiqueta={p.final ? "Total final" : "Total estimado"} valor={pesos(precio.total)} fuerte />
           {porPagar && <Fila etiqueta="Ya pagaste" valor={pesos(p.estimado.total)} />}
         </dl>
+        </div>
         {p.preferencias && p.preferencias.length > 0 && (
           <p className="mt-3 text-[0.9375rem] leading-snug text-tinta-2">Cuidados que pediste: {p.preferencias.map(nombrePreferencia).join(", ").toLowerCase()}.</p>
         )}

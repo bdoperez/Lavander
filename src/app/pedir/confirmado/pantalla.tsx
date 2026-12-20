@@ -42,8 +42,21 @@ export function PantallaConfirmado() {
       bajada={`Pedido N.º ${p.numero}. Lo puedes seguir paso a paso en Mis pedidos.`}
       menu={<MenuCuenta />}
       ilustracion={
-        <span className="sello-confirmado grid h-20 w-20 place-items-center rounded-full bg-white text-menta shadow-[var(--sombra-tarjeta)]">
+        <span className="relative">
+          <span aria-hidden="true" className="burbujas-suben">
+            {[
+              ["18%", "10px", "520ms"],
+              ["70%", "14px", "600ms"],
+              ["42%", "8px", "700ms"],
+              ["88%", "9px", "760ms"],
+              ["5%", "12px", "820ms"],
+            ].map(([x, t, d]) => (
+              <span key={x} style={{ "--x": x, "--t": t, "--d": d } as React.CSSProperties} />
+            ))}
+          </span>
+          <span className="sello-confirmado grid h-20 w-20 place-items-center rounded-full bg-white text-menta shadow-[var(--sombra-tarjeta)]">
           <Check className="h-10 w-10" medir />
+          </span>
         </span>
       }
       accion={

@@ -9,6 +9,7 @@ import { Bolsa, Canasto } from "@/components/Ilustraciones";
 import { MenuCuenta } from "@/components/MenuCuenta";
 import { Avatar } from "@/components/Marca";
 import { SelloVerificado } from "@/components/Verificado";
+import { SIMBOLO_PRENDA, SimboloLavado } from "@/components/SimbolosLavado";
 import { Aviso, BotonPrincipal, Campo, EnlaceContorno, Estrellas, IndicadorPasos, Opciones, Pagina } from "@/components/ui";
 import { borradorDe, entregadosDe, guardarBorrador, promedio, resenasDe, useDatos } from "@/lib/datos";
 import { DIAS, PREFERENCIAS, PRENDAS, fechaLarga, franjas, nombreEquipo, nombreNoAcepta, nombrePrenda, proximosDias } from "@/lib/estados";
@@ -301,8 +302,13 @@ export function PantallaLavandero() {
         <Verificaciones l={l} />
 
         {resenas.length > 0 && (
-          <details className="tarjeta mt-3 px-4">
-            <summary className="cursor-pointer py-3.5 font-bold">Ver reseñas ({resenas.length})</summary>
+          <details className="verificacion tarjeta mt-3 px-4">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 py-3 font-bold">
+              <span className="flex-1">Ver reseñas ({resenas.length})</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="flecha h-4 w-4 shrink-0 text-tinta-2" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
             <ul className="pb-2">
               {resenas.map((r) => (
                 <li key={r.id} className="border-t border-tinta/6 py-2.5">
@@ -421,7 +427,7 @@ export function PantallaLavandero() {
                 leyenda="¿Qué tipo de ropa?"
                 multiple
                 valor={prendas}
-                opciones={PRENDAS}
+                opciones={PRENDAS.map((o) => ({ ...o, icono: <SimboloLavado tipo={SIMBOLO_PRENDA[o.valor]} /> }))}
                 onChange={(v) => setPrendas((ps) => (ps.includes(v) ? ps.filter((x) => x !== v) : [...ps, v]))}
               />
               {intento && errores.prendas && <p className="mt-1.5 font-semibold text-error">{errores.prendas}</p>}
@@ -431,7 +437,9 @@ export function PantallaLavandero() {
               leyenda="¿Algún cuidado especial? (opcional)"
               multiple
               valor={preferencias}
-              opciones={PREFERENCIAS}
+              opciones={PREFERENCIAS.map((o) =>
+                o.valor === "sin_secadora_delicadas" ? { ...o, icono: <SimboloLavado tipo="sinSecadora" /> } : o.valor === "doblado_por_persona" ? { ...o, icono: <Doblado /> } : { ...o, icono: <Gota tachada={o.valor === "sin_suavizante"} /> },
+              )}
               onChange={(v) => setPreferencias((ps) => (ps.includes(v) ? ps.filter((x) => x !== v) : [...ps, v]))}
             />
 
@@ -496,5 +504,23 @@ export function PantallaLavandero() {
         )}
       </form>
     </Pagina>
+  );
+}
+
+/** Íconos de cuidados sin símbolo de etiqueta: gota (detergente, tachada sin suavizante) y ropa doblada. */
+function Gota({ tachada }: { tachada?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3.5c3 3.6 5.5 6.6 5.5 9.8a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.2 5.5-9.8z" />
+      {tachada && <path d="M4.5 4.5l15 15" />}
+    </svg>
+  );
+}
+
+function Doblado() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 9.5h16v4H4zM5 13.5h14v4H5zM6.5 9.5l2-3h7l2 3" />
+    </svg>
   );
 }

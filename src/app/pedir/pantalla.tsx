@@ -7,7 +7,7 @@ import { Avatar } from "@/components/Marca";
 import { SelloVerificado } from "@/components/Verificado";
 import { Estrellas, Pagina, Seccion } from "@/components/ui";
 import { entregadosDe, faltaPagarDiferencia, promedio, resenasDe, tieneNovedad, useDatos } from "@/lib/datos";
-import { distanciaKm, pesos, tramoTraslado } from "@/lib/precios";
+import { calcularPrecio, distanciaKm, pesos, tramoTraslado } from "@/lib/precios";
 import { sector } from "@/lib/sectores";
 
 export function PantallaPedir() {
@@ -79,6 +79,13 @@ export function PantallaPedir() {
             Todavía no hay lavanderos disponibles en Vitacura. Estamos aprobando los primeros registros; vuelve pronto.
           </p>
         ) : (
+          <>
+          {lavanderos.some(({ l }) => l.ejemplo) && (
+            <p className="mb-3 flex items-start gap-2 rounded-2xl bg-sol-50 px-3.5 py-2.5 text-[0.9375rem] leading-snug">
+              <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol" />
+              Son lavanderos de ejemplo para probar la app: no son personas reales.
+            </p>
+          )}
           <ul className="flex flex-col gap-3">
             {lavanderos.map(({ l, km }) => {
               const prom = promedio(d, l.id);
@@ -96,6 +103,11 @@ export function PantallaPedir() {
                           <span className="text-[0.8125rem] font-semibold text-tinta-2"> /kg</span>
                         </span>
                       </span>
+                      {/* Como el precio del viaje en Uber: cuánto saldría un pedido típico, no solo la tarifa. */}
+                      <span className="mt-0.5 block text-right text-[0.8125rem] font-semibold text-tinta-2 tabular-nums">
+                        6 kg {l.haceRetiro && tramo ? "con retiro" : "llevándola tú"}:{" "}
+                        {pesos(calcularPrecio({ kg: 6, tarifaKg: l.tarifaKg, entrega: l.haceRetiro && tramo ? "domicilio" : "en_casa_del_lavandero", km, ajustes: d.ajustes }).total)}
+                      </span>
                       <span className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.875rem]">
                         {prom ? (
                           <>
@@ -107,7 +119,6 @@ export function PantallaPedir() {
                           <span className="pildora bg-lavanda-50 text-lavanda-oscura">Nuevo en Lavander</span>
                         )}
                         <SelloVerificado lavandero={l} />
-                        {l.ejemplo && <span className="pildora bg-sol-50 text-noche">Ejemplo</span>}
                         {entregadosDe(d, l.id) > 0 && <span className="text-tinta-3">· {entregadosDe(d, l.id)} pedidos</span>}
                       </span>
                       <span className="mt-1.5 block text-[0.875rem] leading-snug text-tinta-2">
@@ -121,6 +132,7 @@ export function PantallaPedir() {
               );
             })}
           </ul>
+          </>
         )}
       </Seccion>
     </Pagina>
