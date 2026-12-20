@@ -237,6 +237,32 @@ input:focus-visible + .interruptor {
   transition: transform 600ms var(--ease-out);
 }
 
+/* Seguimiento del pedido: la etapa en curso tiene un brillo que avanza, como en Uber.
+   Es movimiento constante, así que va lineal; con movimiento reducido queda quieto. */
+.etapa-llena {
+  transform-origin: left center;
+  animation: etapa-llena 500ms var(--ease-out) both;
+}
+@keyframes etapa-llena {
+  from {
+    transform: scaleX(0);
+  }
+}
+.etapa-actual {
+  background: linear-gradient(90deg, transparent 0%, rgb(255 200 61 / 0.85) 50%, transparent 100%);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: etapa-actual 1.6s linear infinite;
+}
+@keyframes etapa-actual {
+  from {
+    background-position: -100% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
 /* Pedido confirmado: el círculo aparece y el check se dibuja. Pasa una vez por pedido. */
 .sello-confirmado {
   animation: sello 360ms var(--ease-out) both;
@@ -503,6 +529,13 @@ input:focus-visible + .interruptor {
   }
   .sello-confirmado {
     animation-name: aparece-suave;
+  }
+  .etapa-llena {
+    animation: none;
+  }
+  .etapa-actual {
+    animation: none;
+    background: rgb(255 200 61 / 0.35);
   }
   .sello-confirmado path {
     animation: none;

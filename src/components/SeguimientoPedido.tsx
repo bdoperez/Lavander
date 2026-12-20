@@ -14,6 +14,31 @@ function soloDigitos(telefono: string) {
  * Lo primero que ve el cliente en su pedido, como en una app de viajes: quién tiene su ropa, en qué va,
  * cuándo estaría lista y cómo hablarle.
  */
+/** Etapas que ve el cliente, como la barra segmentada de Uber o Rappi. */
+const ETAPAS = ["aceptado", "retirado", "lavando", "listo", "entregado"] as const;
+
+function BarraEtapas({ estado, entrega }: { estado: Pedido["estado"]; entrega: Pedido["entrega"] }) {
+  // Las etapas anteriores quedan llenas y la actual brilla; entregado y calificado llenan todo.
+  const hechas = estado === "entregado" || estado === "calificado" ? ETAPAS.length : Math.max(0, ETAPAS.indexOf(estado as (typeof ETAPAS)[number]));
+  return (
+    <div
+      role="progressbar"
+      aria-valuemin={0}
+      aria-valuemax={ETAPAS.length}
+      aria-valuenow={hechas}
+      aria-valuetext={`Etapa ${Math.min(hechas + 1, ETAPAS.length)} de ${ETAPAS.length}: ${nombreEstado(estado, entrega)}`}
+      className="mt-3 grid grid-cols-5 gap-1.5"
+    >
+      {ETAPAS.map((e, i) => (
+        <span key={e} className="relative h-1.5 overflow-hidden rounded-full bg-white/20">
+          {i < hechas && <span className="etapa-llena absolute inset-0 rounded-full bg-sol" style={{ animationDelay: `${i * 60}ms` }} />}
+          {i === hechas && hechas < ETAPAS.length && <span className="etapa-actual absolute inset-0 rounded-full" />}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function SeguimientoPedido({ pedido: p, lavandero: l, nota }: { pedido: Pedido; lavandero: Lavandero; nota: number | null }) {
   if (["rechazado", "cancelado"].includes(p.estado)) return null;
   const nombre = l.nombre.split(" ")[0];
@@ -58,6 +83,7 @@ export function SeguimientoPedido({ pedido: p, lavandero: l, nota }: { pedido: P
           {nombreEstado(p.estado, p.entrega)}
         </h2>
         <p className="mt-0.5 leading-snug text-white/80">{detalleEstado(p.estado, p.entrega)}</p>
+        <BarraEtapas estado={p.estado} entrega={p.entrega} />
         {cuandoTexto && <p className="mt-2 font-bold text-sol">{cuandoTexto}</p>}
       </div>
 

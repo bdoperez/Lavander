@@ -2,15 +2,18 @@
 
 Rama: `claude/refinar-diseno-emil` (sale de `mvp-flujos-completos`). Revisado en celular (390 px) en modo prueba.
 
-## Referencias usadas
+## Referencias usadas (inspiración, sin copiar: se mantiene la marca Burbuja)
 
-| App | Qué se tomó |
-|---|---|
-| Rinse y Uber | El "cómo funciona" como pasos en fila unidos por una línea, igual que el seguimiento del pedido. |
-| Cash App | La cifra nueva entra con un desenfoque corto cuando cambia el cálculo, sin moverse de lugar. |
-| iOS (Ajustes) | El interruptor se desliza y la perilla se estira al apretarla. |
-| Apple Pay / pedidos confirmados | El check del pedido confirmado se dibuja una sola vez. |
-| Sonner / Vaul | Transiciones interrumpibles y salidas más rápidas que las entradas. |
+| Referencia | Qué se tomó | Por qué |
+|---|---|---|
+| Rinse | "Cómo funciona" en pasos cortos, uno bajo otro, con el precio arriba | En 390 px las tres columnas obligaban a leer en pedacitos |
+| Uber y Rappi | Barra segmentada en el seguimiento del pedido: etapas hechas en amarillo sol y un brillo que avanza en la etapa actual | Es el estado que la gente en Chile ya reconoce: se entiende "va en camino" sin leer |
+| Uber | Pasos de la portada unidos por una línea, igual que el seguimiento | La portada anticipa lo que el cliente verá después |
+| Airbnb | Garantías en una sola tarjeta con ícono por promesa, junto a los controles de verificación | Las señales de confianza se leen juntas y cada una se distingue |
+| Cash App | La cifra nueva entra con un desenfoque corto en las calculadoras | Se nota el cambio sin mover nada de lugar |
+| iOS | Interruptor que se desliza y perilla que se estira al apretar | Es el gesto que el lavandero ya conoce |
+| Sonner y Vaul (Emil Kowalski) | Transiciones cortas e interrumpibles, salidas más rápidas que las entradas, respuesta al toque | Que todo se sienta escuchado y rápido |
+| Poplin | Nada nuevo: la calculadora de ganancias y el registro ya siguen esa idea | Se pulió solo la interacción de fichas y cifras |
 
 ## Revisión de Emil Kowalski (antes y después)
 
